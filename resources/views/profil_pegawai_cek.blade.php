@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     @include('layouts.style_head')
-    <title>Cek Profil 'nama pegawai'</title>
+    <title>Cek Profil {{ $profil->nama_lengkap }}</title>
 </head>
 <body>
     <div>

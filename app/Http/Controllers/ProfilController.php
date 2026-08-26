@@ -12,7 +12,8 @@ class ProfilController extends Controller
     public function profilpegawai_ambil() {
         $profil = DB::table('pegawai')->get();
         // dd($profil);
-        return view('profil_pegawai', compact('profil'));
+        // return view('profil_pegawai', compact('profil'));
+        return view('profil.index', compact('profil'));
     }
     // cek data pegawai individu
     public function profilpegawai_cek($nrp) {
@@ -22,12 +23,16 @@ class ProfilController extends Controller
     }
 
     // masuk halaman tambah data pegawai
+    // public function profilpegawai_create() {
+    //     return view('profil_pegawai_create');
+    // }
     public function profilpegawai_create() {
-        return view('profil_pegawai_create');
+        return view('profil.create');
     }
     // simpan data pegawai baru
     public function profilpegawai_store(Request $request) {
         // validasi data
+        // $validate = $request->validate([
         $request->validate([
             'nama_lengkap' => 'required',
             'nrp' => 'required|unique:pegawai,nrp',
@@ -39,12 +44,16 @@ class ProfilController extends Controller
             'nomor_hp' => 'required|unique:pegawai,nomor_hp',
             'email' => 'required|email|unique:pegawai,email',
             'alamat' => 'required',
-            'cu' => 'required',
-            'kontrak_kerja' => 'required',
-            'sertifikat' => 'required',
-            'surat_keputusan' => 'required',
-            'sip' => 'required',
-            'str' => 'required',
+
+            'username' => 'required|unique:pegawai,username',
+            'password' => 'required',
+
+            // 'cu' => 'required',
+            // 'kontrak_kerja' => 'required',
+            // 'sertifikat' => 'required',
+            // 'surat_keputusan' => 'required',
+            // 'sip' => 'required',
+            // 'str' => 'required',
         ]);
 
         // simpan data ke database
@@ -59,6 +68,10 @@ class ProfilController extends Controller
             'nomor_hp' => $request->nomor_hp,
             'email' => $request->email,
             'alamat' => $request->alamat,
+
+            'username' => $request->username,
+            'password' => bcrypt($request->password),
+
             'cu' => $request->cu,
             'kontrak_kerja' => $request->kontrak_kerja,
             'sertifikat' => $request->sertifikat,
@@ -67,7 +80,7 @@ class ProfilController extends Controller
             'str' => $request->str,
         ]);
 
-        return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil ditambahkan.');
+        return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil ditambahkan.');
     }
 
     // masuk/menampilkan halaman edit data pegawai
@@ -87,6 +100,10 @@ class ProfilController extends Controller
             'nomor_hp' => 'required|unique:pegawai,nomor_hp,' . $nrp . ',nrp',
             'email' => 'required|email|unique:pegawai,email,' . $nrp . ',nrp',
             'alamat' => 'required',
+
+            // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
+            // 'password' => 'nullable|confirmed',
+
             'cu' => 'required',
             'kontrak_kerja' => 'required',
             'sertifikat' => 'required',

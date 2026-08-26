@@ -9,7 +9,7 @@
 </head>
 <body>
     <div>
-        @include('layouts.bar_navigasi_sdm')
+        {{-- @include('layouts.bar_navigasi_sdm') --}}
         <h1>Tambah Profil Pegawai</h1>
         <div class="wrapper">
             <form action="{{ route('r_profil_pegawai_store') }}" method="POST">
@@ -44,8 +44,8 @@
                 <div class="form-group">
                     <label for="jenis_kelamin">Jenis Kelamin</label>
                     <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" required>
-                        <option value "L">Laki-laki</option>
-                        <option value "P">Perempuan</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -62,27 +62,27 @@
                 </div>
                 <div class="form-group">
                     <label for="cu">CU</label>
-                    <input type="text" class="form-control" id="cu" name="cu" required>
+                    <input type="text" class="form-control" id="cu" name="cu">
                 </div>
                 <div class="form-group">
                     <label for="kontrak_kerja">Kontrak Kerja</label>
-                    <input type="text" class="form-control" id="kontrak_kerja" name="kontrak_kerja" required>
+                    <input type="text" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
                 </div>
                 <div class="form-group">
                     <label for="sertifikat">Sertifikat</label>
-                    <input type="text" class="form-control" id="sertifikat" name="sertifikat" required>
+                    <input type="text" class="form-control" id="sertifikat" name="sertifikat">
                 </div>
                 <div class="form-group">
                     <label for="surat_keputusan">Surat Keputusan</label>
-                    <input type="text" class="form-control" id="surat_keputusan" name="surat_keputusan" required>
+                    <input type="text" class="form-control" id="surat_keputusan" name="surat_keputusan">
                 </div>
                 <div class="form-group">
                     <label for="sip">SIP</label>
-                    <input type="text" class="form-control" id="sip" name="sip" required>
+                    <input type="text" class="form-control" id="sip" name="sip">
                 </div>
                 <div class="form-group">
                     <label for="str">STR</label>
-                    <input type="text" class="form-control" id="str" name="str" required>
+                    <input type="text" class="form-control" id="str" name="str">
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
                 <a href="{{ route('r_profil_pegawai') }}" class="btn btn-secondary">Batal</a>

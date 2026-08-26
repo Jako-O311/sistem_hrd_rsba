@@ -31,6 +31,8 @@
                         <td>{{ $p->tgl_kontrak_akhir }}</td>
                         <td>
                             <a href="{{ route('r_profil_pegawai_cek', $p->nrp) }}" class="btn btn-info">Cek</a>
+                            <a href="{{ route('r_profil_pegawai_edit', $p->nrp) }}" class="btn btn-warning">Edit</a>
+                            <a href="{{ route('r_profil_pegawai_delete', $p->nrp) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus profil ini?')">Hapus</a>
                         </td>
                     </tr>
                     @endforeach
