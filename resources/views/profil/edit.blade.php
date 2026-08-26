@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     @include('layouts.style_head')
-    <title>Tambah Profil Pegawai</title>
+    <title>Edit Profil {{ $profil->nama_lengkap }}</title>
 </head>
 <body>
     <div>
         {{-- @include('layouts.bar_navigasi_sdm') --}}
-        <h1>Tambah Profil Pegawai</h1>
+        <h1>Edit Profil {{ $profil->nama_lengkap }}</h1>
         <div class="wrapper">
-            <form action="{{ route('profil.update', $profil->id) }}" method="POST">
+            <form action="{{ route('profil.update', $profil->id) }}" method="POST" enctype="multipart/form-data">
                 @if(session('success'))
                     <div class="alert alert-success">
                         {{ session('success') }}
@@ -37,81 +37,81 @@
                 @method('PUT')
                 <div class="form-group">
                     <label for="nama_lengkap">Nama Lengkap</label>
-                    <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" required>
+                    <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap', $profil->nama_lengkap) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="nrp">NRP</label>
-                    <input type="text" class="form-control" id="nrp" name="nrp" required>
+                    <input type="text" class="form-control" id="nrp" name="nrp" value="{{ old('nrp', $profil->nrp) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="tgl_kontrak_awal">Tgl. Kontrak Awal</label>
-                    <input type="date" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" required>
+                    <input type="date" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" value="{{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="tgl_kontrak_akhir">Tgl. Kontrak Akhir</label>
-                    <input type="date" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" required>
+                    <input type="date" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" value="{{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="status_aktif">Status Aktif</label>
-                    <select class="form-control" id="status_aktif" name="status_aktif" required>
+                    <select class="form-control" id="status_aktif" name="status_aktif" value="{{ old('status_aktif', $profil->status_aktif) }}" required>
                         <option value="1">Aktif</option>
                         <option value="0">Tidak Aktif</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="id_otoritas">Otoritas</label>
-                    <input type="text" class="form-control" id="id_otoritas" name="id_otoritas" required>
+                    <input type="text" class="form-control" id="id_otoritas" name="id_otoritas" value="{{ old('id_otoritas', $profil->id_otoritas) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="jenis_kelamin">Jenis Kelamin</label>
-                    <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" required>
+                    <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" value="{{ old('jenis_kelamin', $profil->jenis_kelamin) }}" required>
                         <option value="L">Laki-laki</option>
                         <option value="P">Perempuan</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="nomor_hp">No. HP</label>
-                    <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" required>
+                    <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" value="{{ old('nomor_hp', $profil->nomor_hp) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="email">E-Mail</label>
-                    <input type="email" class="form-control" id="email" name="email" required>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $profil->email) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="alamat">Alamat</label>
-                    <textarea class="form-control" id="alamat" name="alamat" rows="3" required></textarea>
+                    <textarea class="form-control" id="alamat" name="alamat" rows="3" required>{{ old('alamat', $profil->alamat) }}</textarea>
                 </div>
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" class="form-control" id="username" name="username" required>
+                    <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required>
+                    <input type="password" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="cu">CU</label>
-                    <input type="text" class="form-control" id="cu" name="cu">
+                    <input type="file" class="form-control" id="cu" name="cu" value="{{ old('cu', $profil->cu) }}">
                 </div>
                 <div class="form-group">
                     <label for="kontrak_kerja">Kontrak Kerja</label>
-                    <input type="text" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
+                    <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja" value="{{ old('kontrak_kerja', $profil->kontrak_kerja) }}">
                 </div>
                 <div class="form-group">
                     <label for="sertifikat">Sertifikat</label>
-                    <input type="text" class="form-control" id="sertifikat" name="sertifikat">
+                    <input type="file" class="form-control" id="sertifikat" name="sertifikat" value="{{ old('sertifikat', $profil->sertifikat) }}">
                 </div>
                 <div class="form-group">
                     <label for="surat_keputusan">Surat Keputusan</label>
-                    <input type="text" class="form-control" id="surat_keputusan" name="surat_keputusan">
+                    <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan" value="{{ old('surat_keputusan', $profil->surat_keputusan) }}">
                 </div>
                 <div class="form-group">
                     <label for="sip">SIP</label>
-                    <input type="text" class="form-control" id="sip" name="sip">
+                    <input type="file" class="form-control" id="sip" name="sip" value="{{ old('sip', $profil->sip) }}">
                 </div>
                 <div class="form-group">
                     <label for="str">STR</label>
-                    <input type="text" class="form-control" id="str" name="str">
+                    <input type="file" class="form-control" id="str" name="str" value="{{ old('str', $profil->str) }}">
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
                 <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
