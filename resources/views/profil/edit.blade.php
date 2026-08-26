@@ -12,7 +12,7 @@
         {{-- @include('layouts.bar_navigasi_sdm') --}}
         <h1>Edit Profil {{ $profil->nama_lengkap }}</h1>
         <div class="wrapper">
-            <form action="{{ route('profil.update', $profil->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('profil.update', $profil->nrp) }}" method="POST" enctype="multipart/form-data">
                 @if(session('success'))
                     <div class="alert alert-success">
                         {{ session('success') }}
@@ -87,31 +87,37 @@
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
+                    <input type="text" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
                 </div>
                 <div class="form-group">
                     <label for="cu">CU</label>
-                    <input type="file" class="form-control" id="cu" name="cu" value="{{ old('cu', $profil->cu) }}">
+                    <input type="file" class="form-control" id="cu" name="cu">
+                    <small>File tersimpan: {{ $profil->cu }}</small>
                 </div>
                 <div class="form-group">
                     <label for="kontrak_kerja">Kontrak Kerja</label>
-                    <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja" value="{{ old('kontrak_kerja', $profil->kontrak_kerja) }}">
+                    <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
+                    <small>File tersimpan: {{ $profil->kontrak_kerja }}</small>
                 </div>
                 <div class="form-group">
                     <label for="sertifikat">Sertifikat</label>
-                    <input type="file" class="form-control" id="sertifikat" name="sertifikat" value="{{ old('sertifikat', $profil->sertifikat) }}">
+                    <input type="file" class="form-control" id="sertifikat" name="sertifikat">
+                    <small>File tersimpan: {{ $profil->sertifikat }}</small>
                 </div>
                 <div class="form-group">
                     <label for="surat_keputusan">Surat Keputusan</label>
-                    <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan" value="{{ old('surat_keputusan', $profil->surat_keputusan) }}">
+                    <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan">
+                    <small>File tersimpan: {{ $profil->surat_keputusan }}</small>
                 </div>
                 <div class="form-group">
                     <label for="sip">SIP</label>
-                    <input type="file" class="form-control" id="sip" name="sip" value="{{ old('sip', $profil->sip) }}">
+                    <input type="file" class="form-control" id="sip" name="sip">
+                    <small>File tersimpan: {{ $profil->sip }}</small>
                 </div>
                 <div class="form-group">
                     <label for="str">STR</label>
-                    <input type="file" class="form-control" id="str" name="str" value="{{ old('str', $profil->str) }}">
+                    <input type="file" class="form-control" id="str" name="str">
+                    <small>File tersimpan: {{ $profil->str }}</small>
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
                 <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>

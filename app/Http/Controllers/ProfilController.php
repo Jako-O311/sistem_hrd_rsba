@@ -177,6 +177,7 @@ class ProfilController extends Controller
     }
     // merubah data pegawai
     public function profilpegawai_update(Request $request, $nrp) {
+        // dd($request->all(), $nrp);
         $request->validate([
             'nama_lengkap' => 'required',
             'tgl_kontrak_awal' => 'required|date',
@@ -188,7 +189,7 @@ class ProfilController extends Controller
             'email' => 'required',
             'alamat' => 'required',
 
-            'username' => 'required|unique:pegawai,username',
+            'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
             'password' => 'required',
 
             'cu' => 'max:2048', // Maksimal ukuran file 2MB

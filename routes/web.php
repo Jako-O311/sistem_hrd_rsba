@@ -10,7 +10,12 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+// dashboard
+Route::get('/dashboard', function () {
+    return view('dashboard');
+});
+// Route::get('/dashboard', 'DashboardController@index')->name('dashboard');
+// manajemen profil pegawai
 Route::get('/profil', 'ProfilController@profilpegawai_ambil')->name('profil.index');
 Route::get('/profil/create', 'ProfilController@profilpegawai_create')->name('profil.create');
 Route::post('/profil', 'ProfilController@profilpegawai_store')->name('profil.store');
@@ -34,9 +39,6 @@ Route::get('/', function () {
 });
 Route::get('/login', function () {
     return view('login');
-});
-Route::get('/dashboard', function () {
-    return view('dashboard');
 });
 // Route::get('/profil_pegawai', function () {
 //     return view('profil_pegawai');

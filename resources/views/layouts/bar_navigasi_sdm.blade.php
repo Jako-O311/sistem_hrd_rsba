@@ -176,7 +176,7 @@
 
         {{-- Navbar Dashboard --}}
         <li class="nav-item">
-            <a href="#" class="nav-link active">
+            <a href="/dashboard" class="nav-link active">
             <p>Dashboard</p>
             </a>
         </li>
@@ -184,7 +184,7 @@
 
         {{-- Navbar SDM --}}
         <li class="nav-item">
-            <a href="pages/widgets.html" class="nav-link">
+            <a href="{{ route('profil.index') }}" class="nav-link">
             <p>Profil Pegawai</p>
             </a>
         </li>
