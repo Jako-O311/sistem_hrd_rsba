@@ -11,7 +11,7 @@
     <div>
         @include('layouts.bar_navigasi_sdm')
         <div class="wrapper">
-            {{-- <a href="{{ route('r_profil_pegawai') }}">Profil Pegawai</a> --}}
+            <a href="{{ route('profil.create') }}" class="btn btn-info">Tambah Profil Pegawai</a>
             <table class="table">
                 <thead class="thead-dark">
                     <tr>
@@ -30,9 +30,9 @@
                         <td>{{ $p->tgl_kontrak_awal }}</td>
                         <td>{{ $p->tgl_kontrak_akhir }}</td>
                         <td>
-                            <a href="{{ route('r_profil_pegawai_cek', $p->nrp) }}" class="btn btn-info">Cek</a>
-                            <a href="{{ route('r_profil_pegawai_edit', $p->nrp) }}" class="btn btn-warning">Edit</a>
-                            <a href="{{ route('r_profil_pegawai_delete', $p->nrp) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus profil ini?')">Hapus</a>
+                            <a href="{{ route('profil.check', $p->nrp) }}" class="btn btn-info">Cek</a>
+                            <a href="{{ route('profil.edit', $p->nrp) }}" class="btn btn-warning">Edit</a>
+                            <a href="{{ route('profil.delete', $p->nrp) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
                         </td>
                     </tr>
                     @endforeach

@@ -19,18 +19,18 @@ class ProfilController extends Controller
     public function profilpegawai_cek($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
         // dd($profil);
-        return view('profil_pegawai_cek', compact('profil'));
+        // return view('profil_pegawai_cek', compact('profil'));
+        return view('profil.check', compact('profil'));
     }
 
     // masuk halaman tambah data pegawai
-    // public function profilpegawai_create() {
-    //     return view('profil_pegawai_create');
-    // }
     public function profilpegawai_create() {
+        // return view('profil_pegawai_create');
         return view('profil.create');
     }
     // simpan data pegawai baru
     public function profilpegawai_store(Request $request) {
+        $cu = "";
         // validasi data
         // $validate = $request->validate([
         $request->validate([
@@ -48,13 +48,55 @@ class ProfilController extends Controller
             'username' => 'required|unique:pegawai,username',
             'password' => 'required',
 
-            // 'cu' => 'required',
-            // 'kontrak_kerja' => 'required',
-            // 'sertifikat' => 'required',
-            // 'surat_keputusan' => 'required',
-            // 'sip' => 'required',
-            // 'str' => 'required',
+            'cu' => 'max:2048', // Maksimal ukuran file 2MB
+            'kontrak_kerja' => 'max:2048',
+            'sertifikat' => 'max:2048',
+            'surat_keputusan' => 'max:2048',
+            'sip' => 'max:2048',
+            'str' => 'max:2048',
         ]);
+        // upload file
+        if ($file1 = $request->file('cu')) {
+            // dd($file1, 1);
+            $destinasiFile1 = 'uploads/cu/'; // path tujuan penyimpanan file
+            $namaFile1 = date('YmdHis') . '_' . $file1->getClientOriginalName();
+            $file1->move($destinasiFile1, $namaFile1);
+            $cu = $namaFile1; //save image
+            // update path file ke database
+            // DB::table('pegawai')->where('nrp', $request->nrp)->update(['cu' => $destinasiFile1 . $namaFile1]);
+        }
+        // dd($request->file('cu'));
+        if ($file2 = $request->file('kontrak_kerja')) {
+            $destinasiFile2 = 'uploads/kontrak_kerja/';
+            $namaFile2 = date('YmdHis') . '_' . $file2->getClientOriginalName();
+            $file2->move($destinasiFile2, $namaFile2);
+            $kontrakKerja = $namaFile2; //save image
+        }
+        if ($file3 = $request->file('sertifikat')) {
+            $destinasiFile3 = 'uploads/sertifikat/';
+            $namaFile3 = date('YmdHis') . '_' . $file3->getClientOriginalName();
+            $file3->move($destinasiFile3, $namaFile3);
+            $sertifikat = $namaFile3; //save image
+        }
+        if ($file4 = $request->file('surat_keputusan')) {
+            $destinasiFile4 = 'uploads/surat_keputusan/';
+            $namaFile4 = date('YmdHis') . '_' . $file4->getClientOriginalName();
+            $file4->move($destinasiFile4, $namaFile4);
+            $suratKeputusan = $namaFile4; //save image
+        }
+        if ($file5 = $request->file('sip')) {
+            $destinasiFile5 = 'uploads/sip/';
+            $namaFile5 = date('YmdHis') . '_' . $file5->getClientOriginalName();
+            $file5->move($destinasiFile5, $namaFile5);
+            $sip = $namaFile5; //save image
+        }
+        if ($file6 = $request->file('str')) {
+            $destinasiFile6 = 'uploads/str/';
+            $namaFile6 = date('YmdHis') . '_' . $file6->getClientOriginalName();
+            $file6->move($destinasiFile6, $namaFile6);
+            $str = $namaFile6; //save image
+        }
+        // dd($request->all(), $cu, $kontrakKerja, $sertifikat, $suratKeputusan, $sip, $str);
 
         // simpan data ke database
         DB::table('pegawai')->insert([
@@ -72,21 +114,66 @@ class ProfilController extends Controller
             'username' => $request->username,
             'password' => bcrypt($request->password),
 
-            'cu' => $request->cu,
-            'kontrak_kerja' => $request->kontrak_kerja,
-            'sertifikat' => $request->sertifikat,
-            'surat_keputusan' => $request->surat_keputusan,
-            'sip' => $request->sip,
-            'str' => $request->str,
+            'cu' => $cu ?? null,
+            'kontrak_kerja' => $kontrakKerja ?? null,
+            'sertifikat' => $sertifikat ?? null,
+            'surat_keputusan' => $suratKeputusan ?? null,
+            'sip' => $sip ?? null,
+            'str' => $str ?? null,
         ]);
 
+        // $file1 = $request->file('cu');
+        // $namaFile1 = time() . '_' . $file1->getClientOriginalName();
+        // $file1->move(public_path('uploads'), $namaFile1);
+        // $file2 = $request->file('kontrak_kerja');
+        // $namaFile2 = time() . '_' . $file2->getClientOriginalName();
+        // $file2->move(public_path('uploads'), $namaFile2);
+        // $file3 = $request->file('sertifikat');
+        // $namaFile3 = time() . '_' . $file3->getClientOriginalName();
+        // $file3->move(public_path('uploads'), $namaFile3);
+        // $file4 = $request->file('surat_keputusan');
+        // $namaFile4 = time() . '_' . $file4->getClientOriginalName();
+        // $file4->move(public_path('uploads'), $namaFile4);
+        // $file5 = $request->file('sip');
+        // $namaFile5 = time() . '_' . $file5->getClientOriginalName();
+        // $file5->move(public_path('uploads'), $namaFile5);
+        // $file6 = $request->file('str');
+        // $namaFile6 = time() . '_' . $file6->getClientOriginalName();
+        // $file6->move(public_path('uploads'), $namaFile6);
+        // if ($request->hasFile('cu')) {
+        //     $cuPath = $request->file('cu')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['cu' => $cuPath]);
+        // }
+        // if ($request->hasFile('kontrak_kerja')) {
+        //     $kontrakKerjaPath = $request->file('kontrak_kerja')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['kontrak_kerja' => $kontrakKerjaPath]);
+        // }
+        // if ($request->hasFile('sertifikat')) {
+        //     $sertifikatPath = $request->file('sertifikat')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['sertifikat' => $sertifikatPath]);
+        // }
+        // if ($request->hasFile('surat_keputusan')) {
+        //     $suratKeputusanPath = $request->file('surat_keputusan')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['surat_keputusan' => $suratKeputusanPath]);
+        // }
+        // if ($request->hasFile('sip')) {
+        //     $sipPath = $request->file('sip')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['sip' => $sipPath]);
+        // }
+        // if ($request->hasFile('str')) {
+        //     $strPath = $request->file('str')->store('uploads', 'public');
+        //     DB::table('pegawai')->where('nrp', $request->nrp)->update(['str' => $strPath]);
+        // }
+
+        // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil ditambahkan.');
         return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil ditambahkan.');
     }
 
     // masuk/menampilkan halaman edit data pegawai
     public function profilpegawai_edit($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
-        return view('profil_pegawai_edit', compact('profil'));
+        // return view('profil_pegawai_edit', compact('profil'));
+        return view('profil.edit', compact('profil'));
     }
     // merubah data pegawai
     public function profilpegawai_update(Request $request, $nrp) {
@@ -104,12 +191,12 @@ class ProfilController extends Controller
             // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
             // 'password' => 'nullable|confirmed',
 
-            'cu' => 'required',
-            'kontrak_kerja' => 'required',
-            'sertifikat' => 'required',
-            'surat_keputusan' => 'required',
-            'sip' => 'required',
-            'str' => 'required',
+            // 'cu' => 'required',
+            // 'kontrak_kerja' => 'required',
+            // 'sertifikat' => 'required',
+            // 'surat_keputusan' => 'required',
+            // 'sip' => 'required',
+            // 'str' => 'required',
         ]);
         DB::table('pegawai')->where('nrp', $nrp)->update([
             'nama_lengkap' => $request->nama_lengkap,
@@ -121,6 +208,7 @@ class ProfilController extends Controller
             'nomor_hp' => $request->nomor_hp,
             'email' => $request->email,
             'alamat' => $request->alamat,
+
             'cu' => $request->cu,
             'kontrak_kerja' => $request->kontrak_kerja,
             'sertifikat' => $request->sertifikat,
@@ -128,12 +216,14 @@ class ProfilController extends Controller
             'sip' => $request->sip,
             'str' => $request->str,
         ]);
-        return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil diperbarui.');
+        // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil diperbarui.');
+        return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil diperbarui.');
     }
 
     // menghapus data pegawai
     public function profilpegawai_delete($nrp) {
         DB::table('pegawai')->where('nrp', $nrp)->delete();
-        return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil dihapus.');
+        // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil dihapus.');
+        return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil dihapus.');
     }
 }

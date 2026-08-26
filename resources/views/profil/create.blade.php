@@ -12,7 +12,27 @@
         {{-- @include('layouts.bar_navigasi_sdm') --}}
         <h1>Tambah Profil Pegawai</h1>
         <div class="wrapper">
-            <form action="{{ route('r_profil_pegawai_store') }}" method="POST">
+            <form action="{{ route('profil.store') }}" method="POST" enctype="multipart/form-data">
+                @if(session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                <br></br>
                 @csrf
                 <div class="form-group">
                     <label for="nama_lengkap">Nama Lengkap</label>
@@ -70,50 +90,30 @@
                 </div>
                 <div class="form-group">
                     <label for="cu">CU</label>
-                    <input type="text" class="form-control" id="cu" name="cu">
+                    <input type="file" class="form-control" id="cu" name="cu">
                 </div>
                 <div class="form-group">
                     <label for="kontrak_kerja">Kontrak Kerja</label>
-                    <input type="text" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
+                    <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
                 </div>
                 <div class="form-group">
                     <label for="sertifikat">Sertifikat</label>
-                    <input type="text" class="form-control" id="sertifikat" name="sertifikat">
+                    <input type="file" class="form-control" id="sertifikat" name="sertifikat">
                 </div>
                 <div class="form-group">
                     <label for="surat_keputusan">Surat Keputusan</label>
-                    <input type="text" class="form-control" id="surat_keputusan" name="surat_keputusan">
+                    <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan">
                 </div>
                 <div class="form-group">
                     <label for="sip">SIP</label>
-                    <input type="text" class="form-control" id="sip" name="sip">
+                    <input type="file" class="form-control" id="sip" name="sip">
                 </div>
                 <div class="form-group">
                     <label for="str">STR</label>
-                    <input type="text" class="form-control" id="str" name="str">
+                    <input type="file" class="form-control" id="str" name="str">
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
-                <a href="{{ route('r_profil_pegawai') }}" class="btn btn-secondary">Batal</a>
-                <br><br>
-                @if(session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if(session('error'))
-                    <div class="alert alert-danger">
-                        {{ session('error') }}
-                    </div>
-                @endif
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
             </form>
         </div>
     </div>
