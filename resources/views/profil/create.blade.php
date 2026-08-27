@@ -12,6 +12,7 @@
         {{-- @include('layouts.bar_navigasi_sdm') --}}
         <h1>Tambah Profil Pegawai</h1>
         <div class="wrapper">
+            {{-- form tambah data profil --}}
             <form action="{{ route('profil.store') }}" method="POST" enctype="multipart/form-data">
                 @if(session('success'))
                     <div class="alert alert-success">
@@ -113,6 +114,7 @@
                     <input type="file" class="form-control" id="str" name="str">
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
+                {{-- kembali ke index profil --}}
                 <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
             </form>
         </div>

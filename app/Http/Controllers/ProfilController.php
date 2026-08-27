@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\DB;
 class ProfilController extends Controller
 {
     // ambil/menampilkan data pegawai
-    public function profilpegawai_ambil() {
+    public function profilPegawai_ambil() {
         $profil = DB::table('pegawai')->get();
         // dd($profil);
         // return view('profil_pegawai', compact('profil'));
         return view('profil.index', compact('profil'));
     }
     // cek data pegawai individu
-    public function profilpegawai_cek($nrp) {
+    public function profilPegawai_cek($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
         // dd($profil);
         // return view('profil_pegawai_cek', compact('profil'));
@@ -24,13 +24,18 @@ class ProfilController extends Controller
     }
 
     // masuk halaman tambah data pegawai
-    public function profilpegawai_create() {
+    public function profilPegawai_create() {
         // return view('profil_pegawai_create');
         return view('profil.create');
     }
     // simpan data pegawai baru
-    public function profilpegawai_store(Request $request) {
-        $cu = "";
+    public function profilPegawai_store(Request $request) {
+        $cu = ""; // bugfix dengan memberi variabel awal
+        $kontrakKerja = "";
+        $sertifikat = "";
+        $suratKeputusan = "";
+        $sip = "";
+        $str = "";
         // validasi data
         // $validate = $request->validate([
         $request->validate([
@@ -170,13 +175,13 @@ class ProfilController extends Controller
     }
 
     // masuk/menampilkan halaman edit data pegawai
-    public function profilpegawai_edit($nrp) {
+    public function profilPegawai_edit($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
         // return view('profil_pegawai_edit', compact('profil'));
         return view('profil.edit', compact('profil'));
     }
-    // merubah data pegawai
-    public function profilpegawai_update(Request $request, $nrp) {
+    // merubah data - masih perlu perbaikan pada bagian upload file agar file yang sudah ada tidak kosong saat update
+    public function profilPegawai_update(Request $request, $nrp) {
         // dd($request->all(), $nrp);
         $request->validate([
             'nama_lengkap' => 'required',
@@ -286,7 +291,7 @@ class ProfilController extends Controller
     }
 
     // menghapus data pegawai
-    public function profilpegawai_delete($nrp) {
+    public function profilPegawai_delete($nrp) {
         DB::table('pegawai')->where('nrp', $nrp)->delete();
         // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil dihapus.');
         return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil dihapus.');

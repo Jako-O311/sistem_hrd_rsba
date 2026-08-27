@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class AlatMedisController extends Controller
+{
+    // menampilkan data alat medis
+    public function alatMedis_index() {
+        $alat_medis = DB::table('alat_medis')->get();
+        return view('alat_medis.index', compact('alat_medis'));
+    }
+    // menampilkan form tambah data alat medis
+    public function alatMedis_create() {
+        return view('alat_medis.create');
+    }
+    // menyimpan data alat medis
+    public function alatMedis_store(Request $request) {
+        // validasi data
+        $request->validate([
+            'nama' => 'required',
+            'merk' => 'required',
+            'kalibrasi' => 'required',
+        ]);
+        // menyimpan data ke database
+        DB::table('alat_medis')->insert([
+            'nama' => $request->nama,
+            'merk' => $request->merk,
+            'kalibrasi' => $request->kalibrasi,
+        ]);
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil ditambahkan.');
+    }
+    // menampilkan form edit data alat medis
+    public function alatMedis_edit($id) {
+        $alat_medis = DB::table('alat_medis')->where('id', $id)->first();
+        return view('alat_medis.edit', compact('alat_medis'));
+    }
+    // mengupdate data alat medis
+    public function alatMedis_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'nama' => 'required',
+            'merk' => 'required',
+            'kalibrasi' => 'required',
+        ]);
+        // mengupdate data ke database
+        DB::table('alat_medis')->where('id', $id)->update([
+            'nama' => $request->nama,
+            'merk' => $request->merk,
+            'kalibrasi' => $request->kalibrasi,
+        ]);
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil diupdate.');
+    }
+    // menghapus data alat medis
+    public function alatMedis_destroy($id) {
+        DB::table('alat_medis')->where('id', $id)->delete();
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil dihapus.');
+    }
+    // menampilkan data alat non-medis
+    public function alatNonMedis_index() {
+        $alat_medis = DB::table('alat_medis')->get();
+        return view('alat_medis.index', compact('alat_medis'));
+    }
+    // menampilkan form tambah data alat medis
+    public function alatNonMedis_create() {
+        return view('alat_medis.create');
+    }
+    // menyimpan data alat medis
+    public function alatNonMedis_store(Request $request) {
+        // validasi data
+        $request->validate([
+            'nama' => 'required',
+            'merk' => 'required',
+            'kalibrasi' => 'required',
+        ]);
+        // menyimpan data ke database
+        DB::table('alat_medis')->insert([
+            'nama' => $request->nama,
+            'merk' => $request->merk,
+            'kalibrasi' => $request->kalibrasi,
+        ]);
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil ditambahkan.');
+    }
+    // menampilkan form edit data alat medis
+    public function alatNonMedis_edit($id) {
+        $alat_medis = DB::table('alat_medis')->where('id', $id)->first();
+        return view('alat_medis.edit', compact('alat_medis'));
+    }
+    // mengupdate data alat medis
+    public function alatNonMedis_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'nama' => 'required',
+            'merk' => 'required',
+            'kalibrasi' => 'required',
+        ]);
+        // mengupdate data ke database
+        DB::table('alat_medis')->where('id', $id)->update([
+            'nama' => $request->nama,
+            'merk' => $request->merk,
+            'kalibrasi' => $request->kalibrasi,
+        ]);
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil diupdate.');
+    }
+    // menghapus data alat medis
+    public function alatNonMedis_destroy($id) {
+        DB::table('alat_medis')->where('id', $id)->delete();
+        return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil dihapus.');
+    }
+}

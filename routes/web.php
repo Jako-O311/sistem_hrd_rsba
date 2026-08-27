@@ -15,24 +15,30 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 });
 // Route::get('/dashboard', 'DashboardController@index')->name('dashboard');
-// manajemen profil pegawai
-Route::get('/profil', 'ProfilController@profilpegawai_ambil')->name('profil.index');
-Route::get('/profil/create', 'ProfilController@profilpegawai_create')->name('profil.create');
-Route::post('/profil', 'ProfilController@profilpegawai_store')->name('profil.store');
-Route::get('/profil/{nrp}', 'ProfilController@profilpegawai_cek')->name('profil.check');
-Route::get('/profil/edit/{nrp}', 'ProfilController@profilpegawai_edit')->name('profil.edit');
-Route::put('/profil/{nrp}', 'ProfilController@profilpegawai_update')->name('profil.update');
-Route::get('/profil/delete/{nrp}', 'ProfilController@profilpegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
 
-// Route :: get ('link blade.php', 'link ambil function controller', 'generate link href route')
-// Route::get('/profil_pegawai', 'ProfilController@profilpegawai_ambil')->name('r_profil_pegawai');
-// Route::get('/profil_pegawai_cek/{nrp}', 'ProfilController@profilpegawai_cek')->name('r_profil_pegawai_cek');
-// Route::get('/profil_pegawai_create', 'ProfilController@profilpegawai_create')->name('r_profil_pegawai_create');
-// Route::post('/profil_pegawai', 'ProfilController@profilpegawai_store')->name('r_profil_pegawai_store');
-// Route::get('/profil_pegawai_edit/{nrp}', 'ProfilController@profilpegawai_edit')->name('r_profil_pegawai_edit');
-// Route::put('/profil_pegawai/{nrp}', 'ProfilController@profilpegawai_update')->name('r_profil_pegawai_update');
-// Route::get('/profil_pegawai_delete/{nrp}', 'ProfilController@profilpegawai_delete')->name('r_profil_pegawai_delete');
-// note: perlu buat app/model nanti untuk store data
+// manajemen profil pegawai
+Route::get('/profil', 'ProfilController@profilPegawai_ambil')->name('profil.index');
+Route::get('/profil/create', 'ProfilController@profilPegawai_create')->name('profil.create');
+Route::post('/profil', 'ProfilController@profilPegawai_store')->name('profil.store');
+Route::get('/profil/{nrp}', 'ProfilController@profilPegawai_cek')->name('profil.check');
+Route::get('/profil/edit/{nrp}', 'ProfilController@profilPegawai_edit')->name('profil.edit');
+Route::put('/profil/{nrp}', 'ProfilController@profilPegawai_update')->name('profil.update');
+Route::get('/profil/delete/{nrp}', 'ProfilController@profilPegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
+
+// manajemen alat medis
+Route::get('/alat_medis', 'AlatMedisController@alatMedis_index')->name('alat_medis.index');
+Route::get('/alat_medis/create', 'AlatMedisController@alatMedis_create')->name('alat_medis.create');
+Route::post('/alat_medis', 'AlatMedisController@alatMedis_store')->name('alat_medis.store');
+Route::get('/alat_medis/edit/{id}', 'AlatMedisController@alatMedis_edit')->name('alat_medis.edit');
+Route::put('/alat_medis/{id}', 'AlatMedisController@alatMedis_update')->name('alat_medis.update');
+Route::delete('/alat_medis/{id}', 'AlatMedisController@alatMedis_destroy')->name('alat_medis.destroy');
+
+// manajemen alat non-medis
+
+
+
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -48,3 +54,12 @@ Route::get('/login', 'LoginController@index')->name('login');
 Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
 Route::get('/logout', 'LoginController@logout')->name('logout');
 
+// Route :: get ('link blade.php', 'link ambil function controller', 'generate link href route')
+// Route::get('/profil_pegawai', 'ProfilController@profilpegawai_ambil')->name('r_profil_pegawai');
+// Route::get('/profil_pegawai_cek/{nrp}', 'ProfilController@profilpegawai_cek')->name('r_profil_pegawai_cek');
+// Route::get('/profil_pegawai_create', 'ProfilController@profilpegawai_create')->name('r_profil_pegawai_create');
+// Route::post('/profil_pegawai', 'ProfilController@profilpegawai_store')->name('r_profil_pegawai_store');
+// Route::get('/profil_pegawai_edit/{nrp}', 'ProfilController@profilpegawai_edit')->name('r_profil_pegawai_edit');
+// Route::put('/profil_pegawai/{nrp}', 'ProfilController@profilpegawai_update')->name('r_profil_pegawai_update');
+// Route::get('/profil_pegawai_delete/{nrp}', 'ProfilController@profilpegawai_delete')->name('r_profil_pegawai_delete');
+// note: perlu buat app/model nanti untuk store data

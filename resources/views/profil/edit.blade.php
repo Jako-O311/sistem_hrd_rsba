@@ -12,6 +12,7 @@
         {{-- @include('layouts.bar_navigasi_sdm') --}}
         <h1>Edit Profil {{ $profil->nama_lengkap }}</h1>
         <div class="wrapper">
+            {{-- form update data profil --}}
             <form action="{{ route('profil.update', $profil->nrp) }}" method="POST" enctype="multipart/form-data">
                 @if(session('success'))
                     <div class="alert alert-success">
@@ -120,6 +121,7 @@
                     <small>File tersimpan: {{ $profil->str }}</small>
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
+                {{-- kembali ke index profil --}}
                 <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
             </form>
         </div>
