@@ -34,7 +34,7 @@ Route::put('/alat_medis/{id}', 'AlatMedisController@alatMedis_update')->name('al
 Route::delete('/alat_medis/{id}', 'AlatMedisController@alatMedis_destroy')->name('alat_medis.destroy');
 
 // manajemen alat non-medis
-
+// Route::get('/alat_non_medis', 'AlatMedisController@alatNonMedis_index')->nama('alat_non_medis.index');
 
 
 
