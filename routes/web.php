@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -35,6 +36,12 @@ Route::delete('/alat_medis/{id}', 'AlatMedisController@alatMedis_destroy')->name
 
 // manajemen alat non-medis
 // Route::get('/alat_non_medis', 'AlatMedisController@alatNonMedis_index')->nama('alat_non_medis.index');
+Route::get('/alat_non_medis', 'AlatMedisController@alatNonMedis_index')->name('alat_non_medis.index');
+Route::get('/alat_non_medis/create', 'AlatMedisController@alatNonMedis_create')->name('alat_non_medis.create');
+Route::post('/alat_non_medis', 'AlatMedisController@alatNonMedis_store')->name('alat_non_medis.store');
+Route::get('/alat_non_medis/edit/{id}', 'AlatMedisController@alatNonMedis_edit')->name('alat_non_medis.edit');
+Route::put('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_update')->name('alat_non_medis.update');
+Route::delete('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_destroy')->name('alat_non_medis.destroy');
 
 
 

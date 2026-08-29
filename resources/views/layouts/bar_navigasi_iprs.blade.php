@@ -192,7 +192,7 @@
 
         {{-- Sidebar Alat Non-medis --}}
         <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a href="{{ route('alat_non_medis.index') }}" class="nav-link">
             <p>Alat Non-medis</p>
             </a>
         </li>

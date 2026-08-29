@@ -61,7 +61,7 @@ class AlatMedisController extends Controller
 
     // menampilkan data alat non-medis
     public function alatNonMedis_index() {
-        $alat_medis = DB::table('alat_non_medis')->get();
+        $alat_non_medis = DB::table('alat_non_medis')->get();
         return view('alat_non_medis.index', compact('alat_non_medis'));
     }
     // menampilkan form tambah data alat non-medis
@@ -86,7 +86,7 @@ class AlatMedisController extends Controller
     }
     // menampilkan form edit data alat non-medis
     public function alatNonMedis_edit($id) {
-        $alat_medis = DB::table('alat_non_medis')->where('id', $id)->first();
+        $alat_non_medis = DB::table('alat_non_medis')->where('id', $id)->first();
         return view('alat_non_medis.edit', compact('alat_non_medis'));
     }
     // mengupdate data alat non-medis
@@ -98,7 +98,7 @@ class AlatMedisController extends Controller
             'tgl_pengadaan' => 'required',
         ]);
         // mengupdate data ke database
-        DB::table('alat_medis')->where('id', $id)->update([
+        DB::table('alat_non_medis')->where('id', $id)->update([
             'nama' => $request->nama,
             'merk' => $request->merk,
             'tgl_pengadaan' => $request->tgl_pengadaan,

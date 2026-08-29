@@ -17,30 +17,30 @@
             <section class="content">
                 <div class="container">
                     <div class="box">
-                        {{-- <div class="box-header with-border">
+                        <div class="box-header with-border">
                             <a href="{{ route('alat_non_medis.create') }}" class="btn btn-primary">Tambah Alat Medis</a>
-                        </div> --}}
-                        {{-- <div class="box-body">
+                        </div>
+                        <div class="box-body">
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
                                         <th>No</th>
-                                        <th>Nama Alat Medis</th>
-                                        <th>Jenis Alat Medis</th>
-                                        <th>Jumlah</th>
+                                        <th>Nama Alat Non-Medis</th>
+                                        <th>Merk</th>
+                                        <th>Tgl. Pengadaan</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($alat_medis as $index => $alat)
+                                    @foreach ($alat_non_medis as $index => $alat)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $alat->nama }}</td>
                                             <td>{{ $alat->merk }}</td>
-                                            <td>{{ $alat->kalibrasi }}</td>
+                                            <td>{{ $alat->tgl_pengadaan }}</td>
                                             <td>
-                                                <a href="{{ route('alat_medis.edit', $alat->id) }}" class="btn btn-warning">Edit</a>
-                                                <form action="{{ route('alat_medis.destroy', $alat->id) }}" method="POST" style="display:inline-block;">
+                                                <a href="{{ route('alat_non_medis.edit', $alat->id) }}" class="btn btn-warning">Edit</a>
+                                                <form action="{{ route('alat_non_medis.destroy', $alat->id) }}" method="POST" style="display:inline-block;">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>
@@ -50,7 +50,7 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                        </div> --}}
+                        </div>
                     </div>
                 </div>
             </section>
