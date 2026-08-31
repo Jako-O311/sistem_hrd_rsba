@@ -43,6 +43,14 @@ Route::get('/alat_non_medis/edit/{id}', 'AlatMedisController@alatNonMedis_edit')
 Route::put('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_update')->name('alat_non_medis.update');
 Route::delete('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_destroy')->name('alat_non_medis.destroy');
 
+// manajemen berkas RS
+Route::get('/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
+Route::get('/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');
+Route::post('/dokumen_rs', 'DokumenController@dokumenRS_store')->name('dokumen_rs.store');
+Route::get('/dokumen_rs/edit/{id}', 'DokumenController@dokumenRS_edit')->name('dokumen_rs.edit');
+Route::put('/dokumen_rs/{id}', 'DokumenController@dokumenRS_update')->name('dokumen_rs.update');
+Route::delete('/dokumen_rs/{id}', 'DokumenController@dokumenRS_destroy')->name('dokumen_rs.destroy');
+
 
 
 

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tambah Dokumen RS</title>
+    @include('layouts.style_head')
+</head>
+<body>
+    <div class="wrapper">
+        @include('layouts.bar_navigasi_sdm')
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h1>Tambah Dokumen RS</h1>
+            </section>
+            <section class="content">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="#" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="nama">Nama Dokumen</label>
+                                    <input type="text" name="nama" id="nama" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nama">Tgl. MOU</label>
+                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nama">Upload Dokumen</label>
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    @include('layouts.style_body')
+</body>
+</html>
