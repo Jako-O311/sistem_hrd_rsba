@@ -18,7 +18,7 @@
                 <div class="container">
                     <div class="card">
                         <div class="card-body">
-                            <form action="#" method="POST" enctype="multipart/form-data">
+                            <form action="{{ route('dokumen_rs.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
                                     <label for="nama">Nama Dokumen</label>
@@ -33,6 +33,7 @@
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
+                                <a href="{{ route('dokumen_rs.index')}}" class="btn btn-secondary">Batal</a>
                             </form>
                         </div>
                     </div>

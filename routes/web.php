@@ -50,6 +50,8 @@ Route::post('/dokumen_rs', 'DokumenController@dokumenRS_store')->name('dokumen_r
 Route::get('/dokumen_rs/edit/{id}', 'DokumenController@dokumenRS_edit')->name('dokumen_rs.edit');
 Route::put('/dokumen_rs/{id}', 'DokumenController@dokumenRS_update')->name('dokumen_rs.update');
 Route::delete('/dokumen_rs/{id}', 'DokumenController@dokumenRS_destroy')->name('dokumen_rs.destroy');
+// melihat isi berkas RS
+Route::get('/dokumen_rs/show/{id}', 'DokumenController@dokumenRS_show')->name('dokumen_rs.show');
 
 
 

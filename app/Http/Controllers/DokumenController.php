@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DokumenController extends Controller
 {
@@ -17,43 +19,80 @@ class DokumenController extends Controller
         return view('dokumen.dokumen_rs.create');
     }
     public function dokumenRS_store(Request $request) {
+        $url_berkas = ""; // variabel
         //validasi data
         $request->validate([
             'nama' => 'required',
             'tgl_mou' => 'required',
             'url_berkas' => 'max:2048',
         ]);
+        $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
+        // syntax upload berkas
+        if ($file = $request->file('url_berkas')) {
+            $destinasiFile = 'uploads/dokumen_rs'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $url_berkas = $namaFile; // simpan file
+        }
         // simpan data berkas ke database
         DB::table('dokumen_rs')->insert([
+            'id' => $id_generate,
             'nama' => $request->nama,
             'tgl_mou' => $request->tgl_mou,
-            'url_berkas' => $request->url_berkas,
+            'url_berkas' => $url_berkas,
         ]);
         return redirect()->route('dokumen_rs.index')->with('success', 'Berkas Dokumen RS berhasil dimasukan');
     }
     // update data dokumen RS
     public function dokumenRS_edit($id) {
         $dokumen_rs = DB::table('dokumen_rs')->where('id', $id)->first();
-        // return view('dok')
+        return view('dokumen.dokumen_rs.edit', compact('dokumen_rs'));
     }
     public function dokumenRS_update(Request $request, $id) {
         // validasi data
         $request->validate([
             'nama' => 'required',
             'tgl_mou' => 'required',
-            'url_berkas' => 'max:2048',
+            'url_berkas' => 'nullable|max:2048',
         ]);
-        // update data ke database
-        DB::table('dokumen_rs')->where('id', $id)->update([
+        $dataLama = DB::table('dokumen_rs')->where('id', $id)->first();
+        $dataBaru = [
             'nama' => $request->nama,
             'tgl_mou' => $request->tgl_mou,
-            'url_berkas' => $request->url_berkas,
-        ]);
+        ];
+        // logika mengecek berkas baru
+        if ($request->hasFile('url_berkas')) {
+            // hapus file lama
+            if ($dataLama->url_berkas && file_exists(public_path('uploads/dokumen_rs/' . $dataLama->url_berkas))) {
+                unlink(public_path('uploads/dokumen_rs/' . $dataLama->url_berkas));
+            }
+            // syntax upload berkas
+            $file = $request->file('url_berkas');
+            $destinasiFile = 'uploads/dokumen_rs'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $dataBaru['url_berkas'] = $namaFile; // update file
+        }
+        // update data ke database
+        DB::table('dokumen_rs')->where('id', $id)->update($dataBaru);
         return redirect()->route('dokumen_rs.index')->with('success', 'Berkas Dokumen RS berhasil diupdate');
     }
     // hapus dokumen RS
     public function dokumenRS_destroy($id) {
         DB::table('dokumen_rs')->where('id', $id)->delete();
         return redirect()->route('dokumen_rs.index')->with('success', 'Berkas Dokumen RS berhasil dihapus');
+    }
+    // menampilkan isi dokumen
+    public function dokumenRS_show($id) {
+        $dokumen_rs = DB::table('dokumen_rs')->where('id', $id)->first();
+        if (!$dokumen_rs) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $dokumen_rs->url_berkas; // path berkas di tabel database
+        $publicPath = public_path('uploads/dokumen_rs/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
     }
 }

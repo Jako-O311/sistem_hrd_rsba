@@ -39,12 +39,22 @@
                                             <td>{{ $dokumen->nama }}</td>
                                             <td>{{ $dokumen->tgl_mou }}</td>
                                             <td>
+                                                <a href="{{ route('dokumen_rs.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
+                                                {{-- <a href="#" class="btn btn-primary">Cek Dokumen</a> --}}
+                                                <a href="{{ route('dokumen_rs.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>
                                                 <form action="{{ route('dokumen_rs.destroy', $dokumen->id) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>
                                                 </form>
                                             </td>
+                                            {{-- <td>
+                                                <iframe src="{{ route('dokumen_rs.show', ['id' => $dokumen->id]) }}"
+                                                        width="100%"
+                                                        height="500px"
+                                                        style="border:1px solid #ccc;">
+                                                </iframe>
+                                            </td> --}}
                                         </tr>
                                     @endforeach
                                 </tbody>
