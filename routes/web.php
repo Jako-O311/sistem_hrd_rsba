@@ -52,6 +52,15 @@ Route::put('/dokumen_rs/{id}', 'DokumenController@dokumenRS_update')->name('doku
 Route::delete('/dokumen_rs/{id}', 'DokumenController@dokumenRS_destroy')->name('dokumen_rs.destroy');
 // melihat isi berkas RS
 Route::get('/dokumen_rs/show/{id}', 'DokumenController@dokumenRS_show')->name('dokumen_rs.show');
+// manajemen berkas SOP
+Route::get('/sop', 'DokumenController@dokumenSOP_index')->name('sop.index');
+Route::get('/sop/create', 'DokumenController@dokumenSOP_create')->name('sop.create');
+Route::post('/sop', 'DokumenController@dokumenSOP_store')->name('sop.store');
+Route::get('/sop/edit/{id}', 'DokumenController@dokumenSOP_edit')->name('sop.edit');
+Route::put('/sop/{id}', 'DokumenController@dokumenSOP_update')->name('sop.update');
+Route::delete('/sop/{id}', 'DokumenController@dokumenSOP_destroy')->name('sop.destroy');
+// melihat isi berkas SOP
+Route::get('/sop/show/{id}', 'DokumenController@dokumenSOP_show')->name('sop.show');
 
 
 

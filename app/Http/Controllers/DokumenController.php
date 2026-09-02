@@ -95,4 +95,91 @@ class DokumenController extends Controller
         }
         return response()->file($publicPath);
     }
+
+    // menampilkan data dokumen SOP
+    public function dokumenSOP_index() {
+        $sop = DB::table('dokumen_sop')->get();
+        return view('dokumen.sop.index', compact('sop'));
+    }
+    // menambah data dokumen SOP
+    public function dokumenSOP_create() {
+        return view('dokumen.sop.create');
+    }
+    public function dokumenSOP_store(Request $request) {
+        $url_berkas = ""; // variabel
+        //validasi data
+        $request->validate([
+            'judul' => 'required',
+            'isi' => 'required',
+            'url_berkas' => 'max:2048',
+        ]);
+        $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
+        // syntax upload berkas
+        if ($file = $request->file('url_berkas')) {
+            $destinasiFile = 'uploads/sop'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $url_berkas = $namaFile; // simpan file
+        }
+        // simpan data berkas ke database
+        DB::table('dokumen_sop')->insert([
+            'id' => $id_generate,
+            'judul' => $request->judul,
+            'isi' => $request->isi,
+            'url_berkas' => $url_berkas,
+        ]);
+        return redirect()->route('sop.index')->with('success', 'Berkas SOP berhasil dimasukan');
+    }
+    // update data dokumen SOP
+    public function dokumenSOP_edit($id) {
+        $sop = DB::table('dokumen_sop')->where('id', $id)->first();
+        return view('dokumen.sop.edit', compact('sop'));
+    }
+    public function dokumenSOP_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'judul' => 'required',
+            'isi' => 'required',
+            'url_berkas' => 'nullable|max:2048',
+        ]);
+        $dataLama = DB::table('dokumen_sop')->where('id', $id)->first();
+        $dataBaru = [
+            'judul' => $request->judul,
+            'isi' => $request->isi,
+        ];
+        // logika mengecek berkas baru
+        if ($request->hasFile('url_berkas')) {
+            // hapus file lama
+            if ($dataLama->url_berkas && file_exists(public_path('uploads/sop/' . $dataLama->url_berkas))) {
+                unlink(public_path('uploads/sop/' . $dataLama->url_berkas));
+            }
+            // syntax upload berkas
+            $file = $request->file('url_berkas');
+            $destinasiFile = 'uploads/sop'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $dataBaru['url_berkas'] = $namaFile; // update file
+        }
+        // update data ke database
+        DB::table('dokumen_sop')->where('id', $id)->update($dataBaru);
+        return redirect()->route('sop.index')->with('success', 'Berkas SOP berhasil diupdate');
+    }
+    // hapus SOP
+    public function dokumenSOP_destroy($id) {
+        DB::table('dokumen_sop')->where('id', $id)->delete();
+        return redirect()->route('sop.index')->with('success', 'Berkas SOP berhasil dihapus');
+    }
+    // menampilkan isi dokumen
+    public function dokumenSOP_show($id) {
+        $sop = DB::table('dokumen_sop')->where('id', $id)->first();
+        if (!$sop) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $sop->url_berkas; // path berkas di tabel database
+        $publicPath = public_path('uploads/sop/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }
