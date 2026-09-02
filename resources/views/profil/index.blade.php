@@ -8,39 +8,49 @@
     <title>Profil Pegawai</title>
 </head>
 <body>
-    <div>
+    <div class="wrapper">
         @include('layouts.bar_navigasi_sdm')
-        <div class="wrapper">
-            <a href="{{ route('profil.create') }}" class="btn btn-info">Tambah Profil Pegawai</a>
-            <table class="table">
-                <thead class="thead-dark">
-                    <tr>
-                        <th scope="col">NRP</th>
-                        <th scope="col">Nama Lengkap</th>
-                        <th scope="col">Tgl. Kontrak Awal</th>
-                        <th scope="col">Tgl. Kontrak Akhir</th>
-                        <th scope="col">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($profil as $p)
-                    <tr>
-                        <td>{{ $p->nrp }}</td>
-                        <td>{{ $p->nama_lengkap }}</td>
-                        <td>{{ $p->tgl_kontrak_awal }}</td>
-                        <td>{{ $p->tgl_kontrak_akhir }}</td>
-                        <td>
-                            <a href="{{ route('profil.check', $p->nrp) }}" class="btn btn-info">Cek</a>
-                            <a href="{{ route('profil.edit', $p->nrp) }}" class="btn btn-warning">Edit</a>
-                            <a href="{{ route('profil.delete', $p->nrp) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h1>Profil Pegawai</h1>
+            </section>
+            <section class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <a href="{{ route('profil.create') }}" class="btn btn-info">Tambah Profil Pegawai</a>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th scope="col">NRP</th>
+                                    <th scope="col">Nama Lengkap</th>
+                                    <th scope="col">Tgl. Kontrak Awal</th>
+                                    <th scope="col">Tgl. Kontrak Akhir</th>
+                                    <th scope="col">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($profil as $p)
+                                <tr>
+                                    <td>{{ $p->nrp }}</td>
+                                    <td>{{ $p->nama_lengkap }}</td>
+                                    <td>{{ $p->tgl_kontrak_awal }}</td>
+                                    <td>{{ $p->tgl_kontrak_akhir }}</td>
+                                    <td>
+                                        <a href="{{ route('profil.check', $p->nrp) }}" class="btn btn-info">Cek</a>
+                                        <a href="{{ route('profil.edit', $p->nrp) }}" class="btn btn-warning">Edit</a>
+                                        <a href="{{ route('profil.delete', $p->nrp) }}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
-
-@include('layouts.style_body')
+    @include('layouts.style_body')
 </body>
 </html>

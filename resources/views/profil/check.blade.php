@@ -8,75 +8,86 @@
     <title>Cek Profil {{ $profil->nama_lengkap }}</title>
 </head>
 <body>
-    <div>
+    <div class="wrapper">
         @include('layouts.bar_navigasi_sdm')
-        <h1>Cek Profil Pegawai</h1>
-        <div class="wrapper">
-            <table class="table table-striped table-bordered">
-                <thead>
-                    <tr class="table-primary">
-                        <th>Nama Lengkap</th>
-                        <th>NRP</th>
-                        <th>Tgl. Kontrak Awal</th>
-                        <th>Tgl. Kontrak Akhir</th>
-                        <th>Status Aktif</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>{{ $profil->nama_lengkap }}</td>
-                        <td>{{ $profil->nrp }}</td>
-                        <td>{{ $profil->tgl_kontrak_awal }}</td>
-                        <td>{{ $profil->tgl_kontrak_akhir }}</td>
-                        <td>{{ $profil->status_aktif }}</td>
-                    </tr>
-                </tbody>
-            </table>
-            <table class="table table-striped table-bordered">
-                <thead>
-                    <tr>
-                        <th>Otoritas</th>
-                        <th>Jenis Kelamin</th>
-                        <th>No. HP</th>
-                        <th>E-Mail</th>
-                        <th>Alamat</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>{{ $profil->id_otoritas }}</td>
-                        <td>{{ $profil->jenis_kelamin }}</td>
-                        <td>{{ $profil->nomor_hp }}</td>
-                        <td>{{ $profil->email }}</td>
-                        <td>{{ $profil->alamat }}</td>
-                    </tr>
-                </tbody>
-            </table>
-            <table class="table table-striped table-bordered">
-                <thead>
-                    <tr class="table-primary">
-                        <td>CU</td>
-                        <td>Kontrak Kerja</td>
-                        <td>Sertifikat</td>
-                        <td>Surat Keputusan</td>
-                        <td>SIP</td>
-                        <td>STR</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>{{ $profil->cu }}</td>
-                        <td>{{ $profil->kontrak_kerja }}</td>
-                        <td>{{ $profil->sertifikat }}</td>
-                        <td>{{ $profil->surat_keputusan }}</td>
-                        <td>{{ $profil->sip }}</td>
-                        <td>{{ $profil->str }}</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h1>Cek Profil Pegawai</h1>
+            </section>
+            <section class="content">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-body">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr class="table-primary">
+                                        <th>Nama Lengkap</th>
+                                        <th>NRP</th>
+                                        <th>Tgl. Kontrak Awal</th>
+                                        <th>Tgl. Kontrak Akhir</th>
+                                        <th>Status Aktif</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ $profil->nama_lengkap }}</td>
+                                        <td>{{ $profil->nrp }}</td>
+                                        <td>{{ $profil->tgl_kontrak_awal }}</td>
+                                        <td>{{ $profil->tgl_kontrak_akhir }}</td>
+                                        <td>{{ $profil->status_aktif }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div></div>
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Otoritas</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>No. HP</th>
+                                        <th>E-Mail</th>
+                                        <th>Alamat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ $profil->id_otoritas }}</td>
+                                        <td>{{ $profil->jenis_kelamin }}</td>
+                                        <td>{{ $profil->nomor_hp }}</td>
+                                        <td>{{ $profil->email }}</td>
+                                        <td>{{ $profil->alamat }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div></div>
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr class="table-primary">
+                                        <td>CU</td>
+                                        <td>Kontrak Kerja</td>
+                                        <td>Sertifikat</td>
+                                        <td>Surat Keputusan</td>
+                                        <td>SIP</td>
+                                        <td>STR</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ $profil->cu }}</td>
+                                        <td>{{ $profil->kontrak_kerja }}</td>
+                                        <td>{{ $profil->sertifikat }}</td>
+                                        <td>{{ $profil->surat_keputusan }}</td>
+                                        <td>{{ $profil->sip }}</td>
+                                        <td>{{ $profil->str }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
-
-@include('layouts.style_body')
+    @include('layouts.style_body')
 </body>
 </html>
