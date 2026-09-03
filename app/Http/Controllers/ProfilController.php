@@ -197,75 +197,15 @@ class ProfilController extends Controller
             'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
             'password' => 'required',
 
-            'cu' => 'max:2048', // Maksimal ukuran file 2MB
-            'kontrak_kerja' => 'max:2048',
-            'sertifikat' => 'max:2048',
-            'surat_keputusan' => 'max:2048',
-            'sip' => 'max:2048',
-            'str' => 'max:2048',
+            'cu' => 'nullable|max:2048', // Maksimal ukuran file 2MB
+            'kontrak_kerja' => 'nullable|max:2048',
+            'sertifikat' => 'nullable|max:2048',
+            'surat_keputusan' => 'nullable|max:2048',
+            'sip' => 'nullable|max:2048',
+            'str' => 'nullable|max:2048',
         ]);
-
-        if ($file1 = $request->file('cu')) {
-            $file1Path = public_path('uploads/cu/' . $request->cu);
-            if (file_exists($file1Path)) {
-                unlink($file1Path); // Hapus file lama jika ada
-            }
-            $destinasiFile1 = 'uploads/cu/'; // path tujuan penyimpanan file
-            $namaFile1 = date('YmdHis') . '_' . $file1->getClientOriginalName();
-            $file1->move($destinasiFile1, $namaFile1);
-            $cu = $namaFile1; //save image
-        }
-        if ($file2 = $request->file('kontrak_kerja')) {
-            $file2Path = public_path('uploads/kontrak_kerja/' . $request->kontrak_kerja);
-            if (file_exists($file2Path)) {
-                unlink($file2Path); // Hapus file lama jika ada
-            }
-            $destinasiFile2 = 'uploads/kontrak_kerja/';
-            $namaFile2 = date('YmdHis') . '_' . $file2->getClientOriginalName();
-            $file2->move($destinasiFile2, $namaFile2);
-            $kontrakKerja = $namaFile2; //save image
-        }
-        if ($file3 = $request->file('sertifikat')) {
-            $file3Path = public_path('uploads/sertifikat/' . $request->sertifikat);
-            if (file_exists($file3Path)) {
-                unlink($file3Path); // Hapus file lama jika ada
-            }
-            $destinasiFile3 = 'uploads/sertifikat/';
-            $namaFile3 = date('YmdHis') . '_' . $file3->getClientOriginalName();
-            $file3->move($destinasiFile3, $namaFile3);
-            $sertifikat = $namaFile3; //save image
-        }
-        if ($file4 = $request->file('surat_keputusan')) {
-            $file4Path = public_path('uploads/surat_keputusan/' . $request->surat_keputusan);
-            if (file_exists($file4Path)) {
-                unlink($file4Path); // Hapus file lama jika ada
-            }
-            $destinasiFile4 = 'uploads/surat_keputusan/';
-            $namaFile4 = date('YmdHis') . '_' . $file4->getClientOriginalName();
-            $file4->move($destinasiFile4, $namaFile4);
-            $suratKeputusan = $namaFile4; //save image
-        }
-        if ($file5 = $request->file('sip')) {
-            $file5Path = public_path('uploads/sip/' . $request->sip);
-            if (file_exists($file5Path)) {
-                unlink($file5Path); // Hapus file lama jika ada
-            }
-            $destinasiFile5 = 'uploads/sip/';
-            $namaFile5 = date('YmdHis') . '_' . $file5->getClientOriginalName();
-            $file5->move($destinasiFile5, $namaFile5);
-            $sip = $namaFile5; //save image
-        }
-        if ($file6 = $request->file('str')) {
-            $file6Path = public_path('uploads/str/' . $request->str);
-            if (file_exists($file6Path)) {
-                unlink($file6Path); // Hapus file lama jika ada
-            }
-            $destinasiFile6 = 'uploads/str/';
-            $namaFile6 = date('YmdHis') . '_' . $file6->getClientOriginalName();
-            $file6->move($destinasiFile6, $namaFile6);
-            $str = $namaFile6; //save image
-        }
-        DB::table('pegawai')->where('nrp', $nrp)->update([
+        $dataLama = DB::table('pegawai')->where('nrp', $nrp)->first();
+        $dataBaru = [
             'nama_lengkap' => $request->nama_lengkap,
             'tgl_kontrak_awal' => $request->tgl_kontrak_awal,
             'tgl_kontrak_akhir' => $request->tgl_kontrak_akhir,
@@ -278,14 +218,77 @@ class ProfilController extends Controller
 
             'username' => $request->username,
             'password' => bcrypt($request->password),
-
-            'cu' => $cu ?? null,
-            'kontrak_kerja' => $kontrakKerja ?? null,
-            'sertifikat' => $sertifikat ?? null,
-            'surat_keputusan' => $suratKeputusan ?? null,
-            'sip' => $sip ?? null,
-            'str' => $str ?? null,
-        ]);
+        ];
+        // logika upload berkas untuk update data
+        if ($request->hasFile('cu')) {
+            // path file tersimpan
+            $filePath_cu = public_path('uploads/cu/' . $dataLama->cu);
+            // hapus file lama
+            if ($dataLama->cu && file_exists($filePath_cu)) {
+                unlink($filePath_cu); // Hapus file lama jika ada
+            }
+            $file_cu = $request->file('cu');
+            $destinasiFile_cu = 'uploads/cu/'; // path tujuan penyimpanan file
+            $namaFile_cu = date('YmdHis') . '_' . $file_cu->getClientOriginalName();
+            $file_cu->move($destinasiFile_cu, $namaFile_cu);
+            $dataBaru['cu'] = $namaFile_cu; //save image
+        }
+        if ($request->hasFile('kontrak_kerja')) {
+            $filePath_kontrakKerja = public_path('uploads/kontrak_kerja/' . $dataLama->kontrak_kerja);
+            if ($dataLama->kontrak_kerja && file_exists($filePath_kontrakKerja)) {
+                unlink($filePath_kontrakKerja); // Hapus file lama jika ada
+            }
+            $file_kontrakKerja = $request->file('kontrak_kerja');
+            $destinasiFile_kontrakKerja = 'uploads/kontrak_kerja/';
+            $namaFile_kontrakKerja = date('YmdHis') . '_' . $file_kontrakKerja->getClientOriginalName();
+            $file_kontrakKerja->move($destinasiFile_kontrakKerja, $namaFile_kontrakKerja);
+            $dataBaru['kontrak_kerja'] = $namaFile_kontrakKerja; //save image
+        }
+        if ($request->hasFile('sertifikat')) {
+            $filePath_sertifikat = public_path('uploads/sertifikat/' . $request->sertifikat);
+            if ($dataLama->sertifikat && file_exists($filePath_sertifikat)) {
+                unlink($filePath_sertifikat); // Hapus file lama jika ada
+            }
+            $file_sertifikat = $request->file('sertifikat');
+            $destinasiFile_sertifikat = 'uploads/sertifikat/';
+            $namaFile_sertifikat = date('YmdHis') . '_' . $file_sertifikat->getClientOriginalName();
+            $file_sertifikat->move($destinasiFile_sertifikat, $namaFile_sertifikat);
+            $dataBaru['sertifikat'] = $namaFile_sertifikat; //save image
+        }
+        if ($request->hasFile('surat_keputusan')) {
+            $file4Path = public_path('uploads/surat_keputusan/' . $request->surat_keputusan);
+            if ($dataLama->surat_keputusan && file_exists($file4Path)) {
+                unlink($file4Path); // Hapus file lama jika ada
+            }
+            $file4 = $request->file('surat_keputusan');
+            $destinasiFile4 = 'uploads/surat_keputusan/';
+            $namaFile4 = date('YmdHis') . '_' . $file4->getClientOriginalName();
+            $file4->move($destinasiFile4, $namaFile4);
+            $dataBaru['surat_keputusan'] = $namaFile4; //save image
+        }
+        if ($request->hasFile('sip')) {
+            $file5Path = public_path('uploads/sip/' . $request->sip);
+            if ($dataLama->sip && file_exists($file5Path)) {
+                unlink($file5Path); // Hapus file lama jika ada
+            }
+            $file5 = $request->file('sip');
+            $destinasiFile5 = 'uploads/sip/';
+            $namaFile5 = date('YmdHis') . '_' . $file5->getClientOriginalName();
+            $file5->move($destinasiFile5, $namaFile5);
+            $dataBaru['sip'] = $namaFile5; //save image
+        }
+        if ($request->file('str')) {
+            $file6Path = public_path('uploads/str/' . $request->str);
+            if (file_exists($file6Path)) {
+                unlink($file6Path); // Hapus file lama jika ada
+            }
+            $file6 = $request->file('str');
+            $destinasiFile6 = 'uploads/str/';
+            $namaFile6 = date('YmdHis') . '_' . $file6->getClientOriginalName();
+            $file6->move($destinasiFile6, $namaFile6);
+            $dataBaru['str'] = $namaFile6; //save image
+        }
+        DB::table('pegawai')->where('nrp', $nrp)->update($dataBaru);
         // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil diperbarui.');
         return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil diperbarui.');
     }
