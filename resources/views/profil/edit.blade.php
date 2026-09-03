@@ -8,125 +8,159 @@
     <title>Edit Profil {{ $profil->nama_lengkap }}</title>
 </head>
 <body>
-    <div>
-        {{-- @include('layouts.bar_navigasi_sdm') --}}
-        <h1>Edit Profil {{ $profil->nama_lengkap }}</h1>
-        <div class="wrapper">
-            {{-- form update data profil --}}
-            <form action="{{ route('profil.update', $profil->nrp) }}" method="POST" enctype="multipart/form-data">
-                @if(session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
+    <div class="wrapper">
+        @include('layouts.bar_navigasi_sdm')
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h1>Edit Profil {{ $profil->nama_lengkap }}</h1>
+            </section>
+            <section class="content">
+                <div class="container">
+                    <div class="card">
+                        <form action="{{ route('profil.update', $profil->nrp) }}" method="POST" enctype="multipart/form-data">
+                            @if(session('success'))
+                                <div class="alert alert-success">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+                            @if(session('error'))
+                                <div class="alert alert-danger">
+                                    {{ session('error') }}
+                                </div>
+                            @endif
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                            <br><br>
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="nama_lengkap">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap', $profil->nama_lengkap) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nrp">NRP</label>
+                                        <input type="text" class="form-control" id="nrp" name="nrp" value="{{ old('nrp', $profil->nrp) }}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="tgl_kontrak_awal">Tgl. Kontrak Awal</label>
+                                        <input type="date" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" value="{{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tgl_kontrak_akhir">Tgl. Kontrak Akhir</label>
+                                        <input type="date" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" value="{{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="status_aktif">Status Aktif</label>
+                                        <select class="form-control" id="status_aktif" name="status_aktif" value="{{ old('status_aktif', $profil->status_aktif) }}" required>
+                                            <option value="1">Aktif</option>
+                                            <option value="0">Tidak Aktif</option>
+                                        </select>
+                                    </div>
+                                </div>{{$profil->id_otoritas}}
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="id_otoritas">Otoritas</label>
+                                        <select class="form-control" id="id_otoritas" name="id_otoritas" required>
+                                            <option value="1" {{ old('id_otoritas', $profil->id_otoritas) == 1 ? "selected='selected'":""}}>SDM</option> //bugfix menampilkan data lama untuk komponen data pilihan
+                                            <option value="2" {{ old('id_otoritas', $profil->id_otoritas) == 2 ? "selected='selected'":""}}>IPRS</option>
+                                        </select>
+                                        {{-- <select class="form-control " name="id_mapel" id="id_mapel">
+                                        <option value="null" disabled>== Pilih Mata Pelajaran ==</option>
+                                        @foreach ($mapel as $key)
+                                            <option value="{{ $key->id_mapel }}" {{ old('id_mapel', $detailmapel->id_mapel) == $key->id_mapel ? 'selected':'' }}>{{$key->nama_mapel}} </option>
+                                        @endforeach
+                                        </select> --}}{{-- <select class="form-control" name="id_otoritas" id="id_otoritas" required>
+                                            <option value="">Pilih</option>
+                                            @foreach ($otoritas as $)
+
+                                            @endforeach
+                                        </select> --}}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="jenis_kelamin">Jenis Kelamin</label>
+                                        <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" required>
+                                            <option value="L" {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'L' ? "selected='selected'":""}}>Laki-laki</option>
+                                            <option value="P" {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'P' ? "selected='selected'":""}}>Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="nomor_hp">No. HP</label>
+                                        <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" value="{{ old('nomor_hp', $profil->nomor_hp) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">E-Mail</label>
+                                        <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $profil->email) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="alamat">Alamat</label>
+                                        <textarea class="form-control" id="alamat" name="alamat" rows="3" required>{{ old('alamat', $profil->alamat) }}</textarea>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="username">Username</label>
+                                        <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password">Password</label>
+                                        <input type="text" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label for="cu">CU</label>
+                                        <input type="file" class="form-control" id="cu" name="cu">
+                                        <small>File tersimpan: {{ $profil->cu }}</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="kontrak_kerja">Kontrak Kerja</label>
+                                        <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
+                                        <small>File tersimpan: {{ $profil->kontrak_kerja }}</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sertifikat">Sertifikat</label>
+                                        <input type="file" class="form-control" id="sertifikat" name="sertifikat">
+                                        <small>File tersimpan: {{ $profil->sertifikat }}</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="surat_keputusan">Surat Keputusan</label>
+                                        <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan">
+                                        <small>File tersimpan: {{ $profil->surat_keputusan }}</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sip">SIP</label>
+                                        <input type="file" class="form-control" id="sip" name="sip">
+                                        <small>File tersimpan: {{ $profil->sip }}</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="str">STR</label>
+                                        <input type="file" class="form-control" id="str" name="str">
+                                        <small>File tersimpan: {{ $profil->str }}</small>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                                {{-- kembali ke index profil --}}
+                                <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
+                            </div>
+                        </form>
                     </div>
-                @endif
-                @if(session('error'))
-                    <div class="alert alert-danger">
-                        {{ session('error') }}
-                    </div>
-                @endif
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-                <br><br>
-                @csrf
-                @method('PUT')
-                <div class="form-group">
-                    <label for="nama_lengkap">Nama Lengkap</label>
-                    <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap', $profil->nama_lengkap) }}" required>
                 </div>
-                <div class="form-group">
-                    <label for="nrp">NRP</label>
-                    <input type="text" class="form-control" id="nrp" name="nrp" value="{{ old('nrp', $profil->nrp) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="tgl_kontrak_awal">Tgl. Kontrak Awal</label>
-                    <input type="date" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" value="{{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="tgl_kontrak_akhir">Tgl. Kontrak Akhir</label>
-                    <input type="date" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" value="{{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="status_aktif">Status Aktif</label>
-                    <select class="form-control" id="status_aktif" name="status_aktif" value="{{ old('status_aktif', $profil->status_aktif) }}" required>
-                        <option value="1">Aktif</option>
-                        <option value="0">Tidak Aktif</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="id_otoritas">Otoritas</label>
-                    <input type="text" class="form-control" id="id_otoritas" name="id_otoritas" value="{{ old('id_otoritas', $profil->id_otoritas) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="jenis_kelamin">Jenis Kelamin</label>
-                    <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" value="{{ old('jenis_kelamin', $profil->jenis_kelamin) }}" required>
-                        <option value="L">Laki-laki</option>
-                        <option value="P">Perempuan</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="nomor_hp">No. HP</label>
-                    <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" value="{{ old('nomor_hp', $profil->nomor_hp) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">E-Mail</label>
-                    <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $profil->email) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="alamat">Alamat</label>
-                    <textarea class="form-control" id="alamat" name="alamat" rows="3" required>{{ old('alamat', $profil->alamat) }}</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="text" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
-                </div>
-                <div class="form-group">
-                    <label for="cu">CU</label>
-                    <input type="file" class="form-control" id="cu" name="cu">
-                    <small>File tersimpan: {{ $profil->cu }}</small>
-                </div>
-                <div class="form-group">
-                    <label for="kontrak_kerja">Kontrak Kerja</label>
-                    <input type="file" class="form-control" id="kontrak_kerja" name="kontrak_kerja">
-                    <small>File tersimpan: {{ $profil->kontrak_kerja }}</small>
-                </div>
-                <div class="form-group">
-                    <label for="sertifikat">Sertifikat</label>
-                    <input type="file" class="form-control" id="sertifikat" name="sertifikat">
-                    <small>File tersimpan: {{ $profil->sertifikat }}</small>
-                </div>
-                <div class="form-group">
-                    <label for="surat_keputusan">Surat Keputusan</label>
-                    <input type="file" class="form-control" id="surat_keputusan" name="surat_keputusan">
-                    <small>File tersimpan: {{ $profil->surat_keputusan }}</small>
-                </div>
-                <div class="form-group">
-                    <label for="sip">SIP</label>
-                    <input type="file" class="form-control" id="sip" name="sip">
-                    <small>File tersimpan: {{ $profil->sip }}</small>
-                </div>
-                <div class="form-group">
-                    <label for="str">STR</label>
-                    <input type="file" class="form-control" id="str" name="str">
-                    <small>File tersimpan: {{ $profil->str }}</small>
-                </div>
-                <button type="submit" class="btn btn-primary">Simpan</button>
-                {{-- kembali ke index profil --}}
-                <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
-            </form>
+            </section>
         </div>
     </div>
-
-@include('layouts.style_body')
+    @include('layouts.style_body')
 </body>
 </html>
