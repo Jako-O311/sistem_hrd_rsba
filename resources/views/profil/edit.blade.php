@@ -37,9 +37,13 @@
                                     </ul>
                                 </div>
                             @endif
-                            <br><br>
+                            {{-- <br><br> --}}
                             @csrf
                             @method('PUT')
+                            <div class="card-header">
+                                {{-- kembali ke index profil --}}
+                                <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
+                            </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="form-group">
@@ -110,14 +114,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group">
-                                        <label for="username">Username</label>
-                                        <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="password">Password</label>
-                                        <input type="text" class="form-control" id="password" name="password" value="{{ old('password', $profil->password) }}" required>
-                                    </div>
+                                    <a href="{{ route('profil.edit_login', $profil->nrp) }}" class="btn btn-warning">Ganti Username dan Password</a>
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
@@ -152,8 +149,6 @@
                                     </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
-                                {{-- kembali ke index profil --}}
-                                <a href="{{ route('profil.index') }}" class="btn btn-secondary">Batal</a>
                             </div>
                         </form>
                     </div>

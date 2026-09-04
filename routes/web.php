@@ -23,8 +23,10 @@ Route::get('/profil/create', 'ProfilController@profilPegawai_create')->name('pro
 Route::post('/profil', 'ProfilController@profilPegawai_store')->name('profil.store');
 Route::get('/profil/{nrp}', 'ProfilController@profilPegawai_cek')->name('profil.check');
 Route::get('/profil/edit/{nrp}', 'ProfilController@profilPegawai_edit')->name('profil.edit');
-Route::put('/profil/{nrp}', 'ProfilController@profilPegawai_update')->name('profil.update');
+Route::put('/profil/update/{nrp}', 'ProfilController@profilPegawai_update')->name('profil.update');
 Route::get('/profil/delete/{nrp}', 'ProfilController@profilPegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
+Route::get('/profil/edit/login/{nrp}', 'ProfilController@profilPegawai_edit_login')->name('profil.edit_login');
+Route::put('/profil/update_login/{nrp}', 'ProfilController@profilPegawai_update_login')->name('profil.update_login');
 
 // manajemen alat medis
 Route::get('/alat_medis', 'AlatMedisController@alatMedis_index')->name('alat_medis.index');
@@ -66,19 +68,19 @@ Route::get('/sop/show/{id}', 'DokumenController@dokumenSOP_show')->name('sop.sho
 
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
-Route::get('/login', function () {
-    return view('login');
-});
-// Route::get('/profil_pegawai', function () {
-//     return view('profil_pegawai');
+// Route::get('/', function () {
+//     return view('welcome');
 // });
-// login
-Route::get('/login', 'LoginController@index')->name('login');
-Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
-Route::get('/logout', 'LoginController@logout')->name('logout');
+// Route::get('/login', function () {
+//     return view('login');
+// });
+// // Route::get('/profil_pegawai', function () {
+// //     return view('profil_pegawai');
+// // });
+// // login
+// Route::get('/login', 'LoginController@index')->name('login');
+// Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
+// Route::get('/logout', 'LoginController@logout')->name('logout');
 
 // Route :: get ('link blade.php', 'link ambil function controller', 'generate link href route')
 // Route::get('/profil_pegawai', 'ProfilController@profilpegawai_ambil')->name('r_profil_pegawai');

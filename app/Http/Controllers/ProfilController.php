@@ -194,8 +194,8 @@ class ProfilController extends Controller
             'email' => 'required',
             'alamat' => 'required',
 
-            'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
-            'password' => 'required',
+            // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
+            // 'password' => 'required',
 
             'cu' => 'nullable|max:2048', // Maksimal ukuran file 2MB
             'kontrak_kerja' => 'nullable|max:2048',
@@ -291,6 +291,24 @@ class ProfilController extends Controller
         DB::table('pegawai')->where('nrp', $nrp)->update($dataBaru);
         // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil diperbarui.');
         return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil diperbarui.');
+    }
+    // fitur ganti username dan password
+    public function profilPegawai_edit_login($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        // return view('profil_pegawai_edit', compact('profil'));
+        return view('profil.edit_login', compact('profil'));
+    }
+    public function profilPegawai_update_login(Request $request, $nrp) {
+        // dd($request->all(), $nrp);
+        $request->validate([
+            'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
+            'password' => 'required|confirmed',
+        ]);
+        DB::table('pegawai')->where('nrp', $nrp)->update([
+            'username' => $request->username,
+            'password' => bcrypt($request->password),
+        ]);
+        return redirect()->route('profil.index')->with('success', 'Data login berhasil diperbarui.');
     }
 
     // menghapus data pegawai
