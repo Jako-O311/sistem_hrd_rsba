@@ -61,6 +61,11 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+
+        'cek_otoritas' => \App\Http\Middleware\CekOtoritas::class,
+        'is_sdm' => \App\Http\Middleware\IsSDM::class,
+        'is_iprs' => \App\Http\Middleware\IsIPRS::class,
+        'is_admin' => \App\Http\Middleware\IsAdmin::class,
     ];
 
     /**
