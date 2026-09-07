@@ -76,6 +76,10 @@ return [
             'model' => App\User::class,
         ],
 
+        // 'pegawai' => [
+        //     'driver' => 'database',
+        //     'table' => 'pegawai',
+        // ],
         'pegawai' => [
             'driver' => 'eloquent',
             'model' => App\Pegawai::class,
