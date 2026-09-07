@@ -204,7 +204,28 @@ class ProfilController extends Controller
             'sip' => 'nullable|max:2048',
             'str' => 'nullable|max:2048',
         ]);
-        $dataLama = DB::table('pegawai')->where('nrp', $nrp)->first();
+        $dataLama = DB::table('pegawai')->where('nrp', $nrp)->first(); // masih perlu perbaikan
+        // $dataLama = DB::table('pegawai')->select(
+        //     'nama_lengkap',
+        //     'tgl_kontrak_awal',
+        //     'tgl_kontrak_akhir',
+        //     'status_aktif',
+        //     'id_otoritas',
+        //     'jenis_kelamin',
+        //     'nomor_hp',
+        //     'email',
+        //     'alamat',
+
+        //     // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
+        //     // 'password' => 'required',
+
+        //     'cu', // Maksimal ukuran file 2MB
+        //     'kontrak_kerja',
+        //     'sertifikat',
+        //     'surat_keputusan',
+        //     'sip',
+        //     'str',
+        // )->where('nrp', $nrp)->first(); // masih perlu perbaikan
         $dataBaru = [
             'nama_lengkap' => $request->nama_lengkap,
             'tgl_kontrak_awal' => $request->tgl_kontrak_awal,

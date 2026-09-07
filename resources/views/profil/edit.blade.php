@@ -67,11 +67,12 @@
                                     <div class="form-group">
                                         <label for="status_aktif">Status Aktif</label>
                                         <select class="form-control" id="status_aktif" name="status_aktif" value="{{ old('status_aktif', $profil->status_aktif) }}" required>
-                                            <option value="1">Aktif</option>
-                                            <option value="0">Tidak Aktif</option>
+                                            <option value="1" {{ old('status_aktif', $profil->status_aktif) == 1 ? "selected='selected'":""}}>Aktif</option>
+                                            <option value="0" {{ old('status_aktif', $profil->status_aktif) == 0 ? "selected='selected'":""}}>Tidak Aktif</option>
                                         </select>
                                     </div>
-                                </div>{{$profil->id_otoritas}}
+                                </div>
+                                {{-- {{$profil->id_otoritas}} --}}
                                 <div class="row">
                                     <div class="form-group">
                                         <label for="id_otoritas">Otoritas</label>
@@ -115,6 +116,10 @@
                                 </div>
                                 <div class="row">
                                     <a href="{{ route('profil.edit_login', $profil->nrp) }}" class="btn btn-warning">Ganti Username dan Password</a>
+                                    <div class="form-group" hidden> // bugfix agar username tidak bernilai null saat update data pegawai
+                                        <label for="username">Username</label>
+                                        <input type="text" class="form-control" id="username" name="username" required value="{{ old('username', $profil->username) }}">
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
