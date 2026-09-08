@@ -215,10 +215,6 @@ class ProfilController extends Controller
         //     'nomor_hp',
         //     'email',
         //     'alamat',
-
-        //     // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
-        //     // 'password' => 'required',
-
         //     'cu', // Maksimal ukuran file 2MB
         //     'kontrak_kerja',
         //     'sertifikat',

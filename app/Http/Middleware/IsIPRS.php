@@ -16,7 +16,9 @@ class IsIPRS
      */
     public function handle($request, Closure $next)
     {
-        if (Auth::guard('pegawai')->user()->id_otoritas == 2) {
+        if (Auth::guard('pegawai')->user()->status_aktif == 0) {
+            return redirect('/')->with('error', 'Pegawai ini sudah tidak aktif.');
+        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 2) {
             return $next($request);
         }
         return redirect('/404');
