@@ -18,7 +18,7 @@ class IsIPRS
     {
         if (Auth::guard('pegawai')->user()->status_aktif == 0) {
             return redirect('/')->with('error', 'Pegawai ini sudah tidak aktif.');
-        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 2) {
+        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 3) {
             return $next($request);
         }
         return redirect('/404');

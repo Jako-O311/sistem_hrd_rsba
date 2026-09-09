@@ -18,7 +18,7 @@ class IsAdmin
     {
         if (Auth::guard('pegawai')->user()->status_aktif == 0) {
             return redirect('/')->with('error', 'Pegawai ini sudah tidak aktif.');
-        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 3) {
+        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 1) {
             return $next($request);
         }
         return redirect('/404');

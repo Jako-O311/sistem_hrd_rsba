@@ -39,9 +39,11 @@ class LoginController extends Controller
         // }
         if (Auth::guard('pegawai')->attempt(['username' => $request->username, 'password' => $request->password])){
             // cek otoritas untuk masuk ke halaman masing-masing
-            if(Auth::guard('pegawai')->user()->id_otoritas == 1) {
+            if (Auth::guard('pegawai')->user()->id_otoritas == 1) {
                 return redirect('profil');
-            } elseif (Auth::guard('pegawai')->user()->id_otoritas == 2) {
+            } elseif(Auth::guard('pegawai')->user()->id_otoritas == 2) {
+                return redirect('profil');
+            } elseif (Auth::guard('pegawai')->user()->id_otoritas == 3) {
                 return redirect('alat_medis');
             }
         }

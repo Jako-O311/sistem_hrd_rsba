@@ -72,8 +72,8 @@
                                     <div class="form-group">
                                         <label for="id_otoritas">Otoritas</label>
                                         <select class="form-control" id="id_otoritas" name="id_otoritas" required>
-                                            <option value="1">SDM</option>
-                                            <option value="2">IPRS</option>
+                                            <option value="2">SDM</option>
+                                            <option value="3">IPRS</option>
                                         </select>
                                     </div>
                                     <div class="form-group">
