@@ -15,20 +15,50 @@ class CekOtoritas
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    // pemetaan otoritas akun pegawai ke id integer id_otoritas
+    protected $mapOtoritas = [
+        'admin' => 1,
+        'sdm'   => 2,
+        'iprs'  => 3,
+    ];
+
+    public function handle($request, Closure $next, ...$otoritas) // memakai ...$otoritas untuk dapat memakai lebih dari satu otoritas sekaligus
     {
+        // // cek apakah sudah login - masih ngebug, perlu perbaikan
+        // if (!Auth::check()) {
+        //     return redirect('login');
+        // }
+
+        // cek apakah status pegawai masih aktif bekerja
         // $status = DB::table('pegawai')->where('id', auth()->user()->status_aktif)->first();
         if (Auth::guard('pegawai')->user()->status_aktif == 0) {
             return redirect('/')->with('error', 'Pegawai ini sudah tidak aktif.');
-        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 1) {
-            return app()->make(IsSDM::class)->handle($request, function ($request) use ($next) {
-                return $next($request);
-            });
-        } elseif (Auth::guard('pegawai')->user()->id_otoritas == 2) {
-            return app()->make(IsIPRS::class)->handle($request, function ($request) use ($next) {
-                return $next($request);
-            });
         }
+        // cek otoritas pegawai
+        $akunOtoritas = (int) Auth::guard('pegawai')->user()->id_otoritas;
+        // mengubah string nama otoritas di route web menjadi integer
+        $izinOtoritas = array_map(function ($izin) {
+            return $this->mapOtoritas[$izin] ?? null; // diberi null untuk fallback jika ada otoritas tidak terdaftar untuk jaga-jaga
+        }, $otoritas);
+        if (in_array($akunOtoritas, $izinOtoritas, true)) {
+            return $next($request);
+        }
+        abort(403,'Hak akses dilarang.');
+
+
+
+        // if (Auth::check() && in_array(Auth::user()->id_otoritas, $otoritas)) { // untuk periksa apakah sudah login dan apa otoritasnya
+        //     return $next($request);
+        // }
+        // elseif (Auth::guard('pegawai')->user()->id_otoritas == 1) {
+        //     return app()->make(IsSDM::class)->handle($request, function ($request) use ($next) {
+        //         return $next($request);
+        //     });
+        // } elseif (Auth::guard('pegawai')->user()->id_otoritas == 2) {
+        //     return app()->make(IsIPRS::class)->handle($request, function ($request) use ($next) {
+        //         return $next($request);
+        //     });
+        // }
         // what the hell am i thinking!?, this is a bad code and bad idea all around. There is no logic in this except my dwindling sanity
     }
 }
