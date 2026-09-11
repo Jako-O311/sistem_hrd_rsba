@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Auth\GenericUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -18,26 +19,27 @@ class LoginController extends Controller
     }
     // fungsi login akun
     public function postlogin(Request $request){
+        // ambil data akun database
+        // $dataPegawai = DB::table('pegawai')->where('nrp', $request->nrp)->first();
         // if(Auth::attempt($request->only('username', 'password'))){
         //     return redirect('pegawai');
         // }
-        // $validate = $request->validate([
-        $request->validate([
+        $validate = $request->validate([
+        // $request->validate([
             'username' => 'required',
             'password' => 'required'
         ]);
+        // dd($validate);
         // cek kredensial akun profil
-        // $kredensial = $request->only('username', 'password');
-        // if (Auth::attempt(
-        //     $kredensial
-        //     // [
-        //     // 'username' => $request->username,
-        //     // 'password' => $request->password,
-        //     // ]
-        // )) {
-        //     return redirect('/profil');
-        // }
-        if (Auth::guard('pegawai')->attempt(['username' => $request->username, 'password' => $request->password])){
+        // $validate = $request->only('username', 'password');
+        if (Auth::guard('pegawai')->attempt($validate)) {
+            // dd(11);
+
+            // Auth::login($request);
+            // $request->session()->regenerate();
+            // dd($request);
+            // dd(Auth::check());
+
             // cek otoritas untuk masuk ke halaman masing-masing
             if (Auth::guard('pegawai')->user()->id_otoritas == 1) {
                 return redirect('profil');
@@ -47,6 +49,16 @@ class LoginController extends Controller
                 return redirect('alat_medis');
             }
         }
+        // if (Auth::guard('pegawai')->attempt(['username' => $request->username, 'password' => $request->password])){
+        //     // cek otoritas untuk masuk ke halaman masing-masing
+        //     if (Auth::guard('pegawai')->user()->id_otoritas == 1) {
+        //         return redirect('profil');
+        //     } elseif(Auth::guard('pegawai')->user()->id_otoritas == 2) {
+        //         return redirect('profil');
+        //     } elseif (Auth::guard('pegawai')->user()->id_otoritas == 3) {
+        //         return redirect('alat_medis');
+        //     }
+        // }
 
 
         // // Perbaikan login sementara - perlu kode yang lebih aman
@@ -69,6 +81,6 @@ class LoginController extends Controller
         if (Auth::guard('pegawai')->check()){
             Auth::guard('pegawai')->logout();
         }
-        return redirect('/');
+        return redirect('login');
     }
 }

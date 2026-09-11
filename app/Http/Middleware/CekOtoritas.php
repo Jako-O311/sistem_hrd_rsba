@@ -24,15 +24,16 @@ class CekOtoritas
 
     public function handle($request, Closure $next, ...$otoritas) // memakai ...$otoritas untuk dapat memakai lebih dari satu otoritas sekaligus
     {
-        // // cek apakah sudah login - masih ngebug, perlu perbaikan
-        // if (!Auth::check()) {
-        //     return redirect('login');
-        // }
-
+        // // cek apakah sudah login
+        // dd(Auth::guard('pegawai')->check());
+        if (Auth::guard('pegawai')->check() == false) {
+            return redirect('login')->withErrors(['msg' =>['Perlu login dahulu.']]);
+        }
         // cek apakah status pegawai masih aktif bekerja
         // $status = DB::table('pegawai')->where('id', auth()->user()->status_aktif)->first();
         if (Auth::guard('pegawai')->user()->status_aktif == 0) {
-            return redirect('/')->with('error', 'Pegawai ini sudah tidak aktif.');
+            Auth::guard('pegawai')->logout(); // bugfix agar token login tetap dihapus
+            return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
         }
         // cek otoritas pegawai
         $akunOtoritas = (int) Auth::guard('pegawai')->user()->id_otoritas;
