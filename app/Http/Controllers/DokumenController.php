@@ -12,6 +12,7 @@ class DokumenController extends Controller
     // menampilkan data dokumen RS
     public function dokumenRS_index() {
         $dokumen_rs = DB::table('dokumen_rs')->get();
+        // $dokumen_rs = DB::table('dokumen_rs')->paginate(10);
         return view('dokumen.dokumen_rs.index', compact('dokumen_rs'));
     }
     // menambah data dokumen RS
@@ -99,6 +100,7 @@ class DokumenController extends Controller
     // menampilkan data dokumen SOP
     public function dokumenSOP_index() {
         $sop = DB::table('dokumen_sop')->get();
+        // $sop = DB::table('dokumen_sop')->paginate(10);
         return view('dokumen.sop.index', compact('sop'));
     }
     // menambah data dokumen SOP

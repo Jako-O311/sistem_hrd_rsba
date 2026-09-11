@@ -11,6 +11,7 @@ class ProfilController extends Controller
     // ambil/menampilkan data pegawai
     public function profilPegawai_ambil() {
         $profil = DB::table('pegawai')->get();
+        // $profil = DB::table('pegawai')->paginate(10);
         // dd($profil);
         // return view('profil_pegawai', compact('profil'));
         return view('profil.index', compact('profil'));

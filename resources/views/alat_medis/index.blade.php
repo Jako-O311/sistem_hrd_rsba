@@ -22,7 +22,7 @@
                             <a href="{{ route('alat_medis.create') }}" class="btn btn-primary">Tambah Alat Medis</a>
                         </div>
                         <div class="card-body">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered" id="tabel1">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -49,6 +49,7 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    {{-- {{ $alat_medis->links() }} --}}
                                 </tbody>
                             </table>
                         </div>

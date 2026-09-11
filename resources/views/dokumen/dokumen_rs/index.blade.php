@@ -24,7 +24,7 @@
                         </div>
                         <div class="card-body">
                             {{-- tampilan daftar berkas tersimpan --}}
-                            <table class="table table-bordered">
+                            <table class="table table-bordered" id="tabel1">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -58,6 +58,7 @@
                                             </td> --}}
                                         </tr>
                                     @endforeach
+                                    {{-- {{ $dokumen_rs->links() }} --}}
                                 </tbody>
                             </table>
                         </div>

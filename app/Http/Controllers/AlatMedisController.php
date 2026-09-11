@@ -10,6 +10,7 @@ class AlatMedisController extends Controller
     // menampilkan data alat medis
     public function alatMedis_index() {
         $alat_medis = DB::table('alat_medis')->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
         return view('alat_medis.index', compact('alat_medis'));
     }
     // menampilkan form tambah data alat medis
@@ -62,6 +63,7 @@ class AlatMedisController extends Controller
     // menampilkan data alat non-medis
     public function alatNonMedis_index() {
         $alat_non_medis = DB::table('alat_non_medis')->get();
+        // $alat_non_medis = DB::table('alat_non_medis')->paginate(10);
         return view('alat_non_medis.index', compact('alat_non_medis'));
     }
     // menampilkan form tambah data alat non-medis

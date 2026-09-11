@@ -22,7 +22,7 @@
                             <a href="{{ route('sop.create') }}" class="btn btn-primary">Tambah SOP</a>
                         </div>
                         <div class="card-body">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered" id="tabel1">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -48,6 +48,7 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    {{-- {{ $sop->links() }} --}}
                                 </tbody>
                             </table>
                         </div>
