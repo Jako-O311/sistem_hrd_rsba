@@ -9,7 +9,8 @@
 </head>
 <body>
     <div class="wrapper">
-        @include('layouts.bar_navigasi_sdm')
+        {{-- @include('layouts.bar_navigasi_sdm') --}}
+        @include('layouts.navbar_sidebar')
         <div class="content-wrapper">
             <section class="content-header">
                 <h1>Profil Pegawai</h1>

@@ -9,18 +9,19 @@
 </head>
 <body>
     <div class="wrapper">
-        @include('layouts.bar_navigasi_iprs')
+        {{-- @include('layouts.bar_navigasi_iprs') --}}
+        @include('layouts.navbar_sidebar')
         <div class="content-wrapper">
             <section class="content-header">
                 <h1>Kelola Data Alat Non-Medis</h1>
             </section>
             <section class="content">
                 <div class="container">
-                    <div class="box">
-                        <div class="box-header with-border">
+                    <div class="card">
+                        <div class="card-header with-border">
                             <a href="{{ route('alat_non_medis.create') }}" class="btn btn-primary">Tambah Alat Medis</a>
                         </div>
-                        <div class="box-body">
+                        <div class="card-body">
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>

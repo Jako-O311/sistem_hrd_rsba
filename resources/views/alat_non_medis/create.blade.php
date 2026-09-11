@@ -9,15 +9,16 @@
 </head>
 <body>
     <div class="wrapper">
-        @include('layouts.bar_navigasi_iprs')
+        {{-- @include('layouts.bar_navigasi_iprs') --}}
+        @include('layouts.navbar_sidebar')
         <div class="content-wrapper">
             <section class="content-header">
                 <h1>Tambah Alat Non-Medis</h1>
             </section>
             <section class="content">
                 <div class="container">
-                    <div class="box">
-                        <div class="box-body">
+                    <div class="card">
+                        <div class="card-body">
                             <form action="{{ route('alat_non_medis.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
