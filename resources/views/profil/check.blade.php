@@ -76,10 +76,10 @@
                                     <tr>
                                         <td><a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->cu }}</a></td>
                                         <td><a href="{{ route('profil.kontrak', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->kontrak_kerja }}</a></td>
-                                        <td>{{ $profil->sertifikat }}</td>
-                                        <td>{{ $profil->surat_keputusan }}</td>
-                                        <td>{{ $profil->sip }}</td>
-                                        <td>{{ $profil->str }}</td>
+                                        <td><a href="{{ route('profil.sertifikat', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->sertifikat }}</a></td>
+                                        <td><a href="{{ route('profil.keputusan', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->surat_keputusan }}</a></td>
+                                        <td><a href="{{ route('profil.sip', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->sip }}</a></td>
+                                        <td><a href="{{ route('profil.str', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->cu }}</a></td>
                                     </tr>
                                 </tbody>
                             </table>

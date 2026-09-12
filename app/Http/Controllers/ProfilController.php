@@ -362,4 +362,56 @@ class ProfilController extends Controller
         }
         return response()->file($publicPath);
     }
+    // menampilkan isi dokumen Sertifikat
+    public function dokumenSertifikat_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->sertifikat) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->sertifikat; // path berkas di tabel database
+        $publicPath = public_path('uploads/sertifikat/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen Surat Keputusan
+    public function dokumenKeputusan_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->surat_keputusan) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->surat_keputusan; // path berkas di tabel database
+        $publicPath = public_path('uploads/surat_keputusan/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen SIP
+    public function dokumenSIP_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->sip) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->sip; // path berkas di tabel database
+        $publicPath = public_path('uploads/sip/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen STR
+    public function dokumenSTR_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->str) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->str; // path berkas di tabel database
+        $publicPath = public_path('uploads/str/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }
