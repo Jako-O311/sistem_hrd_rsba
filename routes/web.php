@@ -39,6 +39,8 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     Route::get('/profil/delete/{nrp}', 'ProfilController@profilPegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
     Route::get('/profil/edit/login/{nrp}', 'ProfilController@profilPegawai_edit_login')->name('profil.edit_login');
     Route::put('/profil/update_login/{nrp}', 'ProfilController@profilPegawai_update_login')->name('profil.update_login');
+    Route::get('/profil/show/cu/{nrp}', 'ProfilController@dokumenCU_show')->name('profil.cu');
+    Route::get('/profil/show/kontrak_kerja/{nrp}', 'ProfilController@dokumenKontrak_show')->name('profil.kontrak');
     // manajemen berkas RS
     Route::get('/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
     Route::get('/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');

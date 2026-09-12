@@ -74,8 +74,8 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>{{ $profil->cu }}</td>
-                                        <td>{{ $profil->kontrak_kerja }}</td>
+                                        <td><a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->cu }}</a></td>
+                                        <td><a href="{{ route('profil.kontrak', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->kontrak_kerja }}</a></td>
                                         <td>{{ $profil->sertifikat }}</td>
                                         <td>{{ $profil->surat_keputusan }}</td>
                                         <td>{{ $profil->sip }}</td>

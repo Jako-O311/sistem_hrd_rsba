@@ -335,4 +335,31 @@ class ProfilController extends Controller
         // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil dihapus.');
         return redirect()->route('profil.index')->with('success', 'Data pegawai berhasil dihapus.');
     }
+
+    // menampilkan isi dokumen CU
+    public function dokumenCU_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->cu) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->cu; // path berkas di tabel database
+        $publicPath = public_path('uploads/cu/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen Kontrak Kerja
+    public function dokumenKontrak_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->kontrak_kerja) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->kontrak_kerja; // path berkas di tabel database
+        $publicPath = public_path('uploads/kontrak_kerja/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }
