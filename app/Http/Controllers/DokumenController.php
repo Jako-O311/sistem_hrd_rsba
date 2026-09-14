@@ -184,4 +184,91 @@ class DokumenController extends Controller
         }
         return response()->file($publicPath);
     }
+
+    // menampilkan data dokumen kerjasama eksternal
+    public function dokumenEksternal_index() {
+        $dokumen_eks = DB::table('dokumen_eks')->get();
+        return view('dokumen.kerjasama_eksternal.index', compact('dokumen_eks'));
+    }
+    // menambah data dokumen eksternal
+    public function dokumenEksternal_create() {
+        return view('dokumen.kerjasama_eksternal.create');
+    }
+    public function dokumenEksternal_store(Request $request) {
+        $url_berkas = ""; // variabel
+        //validasi data
+        $request->validate([
+            'nama_berkas' => 'required',
+            'id_kategori' => 'required',
+            'url_berkas' => 'max:2048',
+        ]);
+        $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
+        // syntax upload berkas
+        if ($file = $request->file('url_berkas')) {
+            $destinasiFile = 'uploads/kerjasama_eksternal'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $url_berkas = $namaFile; // simpan file
+        }
+        // simpan data berkas ke database
+        DB::table('dokumen_eks')->insert([
+            'id' => $id_generate,
+            'nama_berkas' => $request->nama_berkas,
+            'id_kategori' => $request->id_kategori,
+            'url_berkas' => $url_berkas,
+        ]);
+        return redirect()->route('kerjasama_eksternal.index')->with('success', 'Berkas berhasil dimasukan');
+    }
+    // update data dokumen eksternal
+    public function dokumenEksternal_edit($id) {
+        $dokumen_eks = DB::table('dokumen_eks')->where('id', $id)->first();
+        return view('dokumen.kerjasama_eksternal.edit', compact('dokumen_eks'));
+    }
+    public function dokumenEksternal_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'nama_berkas' => 'required',
+            'id_kategori' => 'required',
+            'url_berkas' => 'nullable|max:2048',
+        ]);
+        $dataLama = DB::table('dokumen_eks')->where('id', $id)->first();
+        $dataBaru = [
+            'nama_berkas' => $request->nama_berkas,
+            'id_kategori' => $request->id_kategori,
+        ];
+        // logika mengecek berkas baru
+        if ($request->hasFile('url_berkas')) {
+            // hapus file lama
+            if ($dataLama->url_berkas && file_exists(public_path('uploads/kerjasama_eksternal/' . $dataLama->url_berkas))) {
+                unlink(public_path('uploads/kerjasama_eksternal/' . $dataLama->url_berkas));
+            }
+            // syntax upload berkas
+            $file = $request->file('url_berkas');
+            $destinasiFile = 'uploads/kerjasama_eksternal'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $dataBaru['url_berkas'] = $namaFile; // update file
+        }
+        // update data ke database
+        DB::table('dokumen_eks')->where('id', $id)->update($dataBaru);
+        return redirect()->route('kerjasama_eksternal.index')->with('success', 'Berkas berhasil diupdate');
+    }
+    // hapus dokumen eksternal
+    public function dokumenEksternal_destroy($id) {
+        DB::table('dokumen_eks')->where('id', $id)->delete();
+        return redirect()->route('kerjasama_eksternal.index')->with('success', 'Berkas berhasil dihapus');
+    }
+    // menampilkan isi dokumen
+    public function dokumenEksternal_show($id) {
+        $dokumen_eks = DB::table('dokumen_eks')->where('id', $id)->first();
+        if (!$dokumen_eks) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $dokumen_eks->url_berkas; // path berkas di tabel database
+        $publicPath = public_path('uploads/kerjasama_eksternal/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }
