@@ -29,7 +29,8 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Nama</th>
-                                        <th>Tgl. MOU</th>
+                                        <th>Deskripsi</th>
+                                        {{-- <th>Tgl MOU</th> --}}
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -38,7 +39,8 @@
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $dokumen->nama }}</td>
-                                            <td>{{ $dokumen->tgl_mou }}</td>
+                                            <td>{{ $dokumen->deskripsi }}</td>
+                                            {{-- <td>{{ $dokumen->tgl_mou }}</td> --}}
                                             <td>
                                                 <a href="{{ route('dokumen_rs.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
                                                 {{-- <a href="#" class="btn btn-primary">Cek Dokumen</a> --}}

@@ -24,6 +24,7 @@ class DokumenController extends Controller
         //validasi data
         $request->validate([
             'nama' => 'required',
+            'deskripsi' => 'required',
             'tgl_mou' => 'required',
             'url_berkas' => 'max:2048',
         ]);
@@ -39,6 +40,7 @@ class DokumenController extends Controller
         DB::table('dokumen_rs')->insert([
             'id' => $id_generate,
             'nama' => $request->nama,
+            'deskripsi' => $request->deskripsi,
             'tgl_mou' => $request->tgl_mou,
             'url_berkas' => $url_berkas,
         ]);
@@ -53,12 +55,14 @@ class DokumenController extends Controller
         // validasi data
         $request->validate([
             'nama' => 'required',
+            'deskripsi' => 'required',
             'tgl_mou' => 'required',
             'url_berkas' => 'nullable|max:2048',
         ]);
         $dataLama = DB::table('dokumen_rs')->where('id', $id)->first();
         $dataBaru = [
             'nama' => $request->nama,
+            'deskripsi' => $request->deskripsi,
             'tgl_mou' => $request->tgl_mou,
         ];
         // logika mengecek berkas baru

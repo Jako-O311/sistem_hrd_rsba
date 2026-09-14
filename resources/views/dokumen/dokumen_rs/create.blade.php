@@ -25,9 +25,13 @@
                                     <label for="nama">Nama Dokumen</label>
                                     <input type="text" name="nama" id="nama" class="form-control" required>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" hidden>
                                     <label for="nama">Tgl. MOU</label>
-                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" required>
+                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deskripsi">Deskripsi</label>
+                                    <textarea type="text" name="deskripsi" id="deskripsi" class="form-control" required></textarea>
                                 </div>
                                 <div class="form-group">
                                     <label for="nama">Upload Dokumen</label>
