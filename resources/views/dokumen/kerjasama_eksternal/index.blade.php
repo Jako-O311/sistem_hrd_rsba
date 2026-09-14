@@ -18,7 +18,7 @@
                 <div class="container">
                     <div class="card">
                         <div class="card-header with-border">
-                            <a href="{{ route('#.create') }}" class="btn btn-primary">Tambah Dokumen Eksternal</a>
+                            <a href="{{ route('kerjasama_eksternal.create') }}" class="btn btn-primary">Tambah Dokumen Eksternal</a>
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered" id="tabel1">
@@ -37,9 +37,9 @@
                                             <td>{{ $dokumen->nama_berkas }}</td>
                                             <td>{{ $dokumen->id_kategori }}</td>
                                             <td>
-                                                <a href="{{ route('#.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
-                                                <a href="{{ route('#.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>
-                                                <form action="{{ route('#.destroy', $dokumen->id) }}" method="POST">
+                                                <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
+                                                <a href="{{ route('kerjasama_eksternal.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>
+                                                <form action="{{ route('kerjasama_eksternal.destroy', $dokumen->id) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>

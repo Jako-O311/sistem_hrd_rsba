@@ -97,7 +97,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="{{ route('kerjasama_eksternal.index') }}" class="nav-link {{ Request::is('dokumen_eks') ? 'active' : '' }}" class="nav-link">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Kerjasama Eksternal</p>
                             </a>
