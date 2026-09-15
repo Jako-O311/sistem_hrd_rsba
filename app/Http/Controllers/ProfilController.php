@@ -37,6 +37,7 @@ class ProfilController extends Controller
         $suratKeputusan = "";
         $sip = "";
         $str = "";
+        $dokumen_lain = "";
         // validasi data
         // $validate = $request->validate([
         $request->validate([
@@ -60,6 +61,7 @@ class ProfilController extends Controller
             'surat_keputusan' => 'max:2048',
             'sip' => 'max:2048',
             'str' => 'max:2048',
+            'dokumen_lain' => 'max:2048',
         ]);
         // upload file
         if ($file1 = $request->file('cu')) {
@@ -102,6 +104,12 @@ class ProfilController extends Controller
             $file6->move($destinasiFile6, $namaFile6);
             $str = $namaFile6; //save image
         }
+        if ($file_lain = $request->file('dokumen_lain')) {
+            $destinasiFile_lain = 'uploads/dokumen_lain/';
+            $namaFile_lain = date('YmdHis') . '_' . $file_lain->getClientOriginalName();
+            $file_lain->move($destinasiFile_lain, $namaFile_lain);
+            $dokumen_lain = $namaFile_lain; //save image
+        }
         // dd($request->all(), $cu, $kontrakKerja, $sertifikat, $suratKeputusan, $sip, $str);
 
         // simpan data ke database
@@ -126,6 +134,7 @@ class ProfilController extends Controller
             'surat_keputusan' => $suratKeputusan ?? null,
             'sip' => $sip ?? null,
             'str' => $str ?? null,
+            'dokumen_lain' => $dokumen_lain ?? null,
         ]);
 
         // $file1 = $request->file('cu');
@@ -204,6 +213,7 @@ class ProfilController extends Controller
             'surat_keputusan' => 'nullable|max:2048',
             'sip' => 'nullable|max:2048',
             'str' => 'nullable|max:2048',
+            'dokumen_lain' => 'nullable|max:2048',
         ]);
         $dataLama = DB::table('pegawai')->where('nrp', $nrp)->first(); // masih perlu perbaikan
         // $dataLama = DB::table('pegawai')->select(
@@ -305,6 +315,17 @@ class ProfilController extends Controller
             $namaFile6 = date('YmdHis') . '_' . $file6->getClientOriginalName();
             $file6->move($destinasiFile6, $namaFile6);
             $dataBaru['str'] = $namaFile6; //save image
+        }
+        if ($request->file('dokumen_lain')) {
+            $file7Path = public_path('uploads/dokumen_lain/' . $request->dokumen_lain);
+            if (file_exists($file7Path)) {
+                unlink($file7Path); // Hapus file lama jika ada
+            }
+            $file7 = $request->file('dokumen_lain');
+            $destinasiFile7 = 'uploads/dokumen_lain/';
+            $namaFile7 = date('YmdHis') . '_' . $file7->getClientOriginalName();
+            $file7->move($destinasiFile7, $namaFile7);
+            $dataBaru['dokumen_lain'] = $namaFile7; //save image
         }
         DB::table('pegawai')->where('nrp', $nrp)->update($dataBaru);
         // return redirect()->route('r_profil_pegawai')->with('success', 'Data pegawai berhasil diperbarui.');
@@ -409,6 +430,18 @@ class ProfilController extends Controller
         }
         $filePath = $profil->str; // path berkas di tabel database
         $publicPath = public_path('uploads/str/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }// menampilkan isi dokumen lain
+    public function dokumenLain_show($nrp) {
+        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        if (!$profil->dokumen_lain) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $profil->dokumen_lain; // path berkas di tabel database
+        $publicPath = public_path('uploads/dokumen_lain/' . $filePath); // path berkas yang tersimpan di sistem
         if (!file_exists($publicPath)) {
             abort(404, 'File tidak ditemukan di server.');
         }

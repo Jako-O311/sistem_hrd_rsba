@@ -134,6 +134,10 @@
                                         <label for="str">STR</label>
                                         <input type="file" class="form-control" id="str" name="str">
                                     </div>
+                                    <div class="form-group">
+                                        <label for="dokumen_lain">Dokumen Lain</label>
+                                        <input type="file" class="form-control" id="dokumen_lain" name="dokumen_lain">
+                                    </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
                                 {{-- kembali ke index profil --}}
