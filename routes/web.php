@@ -45,6 +45,7 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     Route::get('/profil/show/surat_keputusan/{nrp}', 'ProfilController@dokumenKeputusan_show')->name('profil.keputusan');
     Route::get('/profil/show/sip/{nrp}', 'ProfilController@dokumenSIP_show')->name('profil.sip');
     Route::get('/profil/show/str/{nrp}', 'ProfilController@dokumenSTR_show')->name('profil.str');
+    Route::get('/profil/show/dokumen_lain/{nrp}', 'ProfilController@dokumenLain_show')->name('profil.dokumen_lain');
     // manajemen berkas RS
     Route::get('/dokumen/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
     Route::get('/dokumen/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');
