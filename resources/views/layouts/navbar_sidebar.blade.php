@@ -79,25 +79,25 @@
                 {{-- Navbar SDM --}}
 
                 {{-- Navbar Dokumen --}}
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
+                <li class="nav-item {{ Request::is('dokumen/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
+                    <a href="#" class="nav-link Request::is('dokumen/*') ? 'active' : ''">
                     <p>Dokumen<i class="fas fa-angle-left right"></i></p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('dokumen_rs.index') }}" class="nav-link {{ Request::is('dokumen_rs') ? 'active' : '' }}">
+                            <a href="{{ route('dokumen_rs.index') }}" class="nav-link {{ Request::is('dokumen/dokumen_rs') ? 'active' : '' }}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Dokumen RS</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('sop.index') }}" class="nav-link {{ Request::is('sop') ? 'active' : '' }}">
+                            <a href="{{ route('sop.index') }}" class="nav-link {{ Request::is('dokumen/sop') ? 'active' : '' }}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>SOP</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('kerjasama_eksternal.index') }}" class="nav-link {{ Request::is('dokumen_eks') ? 'active' : '' }}" class="nav-link">
+                            <a href="{{ route('kerjasama_eksternal.index') }}" class="nav-link {{ Request::is('dokumen/eksternal') ? 'active' : '' }}" class="nav-link">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Kerjasama Eksternal</p>
                             </a>

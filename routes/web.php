@@ -32,13 +32,13 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     // manajemen profil pegawai
     Route::get('/profil', 'ProfilController@profilPegawai_ambil')->name('profil.index');
     Route::get('/profil/create', 'ProfilController@profilPegawai_create')->name('profil.create');
-    Route::post('/profil', 'ProfilController@profilPegawai_store')->name('profil.store');
-    Route::get('/profil/{nrp}', 'ProfilController@profilPegawai_cek')->name('profil.check');
+    Route::post('/profil/store', 'ProfilController@profilPegawai_store')->name('profil.store');
+    Route::get('/profil/cek/{nrp}', 'ProfilController@profilPegawai_cek')->name('profil.check');
     Route::get('/profil/edit/{nrp}', 'ProfilController@profilPegawai_edit')->name('profil.edit');
     Route::put('/profil/update/{nrp}', 'ProfilController@profilPegawai_update')->name('profil.update');
     Route::get('/profil/delete/{nrp}', 'ProfilController@profilPegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
     Route::get('/profil/edit/login/{nrp}', 'ProfilController@profilPegawai_edit_login')->name('profil.edit_login');
-    Route::put('/profil/update_login/{nrp}', 'ProfilController@profilPegawai_update_login')->name('profil.update_login');
+    Route::put('/profil/update/login/{nrp}', 'ProfilController@profilPegawai_update_login')->name('profil.update_login');
     Route::get('/profil/show/cu/{nrp}', 'ProfilController@dokumenCU_show')->name('profil.cu');
     Route::get('/profil/show/kontrak_kerja/{nrp}', 'ProfilController@dokumenKontrak_show')->name('profil.kontrak');
     Route::get('/profil/show/sertifikat/{nrp}', 'ProfilController@dokumenSertifikat_show')->name('profil.sertifikat');
@@ -46,49 +46,49 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     Route::get('/profil/show/sip/{nrp}', 'ProfilController@dokumenSIP_show')->name('profil.sip');
     Route::get('/profil/show/str/{nrp}', 'ProfilController@dokumenSTR_show')->name('profil.str');
     // manajemen berkas RS
-    Route::get('/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
-    Route::get('/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');
-    Route::post('/dokumen_rs', 'DokumenController@dokumenRS_store')->name('dokumen_rs.store');
-    Route::get('/dokumen_rs/edit/{id}', 'DokumenController@dokumenRS_edit')->name('dokumen_rs.edit');
-    Route::put('/dokumen_rs/{id}', 'DokumenController@dokumenRS_update')->name('dokumen_rs.update');
-    Route::delete('/dokumen_rs/{id}', 'DokumenController@dokumenRS_destroy')->name('dokumen_rs.destroy');
+    Route::get('/dokumen/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
+    Route::get('/dokumen/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');
+    Route::post('/dokumen/dokumen_rs/store', 'DokumenController@dokumenRS_store')->name('dokumen_rs.store');
+    Route::get('/dokumen/dokumen_rs/edit/{id}', 'DokumenController@dokumenRS_edit')->name('dokumen_rs.edit');
+    Route::put('/dokumen/dokumen_rs/update/{id}', 'DokumenController@dokumenRS_update')->name('dokumen_rs.update');
+    Route::delete('/dokumen/dokumen_rs/delete/{id}', 'DokumenController@dokumenRS_destroy')->name('dokumen_rs.destroy');
     // melihat isi berkas RS
-    Route::get('/dokumen_rs/show/{id}', 'DokumenController@dokumenRS_show')->name('dokumen_rs.show');
+    Route::get('/dokumen/dokumen_rs/show/{id}', 'DokumenController@dokumenRS_show')->name('dokumen_rs.show');
     // manajemen berkas SOP
-    Route::get('/sop', 'DokumenController@dokumenSOP_index')->name('sop.index');
-    Route::get('/sop/create', 'DokumenController@dokumenSOP_create')->name('sop.create');
-    Route::post('/sop', 'DokumenController@dokumenSOP_store')->name('sop.store');
-    Route::get('/sop/edit/{id}', 'DokumenController@dokumenSOP_edit')->name('sop.edit');
-    Route::put('/sop/{id}', 'DokumenController@dokumenSOP_update')->name('sop.update');
-    Route::delete('/sop/{id}', 'DokumenController@dokumenSOP_destroy')->name('sop.destroy');
+    Route::get('/dokumen/sop', 'DokumenController@dokumenSOP_index')->name('sop.index');
+    Route::get('/dokumen/sop/create', 'DokumenController@dokumenSOP_create')->name('sop.create');
+    Route::post('/dokumen/sop/store', 'DokumenController@dokumenSOP_store')->name('sop.store');
+    Route::get('/dokumen/sop/edit/{id}', 'DokumenController@dokumenSOP_edit')->name('sop.edit');
+    Route::put('/dokumen/sop/update/{id}', 'DokumenController@dokumenSOP_update')->name('sop.update');
+    Route::delete('/dokumen/sop/delete/{id}', 'DokumenController@dokumenSOP_destroy')->name('sop.destroy');
     // melihat isi berkas SOP
-    Route::get('/sop/show/{id}', 'DokumenController@dokumenSOP_show')->name('sop.show');
+    Route::get('/dokumen/sop/show/{id}', 'DokumenController@dokumenSOP_show')->name('sop.show');
     // manajemen dokumen kerjasama eksternal
-    Route::get('/eksternal', 'DokumenController@dokumenEksternal_index')->name('kerjasama_eksternal.index');
-    Route::get('/eksternal/create', 'DokumenController@dokumenEksternal_create')->name('kerjasama_eksternal.create');
-    Route::post('/eksternal', 'DokumenController@dokumenEksternal_store')->name('kerjasama_eksternal.store');
-    Route::get('/eksternal/edit/{id}', 'DokumenController@dokumenEksternal_edit')->name('kerjasama_eksternal.edit');
-    Route::put('/eksternal/{id}', 'DokumenController@dokumenEksternal_update')->name('kerjasama_eksternal.update');
-    Route::delete('/eksternal/{id}', 'DokumenController@dokumenEksternal_destroy')->name('kerjasama_eksternal.destroy');
+    Route::get('/dokumen/eksternal', 'DokumenController@dokumenEksternal_index')->name('kerjasama_eksternal.index');
+    Route::get('/dokumen/eksternal/create', 'DokumenController@dokumenEksternal_create')->name('kerjasama_eksternal.create');
+    Route::post('/dokumen/eksternal/store', 'DokumenController@dokumenEksternal_store')->name('kerjasama_eksternal.store');
+    Route::get('/dokumen/eksternal/edit/{id}', 'DokumenController@dokumenEksternal_edit')->name('kerjasama_eksternal.edit');
+    Route::put('/dokumen/eksternal/update/{id}', 'DokumenController@dokumenEksternal_update')->name('kerjasama_eksternal.update');
+    Route::delete('/dokumen/eksternal/delete/{id}', 'DokumenController@dokumenEksternal_destroy')->name('kerjasama_eksternal.destroy');
     // melihat isi berkas eksternal
-    Route::get('/eksternal/show/{id}', 'DokumenController@dokumenEksternal_show')->name('kerjasama_eksternal.show');
+    Route::get('/dokumen/eksternal/show/{id}', 'DokumenController@dokumenEksternal_show')->name('kerjasama_eksternal.show');
 });
 Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     // manajemen alat medis
     Route::get('/alat_medis', 'AlatMedisController@alatMedis_index')->name('alat_medis.index');
     Route::get('/alat_medis/create', 'AlatMedisController@alatMedis_create')->name('alat_medis.create');
-    Route::post('/alat_medis', 'AlatMedisController@alatMedis_store')->name('alat_medis.store');
+    Route::post('/alat_medis/store', 'AlatMedisController@alatMedis_store')->name('alat_medis.store');
     Route::get('/alat_medis/edit/{id}', 'AlatMedisController@alatMedis_edit')->name('alat_medis.edit');
-    Route::put('/alat_medis/{id}', 'AlatMedisController@alatMedis_update')->name('alat_medis.update');
-    Route::delete('/alat_medis/{id}', 'AlatMedisController@alatMedis_destroy')->name('alat_medis.destroy');
+    Route::put('/alat_medis/update/{id}', 'AlatMedisController@alatMedis_update')->name('alat_medis.update');
+    Route::delete('/alat_medis/delete/{id}', 'AlatMedisController@alatMedis_destroy')->name('alat_medis.destroy');
     // manajemen alat non-medis
     // Route::get('/alat_non_medis', 'AlatMedisController@alatNonMedis_index')->nama('alat_non_medis.index');
     Route::get('/alat_non_medis', 'AlatMedisController@alatNonMedis_index')->name('alat_non_medis.index');
     Route::get('/alat_non_medis/create', 'AlatMedisController@alatNonMedis_create')->name('alat_non_medis.create');
-    Route::post('/alat_non_medis', 'AlatMedisController@alatNonMedis_store')->name('alat_non_medis.store');
+    Route::post('/alat_non_medis/store', 'AlatMedisController@alatNonMedis_store')->name('alat_non_medis.store');
     Route::get('/alat_non_medis/edit/{id}', 'AlatMedisController@alatNonMedis_edit')->name('alat_non_medis.edit');
-    Route::put('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_update')->name('alat_non_medis.update');
-    Route::delete('/alat_non_medis/{id}', 'AlatMedisController@alatNonMedis_destroy')->name('alat_non_medis.destroy');
+    Route::put('/alat_non_medis/update/{id}', 'AlatMedisController@alatNonMedis_update')->name('alat_non_medis.update');
+    Route::delete('/alat_non_medis/delete/{id}', 'AlatMedisController@alatNonMedis_destroy')->name('alat_non_medis.destroy');
 });
 
 
