@@ -153,6 +153,11 @@
                                         <input type="file" class="form-control" id="str" name="str">
                                         <small>File tersimpan: {{ $profil->str }}</small>
                                     </div>
+                                    <div class="form-group">
+                                        <label for="dokumen_lain">Dokumen Lain</label>
+                                        <input type="file" class="form-control" id="dokumen_lain" name="dokumen_lain">
+                                        <small>File tersimpan: {{ $profil->dokumen_lain }}</small>
+                                    </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
                             </div>
