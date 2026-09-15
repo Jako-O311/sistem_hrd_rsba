@@ -21,12 +21,14 @@
                             <a href="{{ route('kerjasama_eksternal.create') }}" class="btn btn-primary">Tambah Dokumen Eksternal</a>
                         </div>
                         <div class="card-body">
-                            <table class="table table-bordered" id="tabel1">
+                            <table class="table table-bordered" id="tabel1" style="width: 100%">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th style="width: 5%">No</th>
                                         <th>Nama Berkas</th>
+                                        <th>Deskripsi</th>
                                         <th>Kategori</th>
+                                        <th style="width: 12%">Tgl. MOU</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -34,10 +36,12 @@
                                     @foreach ($dokumen_eks as $index => $dokumen)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{{ $dokumen->nama_berkas }}</td>
-                                            <td>{{ $dokumen->id_kategori }}</td>
-                                            <td>
-                                                <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
+                                            <td style="max-width: 3cm">{{ $dokumen->nama_berkas }}</td>
+                                            <td style="max-width: 5cm">{{ $dokumen->deskripsi }}</td>
+                                            <td style="max-width: 1cm">{{ $dokumen->kategori }}</td>
+                                            <td style="max-width: 1cm">{{ $dokumen->tgl_mou }}</td>
+                                            <td style="max-width: 2cm">
+                                                <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek</a>
                                                 <a href="{{ route('kerjasama_eksternal.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>
                                                 <form action="{{ route('kerjasama_eksternal.destroy', $dokumen->id) }}" method="POST">
                                                     @csrf

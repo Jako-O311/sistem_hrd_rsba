@@ -26,6 +26,10 @@
                                     <input type="text" name="nama_berkas" id="nama_berkas" class="form-control" required>
                                 </div>
                                 <div class="form-group">
+                                    <label for="deskripsi">Deskripsi</label>
+                                    <textarea name="deskripsi" id="deskripsi" class="form-control" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
                                     <select name="id_kategori" id="id_kategori" class="form-control" required>
                                         <option value="1">Surat Permohonan</option>
@@ -35,7 +39,11 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="dokumen">Upload Dokumen</label>
+                                    <label for="tgl_mou">Tgl. MOU</label>
+                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="url_berkas">Upload Dokumen</label>
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

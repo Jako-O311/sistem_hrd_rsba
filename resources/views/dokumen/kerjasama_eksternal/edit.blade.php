@@ -27,6 +27,10 @@
                                     <input type="text" name="nama_berkas" id="nama_berkas" class="form-control" value="{{ old('nama_berkas', $dokumen_eks->nama_berkas) }}" required>
                                 </div>
                                 <div class="form-group">
+                                    <label for="deskripsi">Deskripsi</label>
+                                    <textarea name="deskripsi" id="deskripsi" class="form-control" rows="3">{{ old('deskripsi', $dokumen_eks->deskripsi) }}</textarea>
+                                </div>
+                                <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
                                     <select name="id_kategori" id="id_kategori" class="form-control" required>
                                         <option value="1" {{ old('id_kategori', $dokumen_eks->id_kategori) == '1' ? "selected='selected'":""}}>Surat Permohonan</option>
@@ -34,6 +38,10 @@
                                         <option value="3" {{ old('id_kategori', $dokumen_eks->id_kategori) == '3' ? "selected='selected'":""}}>PKS</option>
                                         <option value="4" {{ old('id_kategori', $dokumen_eks->id_kategori) == '4' ? "selected='selected'":""}}>SPK</option>
                                     </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tgl_mou">Tgl. MOU</label>
+                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" value="{{ old('tgl_mou', $dokumen_eks->tgl_mou) }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="dokumen">Upload Dokumen</label>

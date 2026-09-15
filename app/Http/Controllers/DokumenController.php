@@ -191,7 +191,10 @@ class DokumenController extends Controller
 
     // menampilkan data dokumen kerjasama eksternal
     public function dokumenEksternal_index() {
-        $dokumen_eks = DB::table('dokumen_eks')->get();
+        // $dokumen_eks = DB::table('dokumen_eks')->get();
+        $dokumen_eks = DB::table('dokumen_eks')->join('kategori_berkas_eks', 'dokumen_eks.id_kategori', '=', 'kategori_berkas_eks.id')
+        ->select('dokumen_eks.*', 'kategori_berkas_eks.kategori as kategori')
+        ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen 
         return view('dokumen.kerjasama_eksternal.index', compact('dokumen_eks'));
     }
     // menambah data dokumen eksternal
@@ -203,7 +206,9 @@ class DokumenController extends Controller
         //validasi data
         $request->validate([
             'nama_berkas' => 'required',
+            'deskripsi' => 'required',
             'id_kategori' => 'required',
+            'tgl_mou' => 'required',
             'url_berkas' => 'max:2048',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
@@ -218,7 +223,9 @@ class DokumenController extends Controller
         DB::table('dokumen_eks')->insert([
             'id' => $id_generate,
             'nama_berkas' => $request->nama_berkas,
+            'deskripsi' => $request->deskripsi,
             'id_kategori' => $request->id_kategori,
+            'tgl_mou' => $request->tgl_mou,
             'url_berkas' => $url_berkas,
         ]);
         return redirect()->route('kerjasama_eksternal.index')->with('success', 'Berkas berhasil dimasukan');
@@ -232,13 +239,17 @@ class DokumenController extends Controller
         // validasi data
         $request->validate([
             'nama_berkas' => 'required',
+            'deskripsi' => 'required',
             'id_kategori' => 'required',
+            'tgl_mou' => 'required',
             'url_berkas' => 'nullable|max:2048',
         ]);
         $dataLama = DB::table('dokumen_eks')->where('id', $id)->first();
         $dataBaru = [
             'nama_berkas' => $request->nama_berkas,
+            'deskripsi' => $request->deskripsi,
             'id_kategori' => $request->id_kategori,
+            'tgl_mou' => $request->tgl_mou,
         ];
         // logika mengecek berkas baru
         if ($request->hasFile('url_berkas')) {
