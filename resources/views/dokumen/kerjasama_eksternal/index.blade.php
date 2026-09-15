@@ -29,7 +29,7 @@
                                         <th>Deskripsi</th>
                                         <th>Kategori</th>
                                         <th style="width: 12%">Tgl. MOU</th>
-                                        <th>Aksi</th>
+                                        <th style="width: 13%">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
