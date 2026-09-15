@@ -117,6 +117,7 @@ class DokumenController extends Controller
         $request->validate([
             'judul' => 'required',
             'isi' => 'required',
+            'tgl_dikeluarkan' => 'required',
             'url_berkas' => 'max:2048',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
@@ -132,6 +133,7 @@ class DokumenController extends Controller
             'id' => $id_generate,
             'judul' => $request->judul,
             'isi' => $request->isi,
+            'tgl_dikeluarkan' => $request->tgl_dikeluarkan,
             'url_berkas' => $url_berkas,
         ]);
         return redirect()->route('sop.index')->with('success', 'Berkas SOP berhasil dimasukan');
@@ -146,12 +148,14 @@ class DokumenController extends Controller
         $request->validate([
             'judul' => 'required',
             'isi' => 'required',
+            'tgl_dikeluarkan' => 'required',
             'url_berkas' => 'nullable|max:2048',
         ]);
         $dataLama = DB::table('dokumen_sop')->where('id', $id)->first();
         $dataBaru = [
             'judul' => $request->judul,
             'isi' => $request->isi,
+            'tgl_dikeluarkan' => $request->tgl_dikeluarkan,
         ];
         // logika mengecek berkas baru
         if ($request->hasFile('url_berkas')) {

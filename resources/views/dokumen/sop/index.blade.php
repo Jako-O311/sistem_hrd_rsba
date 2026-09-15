@@ -28,6 +28,7 @@
                                         <th>No</th>
                                         <th>Judul</th>
                                         <th>Deskripsi</th>
+                                        <th>Tgl. Dikeluarkan</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -37,6 +38,7 @@
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $dokumen->judul }}</td>
                                             <td>{{ $dokumen->isi }}</td>
+                                            <td>{{ $dokumen->tgl_dikeluarkan }}</td>
                                             <td>
                                                 <a href="{{ route('sop.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek Dokumen</a>
                                                 <a href="{{ route('sop.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>

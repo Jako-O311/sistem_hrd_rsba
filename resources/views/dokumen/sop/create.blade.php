@@ -30,7 +30,11 @@
                                     <textarea type="text" name="isi" id="isi" class="form-control" rows="3" required></textarea>
                                 </div>
                                 <div class="form-group">
-                                    <label for="dokumen">Upload Dokumen</label>
+                                    <label for="tgl_dikeluarkan">Tgl. Dikeluarkan</label>
+                                    <input type="date" name="tgl_dikeluarkan" id="tgl_dikeluarkan" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="url_berkas">Upload Dokumen</label>
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

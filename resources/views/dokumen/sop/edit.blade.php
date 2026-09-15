@@ -31,6 +31,10 @@
                                     <textarea type="text" name="isi" id="isi" class="form-control" rows="3" required>{{ old('isi', $sop->isi) }}</textarea>
                                 </div>
                                 <div class="form-group">
+                                    <label for="tgl_dikeluarkan">Tgl. Dikeluarkan</label>
+                                    <input type="date" name="tgl_dikeluarkan" id="tgl_dikeluarkan" class="form-control" value="{{ old('tgl_dikeluarkan', $sop->tgl_dikeluarkan) }}" required>
+                                </div>
+                                <div class="form-group">
                                     <label for="dokumen">Upload Dokumen</label>
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control">
                                     <small>File tersimpan: <a href="{{ route('sop.show', ['id' => $sop->id]) }}" target="_blank">{{ $sop->url_berkas }}</a></small>
