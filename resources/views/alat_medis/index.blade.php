@@ -46,7 +46,7 @@
                                             <td>{{ $alat->tgl_pengadaan }}</td>
                                             <td>{{ $alat->kalibrasi }}</td>
                                             <td>{{ $alat->kondisi }}</td>
-                                            <td>{{ $alat->id_ruang }}</td>
+                                            <td>{{ $alat->ruang }}</td>
                                             <td>
                                                 <a href="{{ route('alat_medis.edit', $alat->id) }}" class="btn btn-warning">Edit</a>
                                                 <form action="{{ route('alat_medis.destroy', $alat->id) }}" method="POST" style="display:inline-block;">

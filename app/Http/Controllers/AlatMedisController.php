@@ -9,7 +9,10 @@ class AlatMedisController extends Controller
 {
     // menampilkan data alat medis
     public function alatMedis_index() {
-        $alat_medis = DB::table('alat_medis')->get();
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->get();
         // $alat_medis = DB::table('alat_medis')->paginate(10);
         return view('alat_medis.index', compact('alat_medis'));
     }
