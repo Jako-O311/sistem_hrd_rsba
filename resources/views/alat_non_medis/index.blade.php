@@ -39,12 +39,12 @@
                                     @foreach ($alat_non_medis as $index => $alat)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td></td>
+                                            <td>{{ $alat->no_alat }}</td>
                                             <td>{{ $alat->nama }}</td>
                                             <td>{{ $alat->merk }}</td>
                                             <td>{{ $alat->tgl_pengadaan }}</td>
-                                            <td></td>
-                                            <td></td>
+                                            <td>{{ $alat->kondisi }}</td>
+                                            <td>{{ $alat->ruang }}</td>
                                             <td>
                                                 <a href="{{ route('alat_non_medis.edit', $alat->id) }}" class="btn btn-warning">Edit</a>
                                                 <form action="{{ route('alat_non_medis.destroy', $alat->id) }}" method="POST" style="display:inline-block;">

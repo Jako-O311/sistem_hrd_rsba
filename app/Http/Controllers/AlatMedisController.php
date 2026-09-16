@@ -81,8 +81,11 @@ class AlatMedisController extends Controller
 
     // menampilkan data alat non-medis
     public function alatNonMedis_index() {
-        $alat_non_medis = DB::table('alat_non_medis')->get();
+        // $alat_non_medis = DB::table('alat_non_medis')->get();
         // $alat_non_medis = DB::table('alat_non_medis')->paginate(10);
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->get();
         return view('alat_non_medis.index', compact('alat_non_medis'));
     }
     // menampilkan form tambah data alat non-medis
