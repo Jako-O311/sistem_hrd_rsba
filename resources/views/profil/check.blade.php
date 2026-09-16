@@ -13,70 +13,115 @@
         @include('layouts.navbar_sidebar')
         <div class="content-wrapper">
             <section class="content-header">
-                <h1>Cek Profil Pegawai</h1>
+                <h1>Cek Profil {{ $profil->nama_lengkap }}</h1>
             </section>
             <section class="content">
                 <div class="container">
                     <div class="card">
+                        <div class="card-header">
+                            {{-- kembali ke index profil --}}
+                            <a href="{{ route('profil.index') }}" class="btn btn-secondary">Kembali</a>
+                        </div>
                         <div class="card-body">
-                            <form action="#" method="get" enctype="multipart/form-data">
-                                <div class="row">
-                                    <div class="form-group">
-                                        <label for="nama_lengkap">Nama Lengkap</label>
-                                        <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" disabled value="{{ old('nama_lengkap', $profil->nama_lengkap) }}">
+                            <table>
+                                
+                            </table>
+                            <form enctype="multipart/form-data">
+                                <div class="form-group row">
+                                    <label for="nama_lengkap">Nama Lengkap</label>
+                                    <div>
+                                        <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" readonly value="{{ old('nama_lengkap', $profil->nama_lengkap) }}">
                                     </div>
-                                    <div class="form-group">
-                                        <label for="nrp">NRP</label>
-                                        <input type="text" class="form-control" id="nrp" name="nrp" disabled value="{{ old('nrp', $profil->nrp) }}">
+                                </div>
+                                <div class="form-group row">
+                                    <label for="nrp">NRP</label>
+                                    <div>
+                                        <input type="text" class="form-control" id="nrp" name="nrp" readonly value="{{ old('nrp', $profil->nrp) }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
                                         <label for="tgl_kontrak_awal">Tgl. Kontrak Awal</label>
-                                        <input type="text" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" disabled value="{{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}">
+                                        <input type="text" class="form-control" id="tgl_kontrak_awal" name="tgl_kontrak_awal" readonly value="{{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}">
                                     </div>
                                     <div class="form-group">
                                         <label for="tgl_kontrak_akhir">Tgl. Kontrak Akhir</label>
-                                        <input type="text" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" disabled value="{{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}">
+                                        <input type="text" class="form-control" id="tgl_kontrak_akhir" name="tgl_kontrak_akhir" readonly value="{{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}">
                                     </div>
                                     <div class="form-group">
                                         <label for="status_aktif">Status Aktif</label>
-                                        <input type="text" class="form-control" id="status_aktif" name="status_aktif" disabled value="{{ old('status_aktif', $profil->status_aktif) }}">
+                                        {{-- <input type="text" class="form-control" id="status_aktif" name="status_aktif" readonly value="{{ old('status_aktif', $profil->status_aktif) }}"> --}}
+                                        <select class="form-control" id="status_aktif" name="status_aktif" value="{{ old('status_aktif', $profil->status_aktif) }}" disabled>
+                                            <option value="1" {{ old('status_aktif', $profil->status_aktif) == 1 ? "selected='selected'":""}}>Aktif</option>
+                                            <option value="0" {{ old('status_aktif', $profil->status_aktif) == 0 ? "selected='selected'":""}}>Tidak Aktif</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
                                         <label for="id_otoritas">Otoritas</label>
-                                        <input type="text" class="form-control" id="id_otoritas" name="id_otoritas" disabled value="{{ old('id_otoritas', $profil->id_otoritas) }}">
+                                        <input type="text" class="form-control" id="id_otoritas" name="id_otoritas" readonly value="{{ old('otoritas', $profil->otoritas) }}">
                                     </div>
                                     <div class="form-group">
                                         <label for="jenis_kelamin">Jenis Kelamin</label>
-                                        <input type="text" class="form-control" id="jenis_kelamin" name="jenis_kelamin" disabled value="{{ old('jenis_kelamin', $profil->jenis_kelamin) }}">
+                                        {{-- <input type="text" class="form-control" id="jenis_kelamin" name="jenis_kelamin" readonly value="{{ old('jenis_kelamin', $profil->jenis_kelamin) }}"> --}}
+                                        <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" disabled>
+                                            <option value="L" {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'L' ? "selected='selected'":""}}>Laki-laki</option>
+                                            <option value="P" {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'P' ? "selected='selected'":""}}>Perempuan</option>
+                                        </select>
                                     </div>
                                     <div class="form-group">
                                         <label for="nomor_hp">No. HP</label>
-                                        <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" disabled value="{{ old('nomor_hp', $profil->nomor_hp) }}">
+                                        <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" readonly value="{{ old('nomor_hp', $profil->nomor_hp) }}">
                                     </div>
                                     <div class="form-group">
                                         <label for="email">E-Mail</label>
-                                        <input type="text" class="form-control" id="email" name="email" disabled value="{{ old('email', $profil->email) }}">
+                                        <input type="text" class="form-control" id="email" name="email" readonly value="{{ old('email', $profil->email) }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-5">
                                         <label for="alamat">Alamat</label>
-                                        <textarea class="form-control" id="alamat" name="alamat" rows="3" disabled>{{ old('alamat', $profil->alamat) }}</textarea>
+                                        <textarea class="form-control" id="alamat" name="alamat" rows="3" readonly>{{ old('alamat', $profil->alamat) }}</textarea>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group">
-                                        <label for="dokumen">CU</label>
-                                        <a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->cu }}</a>
+                                    <div>
+                                        <div class="form-group">
+                                            <label for="cv">CV</label>
+                                            <a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->cu }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="kontrak_kerja">Kontrak Kerja</label>
+                                            <a href="{{ route('profil.kontrak', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->kontrak_kerja }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="sertifikat">Sertifikat</label>
+                                            <a href="{{ route('profil.sertifikat', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sertifikat }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="surat_keputusan">Surat Keputusan</label>
+                                            <a href="{{ route('profil.keputusan', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->surat_keputusan }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="sip">SIP</label>
+                                            <a href="{{ route('profil.sip', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sip }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="str">STR</label>
+                                            <a href="{{ route('profil.str', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->str }}</a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dokumen_lain">Dokumen Lain</label>
+                                            <a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a>
+                                        </div>
                                     </div>
-                                    
                                 </div>
                             </form>
-                            <table class="table table-striped table-bordered">
+
+
+
+                            {{-- <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr class="table-primary">
                                         <th>Nama Lengkap</th>
@@ -141,7 +186,7 @@
                                         <td><a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" target="_blank">{{ $profil->dokumen_lain }}</a></td>
                                     </tr>
                                 </tbody>
-                            </table>
+                            </table> --}}
                         </div>
                     </div>
                 </div>

@@ -18,7 +18,10 @@ class ProfilController extends Controller
     }
     // cek data pegawai individu
     public function profilPegawai_cek($nrp) {
-        $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        // $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        $profil = DB::table('pegawai')->join('otoritas', 'pegawai.id_otoritas', '=', 'otoritas.id')
+        ->select('pegawai.*', 'otoritas.nama_otoritas as otoritas')
+        ->where('nrp', $nrp)->first();
         // dd($profil);
         // return view('profil_pegawai_cek', compact('profil'));
         return view('profil.check', compact('profil'));
