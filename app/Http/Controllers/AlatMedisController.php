@@ -21,15 +21,23 @@ class AlatMedisController extends Controller
     public function alatMedis_store(Request $request) {
         // validasi data
         $request->validate([
+            'no_alat' => 'required',
             'nama' => 'required',
             'merk' => 'required',
+            'tgl_pengadaan' => 'required',
             'kalibrasi' => 'required',
+            'kondisi' => 'required',
+            'id_ruang' => 'required',
         ]);
         // menyimpan data ke database
         DB::table('alat_medis')->insert([
+            'no_alat' => $request->no_alat,
             'nama' => $request->nama,
             'merk' => $request->merk,
+            'tgl_pengadaan' => $request->tgl_pengadaan,
             'kalibrasi' => $request->kalibrasi,
+            'kondisi' => $request->kondisi,
+            'id_ruang' => $request->id_ruang,
         ]);
         return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil ditambahkan.');
     }
@@ -42,15 +50,23 @@ class AlatMedisController extends Controller
     public function alatMedis_update(Request $request, $id) {
         // validasi data
         $request->validate([
+            'no_alat' => 'required',
             'nama' => 'required',
             'merk' => 'required',
+            'tgl_pengadaan' => 'required',
             'kalibrasi' => 'required',
+            'kondisi' => 'required',
+            'id_ruang' => 'required',
         ]);
         // mengupdate data ke database
         DB::table('alat_medis')->where('id', $id)->update([
+            'no_alat' => $request->no_alat,
             'nama' => $request->nama,
             'merk' => $request->merk,
+            'tgl_pengadaan' => $request->tgl_pengadaan,
             'kalibrasi' => $request->kalibrasi,
+            'kondisi' => $request->kondisi,
+            'id_ruang' => $request->id_ruang,
         ]);
         return redirect()->route('alat_medis.index')->with('success', 'Data alat medis berhasil diupdate.');
     }
@@ -74,15 +90,21 @@ class AlatMedisController extends Controller
     public function alatNonMedis_store(Request $request) {
         // validasi data
         $request->validate([
+            'no_alat' => 'required',
             'nama' => 'required',
             'merk' => 'required',
             'tgl_pengadaan' => 'required',
+            'kondisi' => 'required',
+            'id_ruang' => 'required',
         ]);
         // menyimpan data ke database
         DB::table('alat_non_medis')->insert([
+            'no_alat' => $request->no_alat,
             'nama' => $request->nama,
             'merk' => $request->merk,
             'tgl_pengadaan' => $request->tgl_pengadaan,
+            'kondisi' => $request->kondisi,
+            'id_ruang' => $request->id_ruang,
         ]);
         return redirect()->route('alat_non_medis.index')->with('success', 'Data alat non-medis berhasil ditambahkan.');
     }
@@ -95,15 +117,21 @@ class AlatMedisController extends Controller
     public function alatNonMedis_update(Request $request, $id) {
         // validasi data
         $request->validate([
+            'no_alat' => 'required',
             'nama' => 'required',
             'merk' => 'required',
             'tgl_pengadaan' => 'required',
+            'kondisi' => 'required',
+            'id_ruang' => 'required',
         ]);
         // mengupdate data ke database
         DB::table('alat_non_medis')->where('id', $id)->update([
+            'no_alat' => $request->no_alat,
             'nama' => $request->nama,
             'merk' => $request->merk,
             'tgl_pengadaan' => $request->tgl_pengadaan,
+            'kondisi' => $request->kondisi,
+            'id_ruang' => $request->id_ruang,
         ]);
         return redirect()->route('alat_non_medis.index')->with('success', 'Data alat non-medis berhasil diupdate.');
     }
