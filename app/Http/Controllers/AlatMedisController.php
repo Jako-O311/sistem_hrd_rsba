@@ -146,4 +146,24 @@ class AlatMedisController extends Controller
         DB::table('alat_non_medis')->where('id', $id)->delete();
         return redirect()->route('alat_non_medis.index')->with('success', 'Data alat non-medis berhasil dihapus.');
     }
+    
+    // menampilkan data alat medis per ruangan
+    public function alatMedis_index_Pendaftaran() {
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Pendaftaran')
+        ->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
+        return view('alat_medis.ruang.01_pendaftaran', compact('alat_medis'));
+    }
+    public function alatMedis_index_Farmasi() {
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Farmasi')
+        ->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
+        return view('alat_medis.ruang.02_farmasi', compact('alat_medis'));
+    }
 }

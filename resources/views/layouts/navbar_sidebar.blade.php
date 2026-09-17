@@ -70,15 +70,15 @@
                 </li> --}}
                 {{-- Sidebar Dashboard --}}
 
-                {{-- Navbar SDM --}}
+                {{-- Sidebar SDM --}}
                 <li class="nav-item">
                     <a href="{{ route('profil.index') }}" class="nav-link {{ Request::is('profil') ? 'active' : (Request::is('profil/*') ? 'active' : '') }}">
                     <p>Profil Pegawai</p>
                     </a>
                 </li>
-                {{-- Navbar SDM --}}
+                {{-- Sidebar SDM --}}
 
-                {{-- Navbar Dokumen --}}
+                {{-- Sidebar Dokumen --}}
                 <li class="nav-item {{ Request::is('dokumen/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
                     <a href="#" class="nav-link Request::is('dokumen/*') ? 'active' : ''">
                     <p>Dokumen<i class="fas fa-angle-left right"></i></p>
@@ -110,7 +110,7 @@
                         </li>
                     </ul>
                 </li>
-                {{-- Navbar Dokumen --}}
+                {{-- Sidebar Dokumen --}}
 
                 @if (Auth::guard('pegawai')->user()->id_otoritas == 1 || Auth::guard('pegawai')->user()->id_otoritas == 3)
                 {{-- Sidebar Alat Medis --}}
@@ -120,6 +120,27 @@
                     </a>
                 </li>
                 {{-- Sidebar Alat Medis --}}
+                {{-- Sidebar Alat Medis per Ruang --}}
+                <li class="nav-item {{ Request::is('alat_medis/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
+                    <a href="#" class="nav-link Request::is('alat_medis/*') ? 'active' : ''">
+                    <p>Alat Medis<i class="fas fa-angle-left right"></i></p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_pendaftaran.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/pendaftaran') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Pendaftaran</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_farmasi.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/farmasi') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Farmasi</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{-- Sidebar Alat Medis per Ruang --}}
 
                 {{-- Sidebar Alat Non-medis --}}
                 <li class="nav-item">

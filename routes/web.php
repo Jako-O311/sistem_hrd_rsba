@@ -99,6 +99,9 @@ Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     Route::get('/alat_non_medis/edit/{id}', 'AlatMedisController@alatNonMedis_edit')->name('alat_non_medis.edit');
     Route::put('/alat_non_medis/update/{id}', 'AlatMedisController@alatNonMedis_update')->name('alat_non_medis.update');
     Route::delete('/alat_non_medis/delete/{id}', 'AlatMedisController@alatNonMedis_destroy')->name('alat_non_medis.destroy');
+    // index alat medis ruang pendaftaran
+    Route::get('/alat_medis/ruang/pendaftaran', 'AlatMedisController@alatMedis_index_Pendaftaran')->name('alat_medis_pendaftaran.index');
+    Route::get('/alat_medis/ruang/farmasi', 'AlatMedisController@alatMedis_index_Farmasi')->name('alat_medis_farmasi.index');
 });
 
 
