@@ -73,6 +73,15 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     Route::delete('/dokumen/eksternal/delete/{id}', 'DokumenController@dokumenEksternal_destroy')->name('kerjasama_eksternal.destroy');
     // melihat isi berkas eksternal
     Route::get('/dokumen/eksternal/show/{id}', 'DokumenController@dokumenEksternal_show')->name('kerjasama_eksternal.show');
+    // manajemen dokumen internal
+    Route::get('/dokumen/internal', 'DokumenController@dokumenInternal_index')->name('internal.index');
+    Route::get('/dokumen/internal/create', 'DokumenController@dokumenInternal_create')->name('internal.create');
+    Route::post('/dokumen/internal/store', 'DokumenController@dokumenInternal_store')->name('internal.store');
+    Route::get('/dokumen/internal/edit/{id}', 'DokumenController@dokumenInternal_edit')->name('internal.edit');
+    Route::put('/dokumen/internal/update/{id}', 'DokumenController@dokumenInternal_update')->name('internal.update');
+    Route::delete('/dokumen/internal/delete/{id}', 'DokumenController@dokumenInternal_destroy')->name('internal.destroy');
+    // melihat isi berkas internal
+    Route::get('/dokumen/internal/show/{id}', 'DokumenController@dokumenInternal_show')->name('internal.show');
 });
 Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     // manajemen alat medis

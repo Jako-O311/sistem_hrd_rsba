@@ -290,4 +290,102 @@ class DokumenController extends Controller
         }
         return response()->file($publicPath);
     }
+
+    // menampilkan data dokumen internal
+    public function dokumenInternal_index() {
+        $dokumen_int = DB::table('dokumen_int')->get();
+        // $dokumen_int = DB::table('dokumen_int')->join('kategori_berkas_eks', 'dokumen_int.id_kategori', '=', 'kategori_berkas_eks.id')
+        // ->select('dokumen_int.*', 'kategori_berkas_eks.kategori as kategori')
+        // ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen 
+        return view('dokumen.internal.index', compact('dokumen_int'));
+    }
+    // menambah data dokumen eksternal
+    public function dokumenInternal_create() {
+        return view('dokumen.internal.create');
+    }
+    public function dokumenInternal_store(Request $request) {
+        $url_berkas = ""; // variabel
+        //validasi data
+        $request->validate([
+            'nama_berkas' => 'required',
+            'deskripsi' => 'required',
+            'id_kategori' => 'required',
+            'tanggal' => 'required',
+            'url_berkas' => 'max:2048',
+        ]);
+        $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
+        // syntax upload berkas
+        if ($file = $request->file('url_berkas')) {
+            $destinasiFile = 'uploads/internal'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $url_berkas = $namaFile; // simpan file
+        }
+        // simpan data berkas ke database
+        DB::table('dokumen_int')->insert([
+            'id' => $id_generate,
+            'nama_berkas' => $request->nama_berkas,
+            'deskripsi' => $request->deskripsi,
+            'id_kategori' => $request->id_kategori,
+            'tanggal' => $request->tanggal,
+            'url_berkas' => $url_berkas,
+        ]);
+        return redirect()->route('internal.index')->with('success', 'Berkas berhasil dimasukan');
+    }
+    // update data dokumen eksternal
+    public function dokumenInternal_edit($id) {
+        $dokumen_int = DB::table('dokumen_int')->where('id', $id)->first();
+        return view('dokumen.internal.edit', compact('dokumen_int'));
+    }
+    public function dokumenInternal_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'nama_berkas' => 'required',
+            'deskripsi' => 'required',
+            'id_kategori' => 'required',
+            'tanggal' => 'required',
+            'url_berkas' => 'nullable|max:2048',
+        ]);
+        $dataLama = DB::table('dokumen_int')->where('id', $id)->first();
+        $dataBaru = [
+            'nama_berkas' => $request->nama_berkas,
+            'deskripsi' => $request->deskripsi,
+            'id_kategori' => $request->id_kategori,
+            'tanggal' => $request->tanggal,
+        ];
+        // logika mengecek berkas baru
+        if ($request->hasFile('url_berkas')) {
+            // hapus file lama
+            if ($dataLama->url_berkas && file_exists(public_path('uploads/internal/' . $dataLama->url_berkas))) {
+                unlink(public_path('uploads/internal/' . $dataLama->url_berkas));
+            }
+            // syntax upload berkas
+            $file = $request->file('url_berkas');
+            $destinasiFile = 'uploads/internal'; // path tujuan
+            $namaFile = date('YmdHis') . '_' . $file->getClientOriginalName();
+            $file->move($destinasiFile, $namaFile);
+            $dataBaru['url_berkas'] = $namaFile; // update file
+        }
+        // update data ke database
+        DB::table('dokumen_int')->where('id', $id)->update($dataBaru);
+        return redirect()->route('internal.index')->with('success', 'Berkas berhasil diupdate');
+    }
+    // hapus dokumen eksternal
+    public function dokumenInternal_destroy($id) {
+        DB::table('dokumen_int')->where('id', $id)->delete();
+        return redirect()->route('internal.index')->with('success', 'Berkas berhasil dihapus');
+    }
+    // menampilkan isi dokumen
+    public function dokumenInternal_show($id) {
+        $dokumen_int = DB::table('dokumen_int')->where('id', $id)->first();
+        if (!$dokumen_int) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $dokumen_int->url_berkas; // path berkas di tabel database
+        $publicPath = public_path('uploads/internal/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }

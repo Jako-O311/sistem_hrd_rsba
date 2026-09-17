@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tambah Dokumen Internal</title>
+    @include('layouts.style_head')
+</head>
+<body>
+    <div class="wrapper">
+        {{-- @include('layouts.bar_navigasi_sdm') --}}
+        @include('layouts.navbar_sidebar')
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h1>Tambah Dokumen Internal</h1>
+            </section>
+            <section class="content">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="{{ route('internal.store') }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="nama_berkas">Nama Berkas</label>
+                                    <input type="text" name="nama_berkas" id="nama_berkas" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deskripsi">Deskripsi</label>
+                                    <textarea name="deskripsi" id="deskripsi" class="form-control" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="id_kategori">Kategori</label>
+                                    <select name="id_kategori" id="id_kategori" class="form-control" required>
+                                        <option value="1">Surat Permohonan</option>
+                                        <option value="2">MOU</option>
+                                        <option value="3">PKS</option>
+                                        <option value="4">SPK</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal">Tanggal</label>
+                                    <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="url_berkas">Upload Dokumen</label>
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                                <a href="{{ route('internal.index')}}" class="btn btn-secondary">Batal</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    @include('layouts.style_body')
+</body>
+</html>

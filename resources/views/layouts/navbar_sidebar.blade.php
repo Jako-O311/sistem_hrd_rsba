@@ -102,6 +102,12 @@
                             <p>Kerjasama Eksternal</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('internal.index') }}" class="nav-link {{ Request::is('dokumen/internal') ? 'active' : (Request::is('dokumen/internal/*') ? 'active' : '') }}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Dokumen Internal</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 {{-- Navbar Dokumen --}}
