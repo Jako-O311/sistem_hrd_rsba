@@ -166,4 +166,31 @@ class AlatMedisController extends Controller
         // $alat_medis = DB::table('alat_medis')->paginate(10);
         return view('alat_medis.ruang.02_farmasi', compact('alat_medis'));
     }
+    public function alatMedis_index_IGD() {
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'IGD')
+        ->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
+        return view('alat_medis.ruang.03_igd', compact('alat_medis'));
+    }
+    public function alatMedis_index_IKO() {
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'IKO')
+        ->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
+        return view('alat_medis.ruang.04_iko', compact('alat_medis'));
+    }
+    public function alatMedis_index_Kantor() {
+        // $alat_medis = DB::table('alat_medis')->get();
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kantor')
+        ->get();
+        // $alat_medis = DB::table('alat_medis')->paginate(10);
+        return view('alat_medis.ruang.05_kantor', compact('alat_medis'));
+    }
 }

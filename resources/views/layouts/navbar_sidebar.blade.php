@@ -138,6 +138,24 @@
                             <p>Farmasi</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_igd.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/igd') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>IGD</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_iko.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/iko') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>IKO</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_kantor.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/kantor') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kantor</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 {{-- Sidebar Alat Medis per Ruang --}}

@@ -102,6 +102,9 @@ Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     // index alat medis ruang pendaftaran
     Route::get('/alat_medis/ruang/pendaftaran', 'AlatMedisController@alatMedis_index_Pendaftaran')->name('alat_medis_pendaftaran.index');
     Route::get('/alat_medis/ruang/farmasi', 'AlatMedisController@alatMedis_index_Farmasi')->name('alat_medis_farmasi.index');
+    Route::get('/alat_medis/ruang/igd', 'AlatMedisController@alatMedis_index_IGD')->name('alat_medis_igd.index');
+    Route::get('/alat_medis/ruang/iko', 'AlatMedisController@alatMedis_index_IKO')->name('alat_medis_iko.index');
+    Route::get('/alat_medis/ruang/kantor', 'AlatMedisController@alatMedis_index_Kantor')->name('alat_medis_kantor.index');
 });
 
 
