@@ -23,22 +23,52 @@
                             <a href="{{ route('profil.index') }}" class="btn btn-secondary">Kembali</a>
                         </div>
                         <div class="card-body">
-                            <table>
-                                
-                            </table>
-                            <form enctype="multipart/form-data">
+                            <form class="form-horizontal" enctype="multipart/form-data">
                                 <div class="form-group row">
-                                    <label for="nama_lengkap">Nama Lengkap</label>
-                                    <div>
-                                        <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" readonly value="{{ old('nama_lengkap', $profil->nama_lengkap) }}">
+                                    <label for="nama_lengkap" class="col-sm-2">Nama Lengkap</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('nama_lengkap', $profil->nama_lengkap) }}
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                    <label for="nrp">NRP</label>
-                                    <div>
-                                        <input type="text" class="form-control" id="nrp" name="nrp" readonly value="{{ old('nrp', $profil->nrp) }}">
+                                    <label for="nrp" class="col-sm-2">NRP</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('nrp', $profil->nrp) }}
                                     </div>
                                 </div>
+                                <div class="form-group row">
+                                    <label for="tgl_kontrak_awal" class="col-sm-2">Tgl. Kontrak Awal</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="tgl_kontrak_akhir" class="col-sm-2">Tgl. Kontrak Akhir</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="status_aktif" class="col-sm-2">Status Aktif</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('status_aktif', $profil->status_aktif) == 1 ? "Aktif":"Tidak Aktif"}}
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="otoritas" class="col-sm-2">Otoritas</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('otoritas', $profil->otoritas) }}
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="jenis_kelamin" class="col-sm-2">Jenis Kelamin</label>
+                                    <div class="col-sm-10">
+                                        : {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'L' ? "Laki-laki":"Perempuan"}}
+                                    </div>
+                                </div>
+
+
+
                                 <div class="row">
                                     <div class="form-group">
                                         <label for="tgl_kontrak_awal">Tgl. Kontrak Awal</label>
