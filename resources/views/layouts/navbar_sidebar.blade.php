@@ -41,7 +41,7 @@
             <img src="#" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-            <a href="#" class="d-block">{{ $profil->nama_lengkap }}</a>
+            <a href="#" class="d-block">placeholder nama</a>
             </div>
         </div>
         <!-- SidebarSearch Form -->
@@ -72,7 +72,7 @@
 
                 {{-- Navbar SDM --}}
                 <li class="nav-item">
-                    <a href="{{ route('profil.index') }}" class="nav-link {{ Request::is('profil') ? 'active' : '' }}">
+                    <a href="{{ route('profil.index') }}" class="nav-link {{ Request::is('profil') ? 'active' : (Request::is('profil/*') ? 'active' : '') }}">
                     <p>Profil Pegawai</p>
                     </a>
                 </li>
@@ -85,19 +85,19 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('dokumen_rs.index') }}" class="nav-link {{ Request::is('dokumen/dokumen_rs') ? 'active' : '' }}">
+                            <a href="{{ route('dokumen_rs.index') }}" class="nav-link {{ Request::is('dokumen/dokumen_rs') ? 'active' : (Request::is('dokumen/dokumen_rs/*') ? 'active' : '') }}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Dokumen RS</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('sop.index') }}" class="nav-link {{ Request::is('dokumen/sop') ? 'active' : '' }}">
+                            <a href="{{ route('sop.index') }}" class="nav-link {{ Request::is('dokumen/sop') ? 'active' : (Request::is('dokumen/sop/*') ? 'active' : '') }}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>SOP</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('kerjasama_eksternal.index') }}" class="nav-link {{ Request::is('dokumen/eksternal') ? 'active' : '' }}" class="nav-link">
+                            <a href="{{ route('kerjasama_eksternal.index') }}" class="nav-link {{ Request::is('dokumen/eksternal') ? 'active' : (Request::is('dokumen/eksternal/*') ? 'active' : '') }}" class="nav-link">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Kerjasama Eksternal</p>
                             </a>
@@ -109,7 +109,7 @@
                 @if (Auth::guard('pegawai')->user()->id_otoritas == 1 || Auth::guard('pegawai')->user()->id_otoritas == 3)
                 {{-- Sidebar Alat Medis --}}
                 <li class="nav-item">
-                    <a href="{{ route('alat_medis.index') }}" class="nav-link {{ Request::is('alat_medis') ? 'active' : '' }}">
+                    <a href="{{ route('alat_medis.index') }}" class="nav-link {{ Request::is('alat_medis') ? 'active' : (Request::is('alat_medis/*') ? 'active' : '') }}">
                     <p>Alat Medis</p>
                     </a>
                 </li>
@@ -117,7 +117,7 @@
 
                 {{-- Sidebar Alat Non-medis --}}
                 <li class="nav-item">
-                    <a href="{{ route('alat_non_medis.index') }}" class="nav-link {{ Request::is('alat_non_medis') ? 'active' : '' }}">
+                    <a href="{{ route('alat_non_medis.index') }}" class="nav-link {{ Request::is('alat_non_medis') ? 'active' : (Request::is('alat_non_medis/*') ? 'active' : '') }}">
                     <p>Alat Non-medis</p>
                     </a>
                 </li>
