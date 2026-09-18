@@ -114,6 +114,21 @@ Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     Route::get('/alat_medis/ruang/icu', 'AlatMedisController@alatMedis_index_ICU')->name('alat_medis_icu.index');
     Route::get('/alat_medis/ruang/vk', 'AlatMedisController@alatMedis_index_VK')->name('alat_medis_vk.index');
     Route::get('/alat_medis/ruang/sdm', 'AlatMedisController@alatMedis_index_SDM')->name('alat_medis_sdm.index');
+    // index alat non-medis ruang pendaftaran
+    Route::get('/alat_non_medis/ruang/pendaftaran', 'AlatMedisController@alatNonMedis_index_Pendaftaran')->name('alat_non_medis_pendaftaran.index');
+    Route::get('/alat_non_medis/ruang/farmasi', 'AlatMedisController@alatNonMedis_index_Farmasi')->name('alat_non_medis_farmasi.index');
+    Route::get('/alat_non_medis/ruang/igd', 'AlatMedisController@alatNonMedis_index_IGD')->name('alat_non_medis_igd.index');
+    Route::get('/alat_non_medis/ruang/iko', 'AlatMedisController@alatNonMedis_index_IKO')->name('alat_non_medis_iko.index');
+    Route::get('/alat_non_medis/ruang/kantor', 'AlatMedisController@alatNonMedis_index_Kantor')->name('alat_non_medis_kantor.index');
+    Route::get('/alat_non_medis/ruang/kelas_1_vip', 'AlatMedisController@alatNonMedis_index_Kelas_1_VIP')->name('alat_non_medis_kelas_1_vip.index');
+    Route::get('/alat_non_medis/ruang/kelas_2_3', 'AlatMedisController@alatNonMedis_index_Kelas_2_3')->name('alat_non_medis_kelas_2_3.index');
+    Route::get('/alat_non_medis/ruang/nakes_lain', 'AlatMedisController@alatNonMedis_index_Nakes_Lain')->name('alat_non_medis_nakes_lain.index');
+    Route::get('/alat_non_medis/ruang/kasir', 'AlatMedisController@alatNonMedis_index_Kasir')->name('alat_non_medis_kasir.index');
+    Route::get('/alat_non_medis/ruang/laboratorium', 'AlatMedisController@alatNonMedis_index_Laboratorium')->name('alat_non_medis_laboratorium.index');
+    Route::get('/alat_non_medis/ruang/poli', 'AlatMedisController@alatNonMedis_index_Poli')->name('alat_non_medis_poli.index');
+    Route::get('/alat_non_medis/ruang/icu', 'AlatMedisController@alatNonMedis_index_ICU')->name('alat_non_medis_icu.index');
+    Route::get('/alat_non_medis/ruang/vk', 'AlatMedisController@alatNonMedis_index_VK')->name('alat_non_medis_vk.index');
+    Route::get('/alat_non_medis/ruang/sdm', 'AlatMedisController@alatNonMedis_index_SDM')->name('alat_non_medis_sdm.index');
 });
 
 

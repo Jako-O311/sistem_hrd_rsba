@@ -221,6 +221,99 @@
                     </a>
                 </li>
                 {{-- Sidebar Alat Non-medis --}}
+                {{-- Sidebar Alat Non-medis per Ruang --}}
+                <li class="nav-item {{ Request::is('alat_non_medis/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
+                    <a href="#" class="nav-link Request::is('alat_non_medis/*') ? 'active' : ''">
+                    <p>Alat Non-medis<i class="fas fa-angle-left right"></i></p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_pendaftaran.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/pendaftaran') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Pendaftaran</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_farmasi.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/farmasi') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Farmasi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_igd.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/igd') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>IGD</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_iko.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/iko') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>IKO</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_kantor.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/kantor') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kantor</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_kelas_1_vip.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/kelas_1_vip') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kelas 1 & VIP</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_kelas_2_3.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/kelas_2_3') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kelas 2 & 3</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_nakes_lain.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/nakes_lain') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Nakes Lain</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_kasir.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/kasir') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kasir</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_laboratorium.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/laboratorium') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Laboratorium</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_poli.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/poli') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Poli</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_icu.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/icu') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>ICU</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_vk.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/vk') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>VK</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_non_medis_sdm.index') }}" class="nav-link {{ Request::is('alat_non_medis/ruang/sdm') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>SDM</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                {{-- Sidebar Alat Non-Medis per Ruang --}}
                 @endif
 
                 <li class="nav-item">

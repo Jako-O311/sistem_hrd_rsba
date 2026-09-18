@@ -256,4 +256,104 @@ class AlatMedisController extends Controller
         ->get();
         return view('alat_medis.ruang.14_sdm', compact('alat_medis'));
     }
+    
+    // menampilkan data alat non medis per ruangan
+    public function alatNonMedis_index_Pendaftaran() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Pendaftaran')
+        ->get();
+        return view('alat_non_medis.ruang.01_pendaftaran', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Farmasi() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Farmasi')
+        ->get();
+        return view('alat_non_medis.ruang.02_farmasi', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_IGD() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'IGD')
+        ->get();
+        return view('alat_non_medis.ruang.03_igd', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_IKO() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'IKO')
+        ->get();
+        return view('alat_non_medis.ruang.04_iko', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Kantor() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kantor')
+        ->get();
+        return view('alat_non_medis.ruang.05_kantor', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Kelas_1_VIP() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kelas 1 & VIP')
+        ->get();
+        return view('alat_non_medis.ruang.06_kelas_1_vip', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Kelas_2_3() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kelas 2 & 3')
+        ->get();
+        return view('alat_non_medis.ruang.07_kelas_2_3', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Nakes_Lain() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Nakes Lain')
+        ->get();
+        return view('alat_non_medis.ruang.08_nakes_lain', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Kasir() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kasir')
+        ->get();
+        return view('alat_non_medis.ruang.09_kasir', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Laboratorium() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Laboratorium')
+        ->get();
+        return view('alat_non_medis.ruang.10_laboratorium', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_Poli() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Poli')
+        ->get();
+        return view('alat_non_medis.ruang.11_poli', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_ICU() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'ICU')
+        ->get();
+        return view('alat_non_medis.ruang.12_icu', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_VK() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'VK')
+        ->get();
+        return view('alat_non_medis.ruang.13_vk', compact('alat_non_medis'));
+    }
+    public function alatNonMedis_index_SDM() {
+        $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_non_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'SDM')
+        ->get();
+        return view('alat_non_medis.ruang.14_sdm', compact('alat_non_medis'));
+    }
 }
