@@ -156,6 +156,18 @@
                             <p>Kantor</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_kelas_1_vip.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/kelas_1_vip') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kelas 1 & VIP</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_kelas_2_3.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/kelas_2_3') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kelas 2 & 3</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 {{-- Sidebar Alat Medis per Ruang --}}

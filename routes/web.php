@@ -105,6 +105,8 @@ Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     Route::get('/alat_medis/ruang/igd', 'AlatMedisController@alatMedis_index_IGD')->name('alat_medis_igd.index');
     Route::get('/alat_medis/ruang/iko', 'AlatMedisController@alatMedis_index_IKO')->name('alat_medis_iko.index');
     Route::get('/alat_medis/ruang/kantor', 'AlatMedisController@alatMedis_index_Kantor')->name('alat_medis_kantor.index');
+    Route::get('/alat_medis/ruang/kelas_1_vip', 'AlatMedisController@alatMedis_index_Kelas_1_VIP')->name('alat_medis_kelas_1_vip.index');
+    Route::get('/alat_medis/ruang/kelas_2_3', 'AlatMedisController@alatMedis_index_Kelas_2_3')->name('alat_medis_kelas_2_3.index');
 });
 
 

@@ -146,7 +146,7 @@ class AlatMedisController extends Controller
         DB::table('alat_non_medis')->where('id', $id)->delete();
         return redirect()->route('alat_non_medis.index')->with('success', 'Data alat non-medis berhasil dihapus.');
     }
-    
+
     // menampilkan data alat medis per ruangan
     public function alatMedis_index_Pendaftaran() {
         // $alat_medis = DB::table('alat_medis')->get();
@@ -192,5 +192,19 @@ class AlatMedisController extends Controller
         ->get();
         // $alat_medis = DB::table('alat_medis')->paginate(10);
         return view('alat_medis.ruang.05_kantor', compact('alat_medis'));
+    }
+    public function alatMedis_index_Kelas_1_VIP() {
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kelas 1 & VIP')
+        ->get();
+        return view('alat_medis.ruang.06_kelas_1_vip', compact('alat_medis'));
+    }
+    public function alatMedis_index_Kelas_2_3() {
+        $alat_medis = DB::table('alat_medis')->join('kategori_ruang', 'alat_medis.id_ruang', '=', 'kategori_ruang.id')
+        ->select('alat_medis.*', 'kategori_ruang.nama_ruang as ruang')
+        ->where('nama_ruang', 'Kelas 2 & 3')
+        ->get();
+        return view('alat_medis.ruang.07_kelas_2_3', compact('alat_medis'));
     }
 }
