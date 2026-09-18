@@ -27,7 +27,7 @@
                                     <tr>
                                         <th>No</th>
                                         <th>No. Alat</th>
-                                        <th>Nama Alat Medis</th>
+                                        <th>Nama Alat</th>
                                         <th>Merk</th>
                                         <th>Tgl. Pengadaan</th>
                                         <th>Kondisi</th>

@@ -26,7 +26,7 @@
                             <form action="{{ route('alat_non_medis.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="nama">Nama Alat Non-Medis</label>
+                                    <label for="nama">Nama Alat</label>
                                     <input type="text" name="nama" id="nama" class="form-control" required>
                                 </div>
                                 <div class="form-group">

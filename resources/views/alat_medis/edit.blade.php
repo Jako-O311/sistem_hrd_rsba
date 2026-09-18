@@ -27,7 +27,7 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label for="nama">Nama Alat Medis</label>
+                                    <label for="nama">Nama Alat</label>
                                     <input type="text" name="nama" id="nama" class="form-control" value="{{ old('nama', $alat_medis->nama) }}" required>
                                 </div>
                                 <div class="form-group">
