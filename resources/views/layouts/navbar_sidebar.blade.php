@@ -168,6 +168,48 @@
                             <p>Kelas 2 & 3</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_nakes_lain.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/nakes_lain') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Nakes Lain</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_kasir.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/kasir') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Kasir</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_laboratorium.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/laboratorium') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Laboratorium</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_poli.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/poli') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Poli</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_icu.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/icu') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>ICU</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_vk.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/vk') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>VK</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('alat_medis_sdm.index') }}" class="nav-link {{ Request::is('alat_medis/ruang/sdm') ? 'active' : '' }}">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>SDM</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 {{-- Sidebar Alat Medis per Ruang --}}

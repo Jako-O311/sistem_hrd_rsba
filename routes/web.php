@@ -107,6 +107,13 @@ Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
     Route::get('/alat_medis/ruang/kantor', 'AlatMedisController@alatMedis_index_Kantor')->name('alat_medis_kantor.index');
     Route::get('/alat_medis/ruang/kelas_1_vip', 'AlatMedisController@alatMedis_index_Kelas_1_VIP')->name('alat_medis_kelas_1_vip.index');
     Route::get('/alat_medis/ruang/kelas_2_3', 'AlatMedisController@alatMedis_index_Kelas_2_3')->name('alat_medis_kelas_2_3.index');
+    Route::get('/alat_medis/ruang/nakes_lain', 'AlatMedisController@alatMedis_index_Nakes_Lain')->name('alat_medis_nakes_lain.index');
+    Route::get('/alat_medis/ruang/kasir', 'AlatMedisController@alatMedis_index_Kasir')->name('alat_medis_kasir.index');
+    Route::get('/alat_medis/ruang/laboratorium', 'AlatMedisController@alatMedis_index_Laboratorium')->name('alat_medis_laboratorium.index');
+    Route::get('/alat_medis/ruang/poli', 'AlatMedisController@alatMedis_index_Poli')->name('alat_medis_poli.index');
+    Route::get('/alat_medis/ruang/icu', 'AlatMedisController@alatMedis_index_ICU')->name('alat_medis_icu.index');
+    Route::get('/alat_medis/ruang/vk', 'AlatMedisController@alatMedis_index_VK')->name('alat_medis_vk.index');
+    Route::get('/alat_medis/ruang/sdm', 'AlatMedisController@alatMedis_index_SDM')->name('alat_medis_sdm.index');
 });
 
 
