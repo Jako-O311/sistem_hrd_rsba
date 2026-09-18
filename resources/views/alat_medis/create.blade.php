@@ -56,6 +56,15 @@
                                         <option value="3">IGD</option>
                                         <option value="4">IKO</option>
                                         <option value="5">Kantor</option>
+                                        <option value="6">Kelas 1 & VIP</option>
+                                        <option value="7">Kelas 2 & 3</option>
+                                        <option value="8">Nakes Lain</option>
+                                        <option value="9">Kasir</option>
+                                        <option value="10">Laboratorium</option>
+                                        <option value="11">Poli</option>
+                                        <option value="12">ICU</option>
+                                        <option value="13">VK</option>
+                                        <option value="14">SDM</option>
                                     </select>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

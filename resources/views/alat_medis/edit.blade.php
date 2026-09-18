@@ -58,6 +58,15 @@
                                         <option value="3" {{ old('id_ruang', $alat_medis->id_ruang) == 3 ? "selected='selected'":""}}>IGD</option>
                                         <option value="4" {{ old('id_ruang', $alat_medis->id_ruang) == 4 ? "selected='selected'":""}}>IKO</option>
                                         <option value="5" {{ old('id_ruang', $alat_medis->id_ruang) == 5 ? "selected='selected'":""}}>Kantor</option>
+                                        <option value="6" {{ old('id_ruang', $alat_medis->id_ruang) == 6 ? "selected='selected'":""}}>Kelas 1 & VIP</option>
+                                        <option value="7" {{ old('id_ruang', $alat_medis->id_ruang) == 7 ? "selected='selected'":""}}>Kelas 2 & 3</option>
+                                        <option value="8" {{ old('id_ruang', $alat_medis->id_ruang) == 8 ? "selected='selected'":""}}>Nakes Lain</option>
+                                        <option value="9" {{ old('id_ruang', $alat_medis->id_ruang) == 9 ? "selected='selected'":""}}>Kasir</option>
+                                        <option value="10" {{ old('id_ruang', $alat_medis->id_ruang) == 10 ? "selected='selected'":""}}>Laboratorium</option>
+                                        <option value="11" {{ old('id_ruang', $alat_medis->id_ruang) == 11 ? "selected='selected'":""}}>Poli</option>
+                                        <option value="12" {{ old('id_ruang', $alat_medis->id_ruang) == 12 ? "selected='selected'":""}}>ICU</option>
+                                        <option value="13" {{ old('id_ruang', $alat_medis->id_ruang) == 13 ? "selected='selected'":""}}>VK</option>
+                                        <option value="14" {{ old('id_ruang', $alat_medis->id_ruang) == 14 ? "selected='selected'":""}}>SDM</option>
                                     </select>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
