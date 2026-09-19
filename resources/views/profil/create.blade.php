@@ -101,6 +101,12 @@
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
+                                        <label for="foto">Foto</label>
+                                        <input type="file" class="form-control" id="foto" name="foto"></input>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
                                         <label for="username">Username</label>
                                         <input type="text" class="form-control" id="username" name="username" required>
                                     </div>

@@ -116,6 +116,12 @@
                                     </div>
                                 </div>
                                 <div class="row">
+                                    <div class="form-group">
+                                        <label for="foto">Foto</label>
+                                        <input type="file" class="form-control" id="foto" name="foto"></input>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <a href="{{ route('profil.edit_login', $profil->nrp) }}" class="btn btn-warning">Ganti Username dan Password</a>
                                     <div class="form-group" hidden> // bugfix agar username tidak bernilai null saat update data pegawai
                                         <label for="username">Username</label>

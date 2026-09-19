@@ -34,6 +34,7 @@ class ProfilController extends Controller
     }
     // simpan data pegawai baru
     public function profilPegawai_store(Request $request) {
+        $foto = "";
         $cu = ""; // bugfix dengan memberi variabel awal
         $kontrakKerja = "";
         $sertifikat = "";
@@ -54,6 +55,7 @@ class ProfilController extends Controller
             'nomor_hp' => 'required',
             'email' => 'required',
             'alamat' => 'required',
+            'foto' => 'max:2048',
 
             'username' => 'required|unique:pegawai,username',
             'password' => 'required',
@@ -67,6 +69,12 @@ class ProfilController extends Controller
             'dokumen_lain' => 'max:2048',
         ]);
         // upload file
+        if ($fileFoto = $request->file('foto')) {
+            $destinasiFileFoto = 'uploads/foto/'; // path tujuan penyimpanan file
+            $namaFileFoto = date('YmdHis') . '_' . $fileFoto->getClientOriginalName();
+            $fileFoto->move($destinasiFileFoto, $namaFileFoto);
+            $foto = $namaFileFoto; //save image
+        }
         if ($file1 = $request->file('cu')) {
             // dd($file1, 1);
             $destinasiFile1 = 'uploads/cu/'; // path tujuan penyimpanan file
@@ -127,6 +135,7 @@ class ProfilController extends Controller
             'nomor_hp' => $request->nomor_hp,
             'email' => $request->email,
             'alamat' => $request->alamat,
+            'foto' => $foto ?? null,
 
             'username' => $request->username,
             'password' => bcrypt($request->password),
@@ -206,6 +215,7 @@ class ProfilController extends Controller
             'nomor_hp' => 'required',
             'email' => 'required',
             'alamat' => 'required',
+            'foto' => 'nullable|max:2048',
 
             // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
             // 'password' => 'required',
@@ -251,6 +261,19 @@ class ProfilController extends Controller
             'password' => bcrypt($request->password),
         ];
         // logika upload berkas untuk update data
+        if ($request->hasFile('foto')) {
+            // path file tersimpan
+            $filePath_foto = public_path('uploads/foto/' . $dataLama->foto);
+            // hapus file lama
+            if ($dataLama->foto && file_exists($filePath_foto)) {
+                unlink($filePath_foto); // Hapus file lama jika ada
+            }
+            $file_foto = $request->file('foto');
+            $destinasiFile_foto = 'uploads/foto/'; // path tujuan penyimpanan file
+            $namaFile_foto = date('YmdHis') . '_' . $file_foto->getClientOriginalName();
+            $file_foto->move($destinasiFile_foto, $namaFile_foto);
+            $dataBaru['foto'] = $namaFile_foto; //save image
+        }
         if ($request->hasFile('cu')) {
             // path file tersimpan
             $filePath_cu = public_path('uploads/cu/' . $dataLama->cu);
