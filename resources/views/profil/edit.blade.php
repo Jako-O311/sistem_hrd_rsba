@@ -78,8 +78,11 @@
                                     <div class="form-group">
                                         <label for="id_otoritas">Otoritas</label>
                                         <select class="form-control" id="id_otoritas" name="id_otoritas" required>
-                                            <option value="2" {{ old('id_otoritas', $profil->id_otoritas) == 1 ? "selected='selected'":""}}>SDM</option> //bugfix menampilkan data lama untuk komponen data pilihan
-                                            <option value="3" {{ old('id_otoritas', $profil->id_otoritas) == 2 ? "selected='selected'":""}}>IPRS</option>
+                                            @if (Auth::guard('pegawai')->user()->id_otoritas == 1) // bugfix untuk edit akun admin
+                                                <option value="1" {{ old('id_otoritas', $profil->id_otoritas) == 1 ? "selected='selected'":""}}>Admin</option>
+                                            @endif
+                                            <option value="2" {{ old('id_otoritas', $profil->id_otoritas) == 2 ? "selected='selected'":""}}>SDM</option> //bugfix menampilkan data lama untuk komponen data pilihan
+                                            <option value="3" {{ old('id_otoritas', $profil->id_otoritas) == 3 ? "selected='selected'":""}}>IPRS</option>
                                         </select>
                                         {{-- <select class="form-control " name="id_mapel" id="id_mapel">
                                         <option value="null" disabled>== Pilih Mata Pelajaran ==</option>
