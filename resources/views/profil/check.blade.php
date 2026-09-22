@@ -86,13 +86,42 @@
                                                 : {{ old('alamat', $profil->alamat) }}
                                             </div>
                                         </div>
+                                        <table class="table table-bordered">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="text-align: center; width: 25%">CV</td>
+                                                    <td style="text-align: center; width: 25%">Kontrak Kerja</td>
+                                                    <td style="text-align: center; width: 25%">Sertifikat</td>
+                                                    <td style="text-align: center; width: 25%">Surat Keputusan</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->cu }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.kontrak', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->kontrak_kerja }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.sertifikat', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sertifikat }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.keputusan', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->surat_keputusan }}</a></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align: center;">SIP</td>
+                                                    <td style="text-align: center;">STR</td>
+                                                    <td style="text-align: center;">Dokumen Lain</td>
+                                                    <td style="text-align: center;"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.sip', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sip }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.str', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->str }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a></td>
+                                                    <td style="text-align: center;"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
                                     <div style="flex: 1; padding: 10px;">
                                         <img src="{{ asset('uploads/foto/'.$profil->foto) }}" alt="Foto Profil" class="img-fluid" width="200">
                                     </div>
                                 </div>
                                 <br>
-                                <div class="form-group row" style="margin: 0%">
+
+                                {{-- <div class="form-group row" style="margin: 0%">
                                     <label for="cv" class="col-sm-1">CV</label>
                                     <div class="col-sm-10">
                                         <a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->cu }}</a>
@@ -133,7 +162,7 @@
                                     <div class="col-sm-10">
                                         <a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a>
                                     </div>
-                                </div>
+                                </div> --}}
                             </form>
 
 
