@@ -22,7 +22,7 @@
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered" id="tabel1" style="width: 100%">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr>
                                         <th style="width: 5%">No</th>
                                         <th>Nama Berkas</th>
@@ -38,7 +38,7 @@
                                             <td>{{ $index + 1 }}</td>
                                             <td style="max-width: 3cm">{{ $dokumen->nama_berkas }}</td>
                                             <td style="max-width: 5cm">{{ $dokumen->deskripsi }}</td>
-                                            <td style="max-width: 1cm">{{ $dokumen->id_kategori }}</td>
+                                            <td style="max-width: 1cm">{{ $dokumen->kategori }}</td>
                                             <td style="max-width: 1cm">{{ $dokumen->tanggal }}</td>
                                             <td style="max-width: 2cm">
                                                 <a href="{{ route('internal.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek</a>

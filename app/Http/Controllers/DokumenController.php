@@ -198,7 +198,7 @@ class DokumenController extends Controller
         // $dokumen_eks = DB::table('dokumen_eks')->get();
         $dokumen_eks = DB::table('dokumen_eks')->join('kategori_berkas_eks', 'dokumen_eks.id_kategori', '=', 'kategori_berkas_eks.id')
         ->select('dokumen_eks.*', 'kategori_berkas_eks.kategori as kategori')
-        ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen 
+        ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen
         return view('dokumen.kerjasama_eksternal.index', compact('dokumen_eks'));
     }
     // menambah data dokumen eksternal
@@ -293,10 +293,10 @@ class DokumenController extends Controller
 
     // menampilkan data dokumen internal
     public function dokumenInternal_index() {
-        $dokumen_int = DB::table('dokumen_int')->get();
-        // $dokumen_int = DB::table('dokumen_int')->join('kategori_berkas_eks', 'dokumen_int.id_kategori', '=', 'kategori_berkas_eks.id')
-        // ->select('dokumen_int.*', 'kategori_berkas_eks.kategori as kategori')
-        // ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen 
+        // $dokumen_int = DB::table('dokumen_int')->get();
+        $dokumen_int = DB::table('dokumen_int')->join('kategori_berkas_eks', 'dokumen_int.id_kategori', '=', 'kategori_berkas_eks.id')
+        ->select('dokumen_int.*', 'kategori_berkas_eks.kategori as kategori')
+        ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen
         return view('dokumen.internal.index', compact('dokumen_int'));
     }
     // menambah data dokumen eksternal
