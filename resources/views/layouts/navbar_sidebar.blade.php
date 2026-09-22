@@ -1,3 +1,6 @@
+@php
+    $data_login = Auth::guard('pegawai')->user();
+@endphp
 <!-- Navbar -->
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <!-- Left navbar links -->
@@ -38,10 +41,11 @@
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
             <div class="image">
-            <img src="#" class="img-circle elevation-2" alt="User Image">
+            <img src="{{ asset('uploads/foto/'.$data_login->foto) }}" class="img-circle elevation-2" alt="Foto Profil">
             </div>
             <div class="info">
-            <a href="#" class="d-block">placeholder nama</a>
+            {{-- <a href="#" class="d-block">placeholder nama</a> --}}
+            <a href="#" class="d-block">{{ $data_login->nama_lengkap }}</a>
             </div>
         </div>
         <!-- SidebarSearch Form -->
@@ -70,6 +74,7 @@
                 </li> --}}
                 {{-- Sidebar Dashboard --}}
 
+                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 2)
                 {{-- Sidebar SDM --}}
                 <li class="nav-item">
                     <a href="{{ route('profil.index') }}" class="nav-link {{ Request::is('profil') ? 'active' : (Request::is('profil/*') ? 'active' : '') }}">
@@ -111,8 +116,9 @@
                     </ul>
                 </li>
                 {{-- Sidebar Dokumen --}}
+                @endif
 
-                @if (Auth::guard('pegawai')->user()->id_otoritas == 1 || Auth::guard('pegawai')->user()->id_otoritas == 3)
+                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 3)
                 {{-- Sidebar Alat Medis --}}
                 <li class="nav-item">
                     <a href="{{ route('alat_medis.index') }}" class="nav-link {{ Request::is('alat_medis') ? 'active' : (Request::is('alat_medis/*') ? 'active' : '') }}">
