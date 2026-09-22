@@ -25,7 +25,7 @@
                         <div class="card-body">
                             {{-- tampilan daftar berkas tersimpan --}}
                             <table class="table table-bordered" id="tabel1">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr>
                                         <th>No</th>
                                         <th>Nama</th>

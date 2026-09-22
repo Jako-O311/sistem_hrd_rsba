@@ -22,7 +22,7 @@
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered" id="tabel1" style="width: 100%">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr>
                                         <th style="width: 5%">No</th>
                                         <th>Nama Berkas</th>
