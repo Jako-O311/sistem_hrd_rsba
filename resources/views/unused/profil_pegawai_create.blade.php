@@ -107,7 +107,7 @@
                     </div>
                 @endif
                 {{-- <table class="table table-striped table-bordered">
-                    <thead>
+                    <thead class="thead-dark">
                         <tr class="table-primary">
                             <th>Nama Lengkap</th>
                             <th>NRP</th>
@@ -127,7 +127,7 @@
                     </tbody>
                 </table>
                 <table class="table table-striped table-bordered">
-                    <thead>
+                    <thead class="thead-dark">
                         <tr>
                             <th>Otoritas</th>
                             <th>Jenis Kelamin</th>
@@ -147,7 +147,7 @@
                     </tbody>
                 </table>
                 <table class="table table-striped table-bordered">
-                    <thead>
+                    <thead class="thead-dark">
                         <tr class="table-primary">
                             <td>CU</td>
                             <td>Kontrak Kerja</td>

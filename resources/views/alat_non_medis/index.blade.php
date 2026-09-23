@@ -23,7 +23,7 @@
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered" id="tabel1">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr>
                                         <th>No</th>
                                         <th>No. Alat</th>
