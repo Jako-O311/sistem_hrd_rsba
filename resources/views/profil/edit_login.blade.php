@@ -48,18 +48,24 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="form-group">
-                                        <label for="username">Username</label>
-                                        <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
+                                        <div class="container-sm">
+                                            <label for="username">Username</label>
+                                            <input type="text" class="form-control" id="username" name="username" value="{{ old('username', $profil->username) }}" required>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group">
-                                        <label for="password">Password</label>
-                                        <input type="password" class="form-control" id="password" name="password" required>
+                                        <div class="container-sm">
+                                            <label for="password">Password</label>
+                                            <input type="password" class="form-control" id="password" name="password" required>
+                                        </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="password_confirmation">Konfirmasi Password</label>
-                                        <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
+                                        <div class="container-sm">
+                                            <label for="password_confirmation">Konfirmasi Password</label>
+                                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
+                                        </div>
                                     </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

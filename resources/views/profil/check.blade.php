@@ -26,67 +26,70 @@
                             <form class="form" enctype="multipart/form-data">
                                 <div style="display: flex;">
                                     <div style="flex: 3; padding: 10px;">
-                                        <div class="form-group row" style="margin: 0%" style="margin: 0%">
-                                            <label for="nama_lengkap" class="col-sm-2">Nama Lengkap</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('nama_lengkap', $profil->nama_lengkap) }}
+                                        <div class="container" style="background-color: white; padding: 1%;">
+                                            <div class="form-group row" style="margin: 0%" style="margin: 0%">
+                                                <label for="nama_lengkap" class="col-sm-2">Nama Lengkap</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('nama_lengkap', $profil->nama_lengkap) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="nrp" class="col-sm-2">NRP</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('nrp', $profil->nrp) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="tgl_kontrak_awal" class="col-sm-2">Tgl. Kontrak Awal</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="tgl_kontrak_akhir" class="col-sm-2">Tgl. Kontrak Akhir</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="status_aktif" class="col-sm-2">Status Aktif</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('status_aktif', $profil->status_aktif) == 1 ? "Aktif":"Tidak Aktif" }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="otoritas" class="col-sm-2">Otoritas</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('otoritas', $profil->otoritas) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="jenis_kelamin" class="col-sm-2">Jenis Kelamin</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'L' ? "Laki-laki":"Perempuan" }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="nomor_hp" class="col-sm-2">No. HP</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('nomor_hp', $profil->nomor_hp) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="email" class="col-sm-2">E-Mail</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('email', $profil->email) }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" style="margin: 0%">
+                                                <label for="alamat" class="col-sm-2">Alamat</label>
+                                                <div class="col-sm-10">
+                                                    : {{ old('alamat', $profil->alamat) }}
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="nrp" class="col-sm-2">NRP</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('nrp', $profil->nrp) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="tgl_kontrak_awal" class="col-sm-2">Tgl. Kontrak Awal</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('tgl_kontrak_awal', $profil->tgl_kontrak_awal) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="tgl_kontrak_akhir" class="col-sm-2">Tgl. Kontrak Akhir</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('tgl_kontrak_akhir', $profil->tgl_kontrak_akhir) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="status_aktif" class="col-sm-2">Status Aktif</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('status_aktif', $profil->status_aktif) == 1 ? "Aktif":"Tidak Aktif" }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="otoritas" class="col-sm-2">Otoritas</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('otoritas', $profil->otoritas) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="jenis_kelamin" class="col-sm-2">Jenis Kelamin</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('jenis_kelamin', $profil->jenis_kelamin) == 'L' ? "Laki-laki":"Perempuan" }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="nomor_hp" class="col-sm-2">No. HP</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('nomor_hp', $profil->nomor_hp) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="email" class="col-sm-2">E-Mail</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('email', $profil->email) }}
-                                            </div>
-                                        </div>
-                                        <div class="form-group row" style="margin: 0%">
-                                            <label for="alamat" class="col-sm-2">Alamat</label>
-                                            <div class="col-sm-10">
-                                                : {{ old('alamat', $profil->alamat) }}
-                                            </div>
-                                        </div>
-                                        <table class="table table-bordered">
+                                        <br>
+                                        <table class="table table-sm table-bordered table-hover" style="background-color: white">
                                             <tbody>
                                                 <tr>
                                                     <td style="text-align: center; width: 25%">CV</td>
@@ -103,20 +106,22 @@
                                                 <tr>
                                                     <td style="text-align: center;">SIP</td>
                                                     <td style="text-align: center;">STR</td>
-                                                    <td style="text-align: center;">Dokumen Lain</td>
-                                                    <td style="text-align: center;"></td>
+                                                    <td style="text-align: center;" colspan="2">Dokumen Lain</td>
                                                 </tr>
                                                 <tr>
                                                     <td style="text-align: center;"><a href="{{ route('profil.sip', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sip }}</a></td>
                                                     <td style="text-align: center;"><a href="{{ route('profil.str', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->str }}</a></td>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a></td>
-                                                    <td style="text-align: center;"></td>
+                                                    <td style="text-align: center;" colspan="2"><a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a></td>
                                                 </tr>
                                             </tbody>
                                         </table>
                                     </div>
                                     <div style="flex: 1; padding: 10px;">
-                                        <img src="{{ asset('uploads/foto/'.$profil->foto) }}" alt="Foto Profil" class="img-fluid" width="200">
+                                        <div class="profile-user-img img-fluid img-bordered" style="width: 80%; height: 40%; text-align: center; align-content: center; background-color: white">
+                                            <div class="image">
+                                                <img src="{{ asset('uploads/foto/'.$profil->foto) }}" alt="Foto Profil" class="img-fluid" width="200">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <br>
@@ -215,7 +220,7 @@
                                     </div>
                                 </div> --}}
                             {{-- <table class="table table-striped table-bordered">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr class="table-primary">
                                         <th>Nama Lengkap</th>
                                         <th>NRP</th>
@@ -236,7 +241,7 @@
                             </table>
                             <div></div>
                             <table class="table table-striped table-bordered">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr>
                                         <th>Otoritas</th>
                                         <th>Jenis Kelamin</th>
@@ -257,7 +262,7 @@
                             </table>
                             <div></div>
                             <table class="table table-striped table-bordered">
-                                <thead>
+                                <thead class="thead-dark">
                                     <tr class="table-primary">
                                         <td>CU</td>
                                         <td>Kontrak Kerja</td>
