@@ -31,11 +31,11 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tgl_dikeluarkan">Tgl. Dikeluarkan</label>
-                                    <input type="date" name="tgl_dikeluarkan" id="tgl_dikeluarkan" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                    <input type="date" name="tgl_dikeluarkan" id="tgl_dikeluarkan" class="form-control" style="width: 200px" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="url_berkas">Upload Dokumen</label>
-                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
                                 <a href="{{ route('sop.index')}}" class="btn btn-secondary">Batal</a>
