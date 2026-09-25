@@ -127,7 +127,7 @@
                 </li>
                 {{-- Sidebar Alat Medis --}}
                 {{-- Sidebar Alat Medis per Ruang --}}
-                <li class="nav-item {{ Request::is('alat_medis/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
+                <li class="nav-item {{ (Request::is('alat_medis/create') || Request::is('alat_medis/edit/*')) ? '' : (Request::is('alat_medis/*') ? 'menu-open' : '') }}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
                     <a href="#" class="nav-link Request::is('alat_medis/*') ? 'active' : ''">
                     <p>Alat Medis<i class="fas fa-angle-left right"></i></p>
                     </a>
@@ -228,7 +228,7 @@
                 </li>
                 {{-- Sidebar Alat Non-medis --}}
                 {{-- Sidebar Alat Non-medis per Ruang --}}
-                <li class="nav-item {{ Request::is('alat_non_medis/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
+                <li class="nav-item {{ (Request::is('alat_non_medis/create') || Request::is('alat_non_medis/edit/*')) ? '' : (Request::is('alat_non_medis/*') ? 'menu-open' : '')}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
                     <a href="#" class="nav-link Request::is('alat_non_medis/*') ? 'active' : ''">
                     <p>Alat Non-medis<i class="fas fa-angle-left right"></i></p>
                     </a>
