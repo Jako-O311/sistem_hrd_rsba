@@ -40,11 +40,11 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tgl_pengadaan">Tgl. Pengadaan</label>
-                                    <input type="date" name="tgl_pengadaan" id="tgl_pengadaan" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                    <input type="date" name="tgl_pengadaan" id="tgl_pengadaan" class="form-control" style="width: 200px" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="kalibrasi">Kalibrasi</label>
-                                    <input type="date" name="kalibrasi" id="kalibrasi" class="form-control" value="{{ old('kalibrasi', $alat_medis->kalibrasi) }}" required>
+                                    <input type="date" name="kalibrasi" id="kalibrasi" class="form-control" style="width: 200px" value="{{ old('kalibrasi', $alat_medis->kalibrasi) }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="kondisi">Kondisi</label>
@@ -52,7 +52,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="id_ruang">Ruang</label>
-                                    <select class="form-control" id="id_ruang" name="id_ruang" required>
+                                    <select class="form-control" id="id_ruang" name="id_ruang" style="width: 250px" required>
                                         <option value="1" {{ old('id_ruang', $alat_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
                                         <option value="2" {{ old('id_ruang', $alat_medis->id_ruang) == 2 ? "selected='selected'":""}}>Farmasi</option>
                                         <option value="3" {{ old('id_ruang', $alat_medis->id_ruang) == 3 ? "selected='selected'":""}}>IGD</option>
