@@ -32,7 +32,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
-                                    <select name="id_kategori" id="id_kategori" class="form-control" required>
+                                    <select name="id_kategori" id="id_kategori" class="form-control" style="width: 250px" required>
                                         <option value="1" {{ old('id_kategori', $dokumen_eks->id_kategori) == '1' ? "selected='selected'":""}}>Surat Permohonan</option>
                                         <option value="2" {{ old('id_kategori', $dokumen_eks->id_kategori) == '2' ? "selected='selected'":""}}>MOU</option>
                                         <option value="3" {{ old('id_kategori', $dokumen_eks->id_kategori) == '3' ? "selected='selected'":""}}>PKS</option>
@@ -41,11 +41,11 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tgl_mou">Tgl. MOU</label>
-                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" value="{{ old('tgl_mou', $dokumen_eks->tgl_mou) }}" required>
+                                    <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" style="width: 200px" value="{{ old('tgl_mou', $dokumen_eks->tgl_mou) }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="dokumen">Upload Dokumen</label>
-                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control">
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px">
                                     <small>File tersimpan: <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen_eks->id]) }}" target="_blank">{{ $dokumen_eks->url_berkas }}</a></small>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
