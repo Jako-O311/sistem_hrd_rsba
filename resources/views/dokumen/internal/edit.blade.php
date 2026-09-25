@@ -32,7 +32,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
-                                    <select name="id_kategori" id="id_kategori" class="form-control" required>
+                                    <select name="id_kategori" id="id_kategori" class="form-control" style="width: 250px" required>
                                         <option value="1" {{ old('id_kategori', $dokumen_int->id_kategori) == '1' ? "selected='selected'":""}}>Surat Permohonan</option>
                                         <option value="2" {{ old('id_kategori', $dokumen_int->id_kategori) == '2' ? "selected='selected'":""}}>MOU</option>
                                         <option value="3" {{ old('id_kategori', $dokumen_int->id_kategori) == '3' ? "selected='selected'":""}}>PKS</option>
@@ -41,11 +41,11 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tanggal">Tanggal</label>
-                                    <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ old('tanggal', $dokumen_int->tanggal) }}" required>
+                                    <input type="date" name="tanggal" id="tanggal" class="form-control" style="width: 200px" value="{{ old('tanggal', $dokumen_int->tanggal) }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="url_berkas">Upload Dokumen</label>
-                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control">
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px">
                                     <small>File tersimpan: <a href="{{ route('internal.show', ['id' => $dokumen_int->id]) }}" target="_blank">{{ $dokumen_int->url_berkas }}</a></small>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

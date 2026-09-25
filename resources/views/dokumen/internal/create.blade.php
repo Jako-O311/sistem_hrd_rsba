@@ -31,7 +31,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
-                                    <select name="id_kategori" id="id_kategori" class="form-control" required>
+                                    <select name="id_kategori" id="id_kategori" class="form-control" style="width: 250px" required>
                                         <option value="1">Surat Permohonan</option>
                                         <option value="2">MOU</option>
                                         <option value="3">PKS</option>
@@ -40,11 +40,11 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tanggal">Tanggal</label>
-                                    <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                    <input type="date" name="tanggal" id="tanggal" class="form-control" style="width: 200px" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="url_berkas">Upload Dokumen</label>
-                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" required>
+                                    <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
                                 <a href="{{ route('internal.index')}}" class="btn btn-secondary">Batal</a>
