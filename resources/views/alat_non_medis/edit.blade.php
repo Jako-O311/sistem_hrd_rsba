@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="tgl_pengadaan">Tgl. Pengadaan</label>
-                                    <input type="date" name="tgl_pengadaan" id="tgl_pengadaan" class="form-control" value="{{ old('tgl_pengadaan', $alat_non_medis->tgl_pengadaan) }}" required>
+                                    <input type="date" name="tgl_pengadaan" id="tgl_pengadaan" class="form-control" style="width: 200px" value="{{ old('tgl_pengadaan', $alat_non_medis->tgl_pengadaan) }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="kondisi">Kondisi</label>
@@ -44,7 +44,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="id_ruang">Ruang</label>
-                                    <select class="form-control" id="id_ruang" name="id_ruang" required>
+                                    <select class="form-control" id="id_ruang" name="id_ruang" style="width: 250px" required>
                                         <option value="1" {{ old('id_ruang', $alat_non_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
                                         <option value="2" {{ old('id_ruang', $alat_non_medis->id_ruang) == 2 ? "selected='selected'":""}}>Farmasi</option>
                                         <option value="3" {{ old('id_ruang', $alat_non_medis->id_ruang) == 3 ? "selected='selected'":""}}>IGD</option>
