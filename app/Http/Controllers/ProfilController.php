@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 // use App\Pegawai;
@@ -13,8 +14,10 @@ class ProfilController extends Controller
         $profil = DB::table('pegawai')->get();
         // $profil = DB::table('pegawai')->paginate(10);
         // dd($profil);
+        $kontrakHabis = DB::table('pegawai')->where('tgl_kontrak_akhir', '<=', Carbon::now())->get();
+        $kontrakAkanHabis = DB::table('pegawai')->whereBetween('tgl_kontrak_akhir', [Carbon::now(), Carbon::now()->addDays(30)])->get();
         // return view('profil_pegawai', compact('profil'));
-        return view('profil.index', compact('profil'));
+        return view('profil.index', compact('profil', 'kontrakHabis', 'kontrakAkanHabis'));
     }
     // cek data pegawai individu
     public function profilPegawai_cek($nrp) {

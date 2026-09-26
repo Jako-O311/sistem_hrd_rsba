@@ -31,7 +31,66 @@
                         </div>
                     </div>
                     <div class="card-body">
-                    {{-- <div class="card-body table-responsive" style="height:490px;"> --}}
+                        @if(session('success'))
+                            <div class="alert alert-success alert-dismissible fade show">
+                                {{ session('success') }}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        @endif
+                        @if(session('error'))
+                            <div class="alert alert-danger">
+                                {{ session('error') }}
+                            </div>
+                        @endif
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                        @if (count($kontrakHabis) > 0)
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <strong><i class="fas fa-exclamation-triangle"></i> Perhatian!</strong>
+                                Ada {{ count($kontrakHabis) }} pegawai yang masa kontraknya telah berakhir:
+                                <ul class="mb-0 mt-2">
+                                    @foreach($kontrakHabis as $p)
+                                        <li>
+                                            <strong>{{ $p->nama_lengkap }}</strong>
+                                            (Habis pada: {{ \Carbon\Carbon::parse($p->tgl_kontrak_akhir)->format('d M Y') }})
+                                        </li>
+                                    @endforeach
+                                </ul>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        @endif
+                        @if (count($kontrakAkanHabis) > 0)
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert" style="color: black">
+                                Ada {{ count($kontrakAkanHabis) }} pegawai yang masa kontraknya akan berakhir:
+                                <ul class="mb-0 mt-2">
+                                    @foreach($kontrakAkanHabis as $p)
+                                        @php
+                                            // Menghitung sisa hari secara real-time
+                                            $sisaHari = \Carbon\Carbon::now()->diffInDays(\Carbon\Carbon::parse($p->tgl_kontrak_akhir), false);
+                                        @endphp
+                                        <li>
+                                            <strong>{{ $p->nama_lengkap }}</strong>
+                                            (H-{{ $sisaHari }}, Habis pada: {{ \Carbon\Carbon::parse($p->tgl_kontrak_akhir)->format('d M Y') }})
+                                        </li>
+                                    @endforeach
+                                </ul>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        @endif
+                        {{-- <div class="card-body table-responsive" style="height:490px;"> --}}
                         {{-- <table class="table table-bordered table-head-fixed text-nowrap" id="example1"> --}}
                         <table class="table table-bordered" style="background-color: white" id="tabel1">
                             <thead class="thead-dark">
