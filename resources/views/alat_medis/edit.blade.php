@@ -72,7 +72,10 @@
                                 <div class="form-group">
                                     <label for="id_ruang">Ruang</label>
                                     <select class="form-control" id="id_ruang" name="id_ruang" style="width: 250px" required>
-                                        <option value="1" {{ old('id_ruang', $alat_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
+                                        @foreach ($list_ruang as $index => $ruang)
+                                            <option value="{{ $index + 1 }}" {{ old('id_ruang', $alat_medis->id_ruang) == ($index + 1) ? "selected='selected'":"" }}>{{ $ruang->nama_ruang }}</option>
+                                        @endforeach
+                                        {{-- <option value="1" {{ old('id_ruang', $alat_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
                                         <option value="2" {{ old('id_ruang', $alat_medis->id_ruang) == 2 ? "selected='selected'":""}}>Farmasi</option>
                                         <option value="3" {{ old('id_ruang', $alat_medis->id_ruang) == 3 ? "selected='selected'":""}}>IGD</option>
                                         <option value="4" {{ old('id_ruang', $alat_medis->id_ruang) == 4 ? "selected='selected'":""}}>IKO</option>
@@ -85,7 +88,7 @@
                                         <option value="11" {{ old('id_ruang', $alat_medis->id_ruang) == 11 ? "selected='selected'":""}}>Poli</option>
                                         <option value="12" {{ old('id_ruang', $alat_medis->id_ruang) == 12 ? "selected='selected'":""}}>ICU</option>
                                         <option value="13" {{ old('id_ruang', $alat_medis->id_ruang) == 13 ? "selected='selected'":""}}>VK</option>
-                                        <option value="14" {{ old('id_ruang', $alat_medis->id_ruang) == 14 ? "selected='selected'":""}}>SDM</option>
+                                        <option value="14" {{ old('id_ruang', $alat_medis->id_ruang) == 14 ? "selected='selected'":""}}>SDM</option> --}}
                                     </select>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

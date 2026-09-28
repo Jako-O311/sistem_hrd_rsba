@@ -70,7 +70,12 @@
                                 <div class="form-group">
                                     <label for="id_ruang">Ruang</label>
                                     <select class="form-control" id="id_ruang" name="id_ruang" style="width: 250px" required>
-                                        <option value="1">Pendaftaran</option>
+                                        {{-- optimisasi kode untuk menggunakan foreach daripada list manual --}}
+                                        @foreach ($list_ruang as $index => $ruang)
+                                            <option value="{{ $index + 1 }}">{{ $ruang->nama_ruang }}</option>
+                                        @endforeach
+                                        {{-- kode list manual tetap disimpan untuk jaga-jaga jika terjadi anomali kode --}}
+                                        {{-- <option value="1">Pendaftaran</option>
                                         <option value="2">Farmasi</option>
                                         <option value="3">IGD</option>
                                         <option value="4">IKO</option>
@@ -83,7 +88,7 @@
                                         <option value="11">Poli</option>
                                         <option value="12">ICU</option>
                                         <option value="13">VK</option>
-                                        <option value="14">SDM</option>
+                                        <option value="14">SDM</option> --}}
                                     </select>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
