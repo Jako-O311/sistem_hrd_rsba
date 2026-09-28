@@ -18,7 +18,8 @@ class AlatMedisController extends Controller
     }
     // menampilkan form tambah data alat medis
     public function alatMedis_create() {
-        return view('alat_medis.create');
+        $list_ruang = DB::table('kategori_ruang')->get();
+        return view('alat_medis.create', compact('list_ruang'));
     }
     // menyimpan data alat medis
     public function alatMedis_store(Request $request) {
@@ -47,7 +48,8 @@ class AlatMedisController extends Controller
     // menampilkan form edit data alat medis
     public function alatMedis_edit($id) {
         $alat_medis = DB::table('alat_medis')->where('id', $id)->first();
-        return view('alat_medis.edit', compact('alat_medis'));
+        $list_ruang = DB::table('kategori_ruang')->get();
+        return view('alat_medis.edit', compact('alat_medis', 'list_ruang'));
     }
     // mengupdate data alat medis
     public function alatMedis_update(Request $request, $id) {
@@ -90,7 +92,8 @@ class AlatMedisController extends Controller
     }
     // menampilkan form tambah data alat non-medis
     public function alatNonMedis_create() {
-        return view('alat_non_medis.create');
+        $list_ruang = DB::table('kategori_ruang')->get();
+        return view('alat_non_medis.create', compact('list_ruang'));
     }
     // menyimpan data alat non-medis
     public function alatNonMedis_store(Request $request) {
@@ -117,7 +120,8 @@ class AlatMedisController extends Controller
     // menampilkan form edit data alat non-medis
     public function alatNonMedis_edit($id) {
         $alat_non_medis = DB::table('alat_non_medis')->where('id', $id)->first();
-        return view('alat_non_medis.edit', compact('alat_non_medis'));
+        $list_ruang = DB::table('kategori_ruang')->get();
+        return view('alat_non_medis.edit', compact('alat_non_medis', 'list_ruang'));
     }
     // mengupdate data alat non-medis
     public function alatNonMedis_update(Request $request, $id) {
@@ -256,7 +260,7 @@ class AlatMedisController extends Controller
         ->get();
         return view('alat_medis.ruang.14_sdm', compact('alat_medis'));
     }
-    
+
     // menampilkan data alat non medis per ruangan
     public function alatNonMedis_index_Pendaftaran() {
         $alat_non_medis = DB::table('alat_non_medis')->join('kategori_ruang', 'alat_non_medis.id_ruang', '=', 'kategori_ruang.id')
