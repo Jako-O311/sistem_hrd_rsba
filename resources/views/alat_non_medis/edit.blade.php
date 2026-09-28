@@ -64,11 +64,14 @@
                                 <div class="form-group">
                                     <label for="id_ruang">Ruang</label>
                                     <select class="form-control" id="id_ruang" name="id_ruang" style="width: 250px" required>
-                                        <option value="1" {{ old('id_ruang', $alat_non_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
+                                        @foreach ($list_ruang as $index => $ruang)
+                                            <option value="{{ $index + 1 }}" {{ old('id_ruang', $alat_non_medis->id_ruang) == ($index + 1) ? "selected='selected'":"" }}>{{ $ruang->nama_ruang }}</option>
+                                        @endforeach
+                                        {{-- <option value="1" {{ old('id_ruang', $alat_non_medis->id_ruang) == 1 ? "selected='selected'":""}}>Pendaftaran</option>
                                         <option value="2" {{ old('id_ruang', $alat_non_medis->id_ruang) == 2 ? "selected='selected'":""}}>Farmasi</option>
                                         <option value="3" {{ old('id_ruang', $alat_non_medis->id_ruang) == 3 ? "selected='selected'":""}}>IGD</option>
                                         <option value="4" {{ old('id_ruang', $alat_non_medis->id_ruang) == 4 ? "selected='selected'":""}}>IKO</option>
-                                        <option value="5" {{ old('id_ruang', $alat_non_medis->id_ruang) == 5 ? "selected='selected'":""}}>Kantor</option>
+                                        <option value="5" {{ old('id_ruang', $alat_non_medis->id_ruang) == 5 ? "selected='selected'":""}}>Kantor</option> --}}
                                     </select>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
