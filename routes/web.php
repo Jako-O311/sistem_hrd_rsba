@@ -25,6 +25,10 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 });
 // Route::get('/dashboard', 'DashboardController@index')->name('dashboard');
+// Route::get('/admin/dashboard', function () {
+//     return view('admin.dashboard');
+// });
+Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
