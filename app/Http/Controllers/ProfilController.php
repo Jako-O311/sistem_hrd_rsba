@@ -260,8 +260,8 @@ class ProfilController extends Controller
             'email' => $request->email,
             'alamat' => $request->alamat,
 
-            'username' => $request->username,
-            'password' => bcrypt($request->password),
+            // 'username' => $request->username,
+            // 'password' => bcrypt($request->password),
         ];
         // logika upload berkas untuk update data
         if ($request->hasFile('foto')) {
