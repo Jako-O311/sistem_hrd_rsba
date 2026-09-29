@@ -90,8 +90,19 @@
                                                 @if (Auth::guard('pegawai')->user()->id_otoritas == 1)
                                                     <option value="1">Admin</option>
                                                 @endif
-                                                <option value="2">SDM</option>
-                                                <option value="3">IPRS</option>
+                                                {{-- optimasi kode --}}
+                                                @foreach ($list_otoritas as $index => $o)
+                                                    @if ($o->id !== 1)
+                                                        <option value="{{ $index + 1 }}">{{ $o->nama_otoritas }}</option>
+                                                    @endif
+                                                @endforeach
+                                                {{-- @if (count($list_otoritas) > 1)
+                                                    @for ($i = 1; $i < count($list_otoritas); $i++)
+                                                        <option value="{{ $ }}"></option>
+                                                    @endfor
+                                                @endif --}}
+                                                {{-- <option value="2">SDM</option>
+                                                <option value="3">IPRS</option> --}}
                                             </select>
                                         </div>
                                     </div>

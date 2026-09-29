@@ -33,7 +33,8 @@ class ProfilController extends Controller
     // masuk halaman tambah data pegawai
     public function profilPegawai_create() {
         // return view('profil_pegawai_create');
-        return view('profil.create');
+        $list_otoritas = DB::table('otoritas')->get();
+        return view('profil.create', compact('list_otoritas'));
     }
     // simpan data pegawai baru
     public function profilPegawai_store(Request $request) {
@@ -202,8 +203,9 @@ class ProfilController extends Controller
     // masuk/menampilkan halaman edit data pegawai
     public function profilPegawai_edit($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
+        $list_otoritas = DB::table('otoritas')->get();
         // return view('profil_pegawai_edit', compact('profil'));
-        return view('profil.edit', compact('profil'));
+        return view('profil.edit', compact('profil', 'list_otoritas'));
     }
     // merubah data - masih perlu perbaikan pada bagian upload file agar file yang sudah ada tidak kosong saat update
     public function profilPegawai_update(Request $request, $nrp) {
