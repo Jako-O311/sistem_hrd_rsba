@@ -52,10 +52,13 @@
                                 <div class="form-group">
                                     <label for="id_kategori">Kategori</label>
                                     <select name="id_kategori" id="id_kategori" class="form-control" style="width: 250px" required>
-                                        <option value="1" {{ old('id_kategori', $dokumen_int->id_kategori) == '1' ? "selected='selected'":""}}>Surat Permohonan</option>
+                                        @foreach ($list_berkas_int as $index => $berkas)
+                                            <option value="{{ $index + 1 }}" {{ old('id_kategori', $dokumen_int->id_kategori) == ($index + 1) ? "selected='selected'":""}}>{{ $berkas->kategori }}</option>
+                                        @endforeach
+                                        {{-- <option value="1" {{ old('id_kategori', $dokumen_int->id_kategori) == '1' ? "selected='selected'":""}}>Surat Permohonan</option>
                                         <option value="2" {{ old('id_kategori', $dokumen_int->id_kategori) == '2' ? "selected='selected'":""}}>MOU</option>
                                         <option value="3" {{ old('id_kategori', $dokumen_int->id_kategori) == '3' ? "selected='selected'":""}}>PKS</option>
-                                        <option value="4" {{ old('id_kategori', $dokumen_int->id_kategori) == '4' ? "selected='selected'":""}}>SPK</option>
+                                        <option value="4" {{ old('id_kategori', $dokumen_int->id_kategori) == '4' ? "selected='selected'":""}}>SPK</option> --}}
                                     </select>
                                 </div>
                                 <div class="form-group">

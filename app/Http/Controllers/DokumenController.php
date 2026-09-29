@@ -296,14 +296,15 @@ class DokumenController extends Controller
     // menampilkan data dokumen internal
     public function dokumenInternal_index() {
         // $dokumen_int = DB::table('dokumen_int')->get();
-        $dokumen_int = DB::table('dokumen_int')->join('kategori_berkas_eks', 'dokumen_int.id_kategori', '=', 'kategori_berkas_eks.id')
-        ->select('dokumen_int.*', 'kategori_berkas_eks.kategori as kategori')
+        $dokumen_int = DB::table('dokumen_int')->join('kategori_berkas_int', 'dokumen_int.id_kategori', '=', 'kategori_berkas_int.id')
+        ->select('dokumen_int.*', 'kategori_berkas_int.kategori as kategori')
         ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen
         return view('dokumen.internal.index', compact('dokumen_int'));
     }
     // menambah data dokumen eksternal
     public function dokumenInternal_create() {
-        return view('dokumen.internal.create');
+        $list_berkas_int = DB::table('kategori_berkas_int')->get();
+        return view('dokumen.internal.create', compact('list_berkas_int'));
     }
     public function dokumenInternal_store(Request $request) {
         $url_berkas = ""; // variabel
@@ -337,7 +338,8 @@ class DokumenController extends Controller
     // update data dokumen eksternal
     public function dokumenInternal_edit($id) {
         $dokumen_int = DB::table('dokumen_int')->where('id', $id)->first();
-        return view('dokumen.internal.edit', compact('dokumen_int'));
+        $list_berkas_int = DB::table('kategori_berkas_int')->get();
+        return view('dokumen.internal.edit', compact('dokumen_int', 'list_berkas_int'));
     }
     public function dokumenInternal_update(Request $request, $id) {
         // validasi data
