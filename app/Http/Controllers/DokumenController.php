@@ -203,7 +203,8 @@ class DokumenController extends Controller
     }
     // menambah data dokumen eksternal
     public function dokumenEksternal_create() {
-        return view('dokumen.kerjasama_eksternal.create');
+        $list_berkas_eks = DB::table('kategori_berkas_eks')->get();
+        return view('dokumen.kerjasama_eksternal.create', compact('list_berkas_eks'));
     }
     public function dokumenEksternal_store(Request $request) {
         $url_berkas = ""; // variabel
@@ -237,7 +238,8 @@ class DokumenController extends Controller
     // update data dokumen eksternal
     public function dokumenEksternal_edit($id) {
         $dokumen_eks = DB::table('dokumen_eks')->where('id', $id)->first();
-        return view('dokumen.kerjasama_eksternal.edit', compact('dokumen_eks'));
+        $list_berkas_eks = DB::table('kategori_berkas_eks')->get();
+        return view('dokumen.kerjasama_eksternal.edit', compact('dokumen_eks', 'list_berkas_eks'));
     }
     public function dokumenEksternal_update(Request $request, $id) {
         // validasi data
