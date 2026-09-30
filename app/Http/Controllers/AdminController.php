@@ -52,4 +52,9 @@ class AdminController extends Controller
         ]);
         return redirect()->route('admin.dashboard')->with('success', 'Data ruang berhasil ditambahkan.');
     }
+    // menghapus data alat medis
+    public function kategoriRuang_destroy($id) {
+        DB::table('kategori_ruang')->where('id', $id)->delete();
+        return redirect()->route('admin.dashboard')->with('success', 'Data alat medis berhasil dihapus.');
+    }
 }

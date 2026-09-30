@@ -55,6 +55,11 @@
                                                 <td>{{ $ruang->nama_ruang }}</td>
                                                 <td>
                                                     <a href="{{ route('admin.ruang.edit', $ruang->id) }}" class="btn btn-warning">Edit</a>
+                                                    <form action="{{ route('admin.ruang.destroy', $ruang->id) }}" method="POST" style="display:inline-block;">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>
+                                                    </form>
                                                 </td>
                                             </tr>
                                         @endforeach

@@ -33,6 +33,7 @@ Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create
 Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
 Route::get('/admin/kategori_ruang/edit/{id}', 'AdminController@kategoriRuang_edit')->name('admin.ruang.edit');
 Route::put('/admin/kategori_ruang/update/{id}', 'AdminController@kategoriRuang_update')->name('admin.ruang.update');
+Route::delete('/admin/kategori_ruang/delete/{id}', 'AdminController@kategoriRuang_destroy')->name('admin.ruang.destroy');
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
