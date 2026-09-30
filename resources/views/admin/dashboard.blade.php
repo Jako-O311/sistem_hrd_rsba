@@ -53,7 +53,9 @@
                                                 <td>{{ $index + 1 }}</td>
                                                 <td>{{ $ruang->id }}</td>
                                                 <td>{{ $ruang->nama_ruang }}</td>
-                                                <td></td>
+                                                <td>
+                                                    <a href="{{ route('admin.ruang.edit', $ruang->id) }}" class="btn btn-warning">Edit</a>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
