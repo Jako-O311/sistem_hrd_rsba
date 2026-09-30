@@ -6,40 +6,76 @@
     @include('layouts.style_head')
     <title>SIMRS RSBA HRD | Dashboard</title>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body>
     <div class="wrapper">
         @include('layouts.navbar_sidebar')
-
         <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper">
             <!-- Content Header (Page header) -->
             <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0">Dashboard</h1>
-                </div><!-- /.col -->
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active">Dashboard v1</li>
-                    </ol>
-                </div><!-- /.col -->
-                </div><!-- /.row -->
-            </div><!-- /.container-fluid -->
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1 class="m-0">Dashboard</h1>
+                        </div><!-- /.col -->
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Dashboard</li>
+                            </ol>
+                        </div><!-- /.col -->
+                    </div><!-- /.row -->
+                </div><!-- /.container-fluid -->
             </div>
             <!-- /.content-header -->
 
             <!-- Main content -->
-
+            <div class="content">
+                <div class="row" style="display: flex">
+                    <div class="container" style="flex: 1">
+                        <div class="card">
+                            <div class="card-header"></div>
+                            <div class="card-body">
+                                <table class="table table-bordered" id="tabel1">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th scope="col">No</th>
+                                            <th scope="col">ID</th>
+                                            <th scope="col">Nama Ruang</th>
+                                            <th scope="col">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($kategori_ruang as $index => $ruang)
+                                            <tr>
+                                                <td>{{ $index + 1 }}</td>
+                                                <td>{{ $ruang->id }}</td>
+                                                <td>{{ $ruang->nama_ruang }}</td>
+                                                <td></td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container" style="flex: 1">
+                        <div class="card">
+                            <div class="card-header"></div>
+                            <div class="card-body"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <!-- /.content -->
         </div>
         <!-- /.content-wrapper -->
         <footer class="main-footer">
-            <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
-            All rights reserved.
+            Dirancang oleh <strong>Jati Prakoso</strong> | jatip0311@gmail.com
+            Framework Laravel 6 | <a href="https://laravel.com/">Laravel.com</a>
+            Bootstrap AdminLTE3 | <a href="https://adminlte.io">AdminLTE.io</a>
             <div class="float-right d-none d-sm-inline-block">
-            <b>Version</b> 3.2.0
+                <b>Version</b> 1.2
             </div>
         </footer>
 
