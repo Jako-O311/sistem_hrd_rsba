@@ -34,7 +34,9 @@
                 <div class="row" style="display: flex">
                     <div class="container" style="flex: 1">
                         <div class="card">
-                            <div class="card-header"></div>
+                            <div class="card-header">
+                                <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a>
+                            </div>
                             <div class="card-body">
                                 <table class="table table-bordered" id="tabel1">
                                     <thead class="thead-dark">

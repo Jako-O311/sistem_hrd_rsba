@@ -29,6 +29,8 @@ Route::get('/dashboard', function () {
 //     return view('admin.dashboard');
 // });
 Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
+Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create')->name('admin.ruang.create');
+Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
