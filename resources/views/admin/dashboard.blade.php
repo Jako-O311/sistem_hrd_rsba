@@ -38,6 +38,18 @@
                                 <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a>
                             </div>
                             <div class="card-body">
+                                <!-- small box -->
+                                <div class="small-box bg-info">
+                                    <div class="inner">
+                                        <h3>{{ count($kategoriRuang) }}</h3>
+
+                                        <p>Kategori Ruang</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ui-icon-home"></i>
+                                    </div>
+                                    <a href="#" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
                                 <table class="table table-bordered" id="tabel1">
                                     <thead class="thead-dark">
                                         <tr>
@@ -48,7 +60,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($kategori_ruang as $index => $ruang)
+                                        @foreach ($kategoriRuang as $index => $ruang)
                                             <tr>
                                                 <td>{{ $index + 1 }}</td>
                                                 <td>{{ $ruang->id }}</td>
@@ -71,7 +83,32 @@
                     <div class="container" style="flex: 1">
                         <div class="card">
                             <div class="card-header"></div>
-                            <div class="card-body"></div>
+                            <div class="card-body">
+                                <!-- small box -->
+                                <div class="small-box bg-info">
+                                    <div class="inner">
+                                        <h3>{{ count($kategoriDokumenInt) }}</h3>
+
+                                        <p>Kategori Dokumen Internal</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ui-icon-home"></i>
+                                    </div>
+                                    <a href="#" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                                <!-- small box -->
+                                <div class="small-box bg-info">
+                                    <div class="inner">
+                                        <h3>{{ count($kategoriDokumenEks) }}</h3>
+
+                                        <p>Kategori Dokumen Eksternal</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ui-icon-home"></i>
+                                    </div>
+                                    <a href="#" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

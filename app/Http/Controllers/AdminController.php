@@ -9,8 +9,22 @@ class AdminController extends Controller
 {
     //menampilkan data tabel kategori ruang
     public function dashboard_index() {
-        $kategori_ruang = DB::table('kategori_ruang')->get();
-        return view('admin.dashboard', compact('kategori_ruang'));
+        $kategoriRuang = DB::table('kategori_ruang')->get();
+        $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
+        $kategoriDokumenEks = DB::table('kategori_berkas_eks')->get();
+        return view('admin.dashboard', compact('kategoriRuang', 'kategoriDokumenInt', 'kategoriDokumenEks'));
+    }
+    public function kategoriRuang_index() {
+        $kategoriRuang = DB::table('kategori_ruang')->get();
+        return view('', compact('kategoriRuang'));
+    }
+    public function kategoriDokumenInt_index() {
+        $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
+        return view('', compact('kategoriDokumenInt'));
+    }
+    public function kategoriDokumenEks_index() {
+        $kategoriDokumenEks = DB::table('kategori_berkas_eks')->get();
+        return view('', compact('kategoriDokumenEks'));
     }
     // masuk halaman tambah kategori ruang
     public function kategoriRuang_create() {
