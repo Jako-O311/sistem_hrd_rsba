@@ -94,7 +94,7 @@ class AdminController extends Controller
         DB::table('kategori_berkas_int')->insert([
             $data
         ]);
-        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.dok_internal.index')->with('success', 'Data ruang berhasil ditambahkan.');
     }
     // masuk halaman edit kategori berkas internal
     public function kategoriDokumenInt_edit($id) {
@@ -112,11 +112,11 @@ class AdminController extends Controller
             'id' => $request->id,
             'kategori' => $request->kategori,
         ]);
-        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.dok_internal.index')->with('success', 'Data ruang berhasil ditambahkan.');
     }
     // menghapus data berkas internal
     public function kategoriDokumenInt_destroy($id) {
         DB::table('kategori_berkas_int')->where('id', $id)->delete();
-        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Kategori dokumen internal berhasil dihapus.');
+        return redirect()->route('admin.dok_internal.index')->with('success', 'Kategori dokumen internal berhasil dihapus.');
     }
 }
