@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Tambah Ruang</title>
+    <title>Edit Ruang</title>
     @include('layouts.style_head')
 </head>
 <body>
@@ -13,7 +13,7 @@
         @include('layouts.navbar_sidebar')
         <div class="content-wrapper">
             <section class="content-header">
-                <h1>Edit Kategori Ruang</h1>
+                <h1>Edit Kategori Ruang {{ $dataRuang->nama_ruang }}</h1>
             </section>
             <section class="content">
                 <div class="container">
