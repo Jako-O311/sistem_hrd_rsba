@@ -46,7 +46,7 @@
                                     <input type="text" name="id" id="id" class="form-control" required value="{{ old('id', $dataKatInternal->id) }}">
                                 </div>
                                 <div class="form-group">
-                                    <label for="kategori">Kategori Dokumen Internal</label>
+                                    <label for="kategori">Nama Kategori Dokumen Internal</label>
                                     <input type="text" name="kategori" id="kategori" class="form-control" requir value="{{ old('kategori', $dataKatInternal->kategori) }}">
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>

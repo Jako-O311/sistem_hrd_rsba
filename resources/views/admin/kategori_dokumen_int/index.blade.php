@@ -51,7 +51,7 @@
                                     <tr>
                                         <th scope="col">No</th>
                                         <th scope="col">ID</th>
-                                        <th scope="col">Kategori</th>
+                                        <th scope="col">Nama Kategori</th>
                                         <th scope="col">Aksi</th>
                                     </tr>
                                 </thead>
