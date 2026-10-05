@@ -84,7 +84,7 @@ class AdminController extends Controller
         $data = $request->validate([
             // 'id' => 'nullable|integer',
             'id' => 'nullable|integer|unique:kategori_dokumen_int,id',
-            'nama_ruang' => 'required',
+            'kategori' => 'required',
         ]);
         // cek apakah form id kosong atau tidak
         if ($request->filled('id')) {
@@ -106,11 +106,11 @@ class AdminController extends Controller
         // validasi data
         $request->validate([
             'id' => 'required|integer',
-            'nama_ruang' => 'required',
+            'kategori' => 'required',
         ]);
         DB::table('kategori_dokumen_int')->where('id', $id)->update([
             'id' => $request->id,
-            'nama_ruang' => $request->nama_ruang,
+            'kategori' => $request->kategori,
         ]);
         return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Data ruang berhasil ditambahkan.');
     }
