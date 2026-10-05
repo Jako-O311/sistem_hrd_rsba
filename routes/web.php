@@ -36,6 +36,12 @@ Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store'
 Route::get('/admin/kategori_ruang/edit/{id}', 'AdminController@kategoriRuang_edit')->name('admin.ruang.edit');
 Route::put('/admin/kategori_ruang/update/{id}', 'AdminController@kategoriRuang_update')->name('admin.ruang.update');
 Route::delete('/admin/kategori_ruang/delete/{id}', 'AdminController@kategoriRuang_destroy')->name('admin.ruang.destroy');
+Route::get('/admin/kategori_dokumen_int/', 'AdminController@kategoriDokumenInt_index')->name('admin.dok_internal.index');
+Route::get('/admin/kategori_dokumen_int/create', 'AdminController@kategoriDokumenInt_create')->name('admin.dok_internal.create');
+Route::post('/admin/kategori_dokumen_int/store', 'AdminController@kategoriDokumenInt_store')->name('admin.dok_internal.store');
+Route::get('/admin/kategori_dokumen_int/edit/{id}', 'AdminController@kategoriDokumenInt_edit')->name('admin.dok_internal.edit');
+Route::put('/admin/kategori_dokumen_int/update/{id}', 'AdminController@kategoriDokumenInt_update')->name('admin.dok_internal.update');
+Route::delete('/admin/kategori_dokumen_int/delete/{id}', 'AdminController@kategoriDokumenInt_destroy')->name('admin.dok_internal.destroy');
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
