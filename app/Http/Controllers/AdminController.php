@@ -42,7 +42,7 @@ class AdminController extends Controller
         DB::table('kategori_ruang')->insert([
             $data
         ]);
-        return redirect()->route('admin.kategori_ruang')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.ruang.index')->with('success', 'Data ruang berhasil ditambahkan.');
     }
     // masuk halaman edit kategori ruang
     public function kategoriRuang_edit($id) {
@@ -61,12 +61,12 @@ class AdminController extends Controller
             'id' => $request->id,
             'nama_ruang' => $request->nama_ruang,
         ]);
-        return redirect()->route('admin.kategori_ruang')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.ruang.index')->with('success', 'Data ruang berhasil ditambahkan.');
     }
     // menghapus data ruang
     public function kategoriRuang_destroy($id) {
         DB::table('kategori_ruang')->where('id', $id)->delete();
-        return redirect()->route('admin.kategori_ruang')->with('success', 'Kategori ruang berhasil dihapus.');
+        return redirect()->route('admin.ruang.index')->with('success', 'Kategori ruang berhasil dihapus.');
     }
 
     // function kategori berkas/dokumen internal
