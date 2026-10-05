@@ -20,6 +20,7 @@
                     <div class="card">
                         <div class="card-header with-border">
                             <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a>
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Kembali</a>
                         </div>
                         <div class="card-body">
                             @if(session('success'))

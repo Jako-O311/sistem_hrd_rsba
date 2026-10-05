@@ -49,7 +49,7 @@
                                     <input type="text" name="nama_ruang" id="nama_ruang" class="form-control" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Simpan</button>
-                                <a href="{{ route('admin.dashboard')}}" class="btn btn-secondary">Batal</a>
+                                <a href="{{ route('admin.ruang.index')}}" class="btn btn-secondary">Batal</a>
                             </form>
                         </div>
                     </div>
