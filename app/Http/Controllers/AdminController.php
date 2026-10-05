@@ -18,10 +18,6 @@ class AdminController extends Controller
         $kategoriRuang = DB::table('kategori_ruang')->get();
         return view('admin.kategori_ruang.index', compact('kategoriRuang'));
     }
-    public function kategoriDokumenInt_index() {
-        $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
-        return view('', compact('kategoriDokumenInt'));
-    }
     public function kategoriDokumenEks_index() {
         $kategoriDokumenEks = DB::table('kategori_berkas_eks')->get();
         return view('', compact('kategoriDokumenEks'));
@@ -46,7 +42,7 @@ class AdminController extends Controller
         DB::table('kategori_ruang')->insert([
             $data
         ]);
-        return redirect()->route('admin.dashboard')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.kategori_ruang')->with('success', 'Data ruang berhasil ditambahkan.');
     }
     // masuk halaman edit kategori ruang
     public function kategoriRuang_edit($id) {
@@ -54,6 +50,7 @@ class AdminController extends Controller
         return view('admin.kategori_ruang.edit', compact('dataRuang'));
     }
     // edit data kategori ruang --rusak, perlu perbaikan
+    // sudah diperbaiki
     public function kategoriRuang_update(Request $request, $id) {
         // validasi data
         $request->validate([
@@ -64,11 +61,62 @@ class AdminController extends Controller
             'id' => $request->id,
             'nama_ruang' => $request->nama_ruang,
         ]);
-        return redirect()->route('admin.dashboard')->with('success', 'Data ruang berhasil ditambahkan.');
+        return redirect()->route('admin.kategori_ruang')->with('success', 'Data ruang berhasil ditambahkan.');
     }
-    // menghapus data alat medis
+    // menghapus data ruang
     public function kategoriRuang_destroy($id) {
         DB::table('kategori_ruang')->where('id', $id)->delete();
-        return redirect()->route('admin.dashboard')->with('success', 'Data alat medis berhasil dihapus.');
+        return redirect()->route('admin.kategori_ruang')->with('success', 'Kategori ruang berhasil dihapus.');
+    }
+
+    // function kategori berkas/dokumen internal
+    public function kategoriDokumenInt_index() {
+        $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
+        return view('', compact('kategoriDokumenInt'));
+    }
+    // masuk halaman tambah kategori berkas internal
+    public function kategoriDokumenInt_create() {
+        return view('admin.kategori_dokumen_int.create');
+    }
+    // store data baru kategori berkas internal
+    public function kategoriDokumenInt_store(Request $request) {
+        // validasi data
+        $data = $request->validate([
+            // 'id' => 'nullable|integer',
+            'id' => 'nullable|integer|unique:kategori_dokumen_int,id',
+            'nama_ruang' => 'required',
+        ]);
+        // cek apakah form id kosong atau tidak
+        if ($request->filled('id')) {
+            $data['id'] = $request->input('id');
+        }
+        // menyimpan data ke database
+        DB::table('kategori_dokumen_int')->insert([
+            $data
+        ]);
+        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Data ruang berhasil ditambahkan.');
+    }
+    // masuk halaman edit kategori berkas internal
+    public function kategoriDokumenInt_edit($id) {
+        $dataKatInternal = DB::table('kategori_dokumen_int')->where('id', $id)->first();
+        return view('admin.kategori_dokumen_int.edit', compact('dataKatInternal'));
+    }
+    // edit data kategori berkas internal
+    public function kategoriDokumenInt_update(Request $request, $id) {
+        // validasi data
+        $request->validate([
+            'id' => 'required|integer',
+            'nama_ruang' => 'required',
+        ]);
+        DB::table('kategori_dokumen_int')->where('id', $id)->update([
+            'id' => $request->id,
+            'nama_ruang' => $request->nama_ruang,
+        ]);
+        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Data ruang berhasil ditambahkan.');
+    }
+    // menghapus data berkas internal
+    public function kategoriDokumenInt_destroy($id) {
+        DB::table('kategori_dokumen_int')->where('id', $id)->delete();
+        return redirect()->route('admin.kategori_dokumen_int')->with('success', 'Kategori dokumen internal berhasil dihapus.');
     }
 }
