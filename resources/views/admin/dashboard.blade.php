@@ -35,7 +35,7 @@
                     <div class="container" style="flex: 1">
                         <div class="card">
                             <div class="card-header">
-                                <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a>
+                                {{-- <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a> --}}
                             </div>
                             <div class="card-body">
                                 <!-- small box -->
@@ -48,9 +48,10 @@
                                     <div class="icon">
                                         <i class="ion ui-icon-home"></i>
                                     </div>
-                                    <a href="#" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
+                                    <a href="{{ route('admin.ruang.index') }}" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
                                 </div>
-                                <table class="table table-bordered" id="tabel1">
+                                {{-- tabel index kategori ruang --}}
+                                {{-- <table class="table table-bordered" id="tabel1">
                                     <thead class="thead-dark">
                                         <tr>
                                             <th scope="col">No</th>
@@ -76,7 +77,7 @@
                                             </tr>
                                         @endforeach
                                     </tbody>
-                                </table>
+                                </table> --}}
                             </div>
                         </div>
                     </div>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +30,7 @@ Route::get('/dashboard', function () {
 //     return view('admin.dashboard');
 // });
 Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
+Route::get('/admin/kategori_ruang/', 'AdminController@kategoriRuang_index')->name('admin.ruang.index');
 Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create')->name('admin.ruang.create');
 Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
 Route::get('/admin/kategori_ruang/edit/{id}', 'AdminController@kategoriRuang_edit')->name('admin.ruang.edit');

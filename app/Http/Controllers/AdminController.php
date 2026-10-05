@@ -16,7 +16,7 @@ class AdminController extends Controller
     }
     public function kategoriRuang_index() {
         $kategoriRuang = DB::table('kategori_ruang')->get();
-        return view('', compact('kategoriRuang'));
+        return view('admin.kategori_ruang.index', compact('kategoriRuang'));
     }
     public function kategoriDokumenInt_index() {
         $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
