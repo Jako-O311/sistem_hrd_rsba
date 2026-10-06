@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -12,7 +13,15 @@ class AdminController extends Controller
         $kategoriRuang = DB::table('kategori_ruang')->get();
         $kategoriDokumenInt = DB::table('kategori_berkas_int')->get();
         $kategoriDokumenEks = DB::table('kategori_berkas_eks')->get();
-        return view('admin.dashboard', compact('kategoriRuang', 'kategoriDokumenInt', 'kategoriDokumenEks'));
+        // $data_login = Auth::guard('pegawai')->user();
+        // dd($data_login);
+        $login = Auth::guard('pegawai')->id();
+        $data = DB::table('pegawai')->join('otoritas', 'otoritas.id', '=', 'pegawai.id_otoritas')
+        ->where('pegawai.id', $login)
+        ->select('pegawai.*', 'otoritas.nama_otoritas as otoritas')
+        ->get();
+        // dd($data);
+        return view('admin.dashboard', compact('kategoriRuang', 'kategoriDokumenInt', 'kategoriDokumenEks', 'data'));
     }
     public function kategoriRuang_index() {
         $kategoriRuang = DB::table('kategori_ruang')->get();

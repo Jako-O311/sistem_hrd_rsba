@@ -9,16 +9,6 @@
 <body>
     <div class="wrapper">
         @include('layouts.navbar_sidebar')
-        @php
-            $data_login = Auth::guard('pegawai')->user();
-            // dd($data_login);
-            $login = Auth::guard('pegawai')->id();
-            $data = DB::table('pegawai')->join('otoritas', 'otoritas.id', '=', 'pegawai.id_otoritas')
-            ->where('pegawai.id', $login)
-            ->select('pegawai.*', 'otoritas.nama_otoritas as otoritas')
-            ->get();
-            // dd($data);
-        @endphp
         <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper">
             <!-- Content Header (Page header) -->
@@ -137,61 +127,61 @@
                                             <div class="form-group row" style="margin: 0%" style="margin: 0%">
                                                 <label for="nama_lengkap" class="col-sm-2">Nama Lengkap</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('nama_lengkap', $data_login->nama_lengkap) }}
+                                                    : {{ old('nama_lengkap', $data[0]->nama_lengkap) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="nrp" class="col-sm-2">NRP</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('nrp', $data_login->nrp) }}
+                                                    : {{ old('nrp', $data[0]->nrp) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="tgl_kontrak_awal" class="col-sm-2">Tgl. Kontrak Awal</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('tgl_kontrak_awal', $data_login->tgl_kontrak_awal) }}
+                                                    : {{ old('tgl_kontrak_awal', $data[0]->tgl_kontrak_awal) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="tgl_kontrak_akhir" class="col-sm-2">Tgl. Kontrak Akhir</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('tgl_kontrak_akhir', $data_login->tgl_kontrak_akhir) }}
+                                                    : {{ old('tgl_kontrak_akhir', $data[0]->tgl_kontrak_akhir) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="status_aktif" class="col-sm-2">Status Aktif</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('status_aktif', $data_login->status_aktif) == 1 ? "Aktif":"Tidak Aktif" }}
+                                                    : {{ old('status_aktif', $data[0]->status_aktif) == 1 ? "Aktif":"Tidak Aktif" }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="otoritas" class="col-sm-2">Otoritas</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('otoritas', $data[0]->otoritas) }} {{-- bugfix untuk data otoritas yang tidak terbaca --}}
+                                                    : {{ old('otoritas', $data[0]->otoritas) }} {{-- bugfix workaround untuk data otoritas yang tidak terbaca --}}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="jenis_kelamin" class="col-sm-2">Jenis Kelamin</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('jenis_kelamin', $data_login->jenis_kelamin) == 'L' ? "Laki-laki":"Perempuan" }}
+                                                    : {{ old('jenis_kelamin', $data[0]->jenis_kelamin) == 'L' ? "Laki-laki":"Perempuan" }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="nomor_hp" class="col-sm-2">No. HP</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('nomor_hp', $data_login->nomor_hp) }}
+                                                    : {{ old('nomor_hp', $data[0]->nomor_hp) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="email" class="col-sm-2">E-Mail</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('email', $data_login->email) }}
+                                                    : {{ old('email', $data[0]->email) }}
                                                 </div>
                                             </div>
                                             <div class="form-group row" style="margin: 0%">
                                                 <label for="alamat" class="col-sm-2">Alamat</label>
                                                 <div class="col-sm-10">
-                                                    : {{ old('alamat', $data_login->alamat) }}
+                                                    : {{ old('alamat', $data[0]->alamat) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -226,7 +216,7 @@
                                     <div style="flex: 1; padding: 10px;">
                                         <div class="profile-user-img img-fluid img-bordered" style="width: 80%; height: 40%; text-align: center; align-content: center; background-color: white">
                                             <div class="image">
-                                                <img src="{{ asset('uploads/foto/'.$data_login->foto) }}" alt="Foto Profil" class="img-fluid" width="200">
+                                                <img src="{{ asset('uploads/foto/'.$data[0]->foto) }}" alt="Foto Profil" class="img-fluid" width="200">
                                             </div>
                                         </div>
                                     </div>
