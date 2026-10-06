@@ -42,6 +42,12 @@ Route::post('/admin/kategori_dokumen_int/store', 'AdminController@kategoriDokume
 Route::get('/admin/kategori_dokumen_int/edit/{id}', 'AdminController@kategoriDokumenInt_edit')->name('admin.dok_internal.edit');
 Route::put('/admin/kategori_dokumen_int/update/{id}', 'AdminController@kategoriDokumenInt_update')->name('admin.dok_internal.update');
 Route::delete('/admin/kategori_dokumen_int/delete/{id}', 'AdminController@kategoriDokumenInt_destroy')->name('admin.dok_internal.destroy');
+Route::get('/admin/kategori_dokumen_eks/', 'AdminController@kategoriDokumenEks_index')->name('admin.dok_eksternal.index');
+Route::get('/admin/kategori_dokumen_eks/create', 'AdminController@kategoriDokumenEks_create')->name('admin.dok_eksternal.create');
+Route::post('/admin/kategori_dokumen_eks/store', 'AdminController@kategoriDokumenEks_store')->name('admin.dok_eksternal.store');
+Route::get('/admin/kategori_dokumen_eks/edit/{id}', 'AdminController@kategoriDokumenEks_edit')->name('admin.dok_eksternal.edit');
+Route::put('/admin/kategori_dokumen_eks/update/{id}', 'AdminController@kategoriDokumenEks_update')->name('admin.dok_eksternal.update');
+Route::delete('/admin/kategori_dokumen_eks/delete/{id}', 'AdminController@kategoriDokumenEks_destroy')->name('admin.dok_eksternal.destroy');
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
