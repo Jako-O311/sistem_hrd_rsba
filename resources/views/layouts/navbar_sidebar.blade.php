@@ -66,13 +66,15 @@
             <!-- Add icons to the links using the .nav-icon class
                 with font-awesome or any other icon font library -->
 
-                {{-- Sidebar Dashboard --}}
-                {{-- <li class="nav-item">
-                    <a href="#" class="nav-link active">
+                @if ($data_login->id_otoritas == 1)
+                {{-- Sidebar Dashboard Admin --}}
+                <li class="nav-item">
+                    <a href="{{ route('admin.dashboard') }}" class="nav-link {{Request::is('admin/dashboard') ? 'active' : ''}}">
                     <p>Dashboard</p>
                     </a>
-                </li> --}}
-                {{-- Sidebar Dashboard --}}
+                </li>
+                {{-- Sidebar Dashboard Admin --}}
+                @endif
 
                 @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 2)
                 {{-- Sidebar SDM --}}
@@ -85,7 +87,7 @@
 
                 {{-- Sidebar Dokumen --}}
                 <li class="nav-item {{ Request::is('dokumen/*') ? 'menu-open' : ''}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
-                    <a href="#" class="nav-link Request::is('dokumen/*') ? 'active' : ''">
+                    <a href="#" class="nav-link {{Request::is('dokumen/*') ? 'active' : ''}}">
                     <p>Dokumen<i class="fas fa-angle-left right"></i></p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -128,7 +130,7 @@
                 {{-- Sidebar Alat Medis --}}
                 {{-- Sidebar Alat Medis per Ruang --}}
                 <li class="nav-item {{ (Request::is('alat_medis/create') || Request::is('alat_medis/edit/*')) ? '' : (Request::is('alat_medis/*') ? 'menu-open' : '') }}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
-                    <a href="#" class="nav-link Request::is('alat_medis/*') ? 'active' : ''">
+                    <a href="#" class="nav-link {{Request::is('alat_medis/*') ? 'active' : ''}}">
                     <p>Alat Medis<i class="fas fa-angle-left right"></i></p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -229,7 +231,7 @@
                 {{-- Sidebar Alat Non-medis --}}
                 {{-- Sidebar Alat Non-medis per Ruang --}}
                 <li class="nav-item {{ (Request::is('alat_non_medis/create') || Request::is('alat_non_medis/edit/*')) ? '' : (Request::is('alat_non_medis/*') ? 'menu-open' : '')}}"> {{--bugfix tampilan menu dropdown saat dipilih--}}
-                    <a href="#" class="nav-link Request::is('alat_non_medis/*') ? 'active' : ''">
+                    <a href="#" class="nav-link {{Request::is('alat_non_medis/*') ? 'active' : ''}}">
                     <p>Alat Non-medis<i class="fas fa-angle-left right"></i></p>
                     </a>
                     <ul class="nav nav-treeview">

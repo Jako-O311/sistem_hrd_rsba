@@ -31,12 +31,12 @@
 
             <!-- Main content -->
             <div class="content">
-                <div class="row" style="display: flex">
+                {{-- <div class="row" style="display: flex">
                     <div class="container" style="flex: 1">
                         <div class="card">
-                            <div class="card-header">
+                            <div class="card-header"> --}}
                                 {{-- <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a> --}}
-                            </div>
+                            {{-- </div>
                             <div class="card-body">
                                 <!-- small box -->
                                 <div class="small-box bg-info">
@@ -49,7 +49,7 @@
                                         <i class="ion ui-icon-home"></i>
                                     </div>
                                     <a href="{{ route('admin.ruang.index') }}" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
-                                </div>
+                                </div> --}}
                                 {{-- tabel index kategori ruang --}}
                                 {{-- <table class="table table-bordered" id="tabel1">
                                     <thead class="thead-dark">
@@ -78,7 +78,7 @@
                                         @endforeach
                                     </tbody>
                                 </table> --}}
-                            </div>
+                            {{-- </div>
                         </div>
                     </div>
                     <div class="container" style="flex: 1">
@@ -112,12 +112,12 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="container-fluid">
                     <div class="card">
                         <div class="card-header">
-
+                            <h4 class="m-0">Profil Akun</h4>
                         </div>
                         <div class="card-body">
                             <form class="form" enctype="multipart/form-data">
@@ -229,6 +229,7 @@
                     <div class="container-fluid" style="flex: 1">
                         <div class="card">
                             <div class="card-header">
+                                <h4 class="m-0">Kelola Kategori Sistem</h4>
                                 {{-- <a href="{{ route('admin.ruang.create') }}" class="btn btn-primary">Tambah Ruang</a> --}}
                             </div>
                             <div class="card-body">
