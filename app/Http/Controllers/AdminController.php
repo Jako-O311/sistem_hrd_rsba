@@ -119,7 +119,7 @@ class AdminController extends Controller
     // kategori dokumen kerjasama eksternal
     public function kategoriDokumenEks_index() {
         $kategoriDokumenEks = DB::table('kategori_berkas_eks')->get();
-        return view('', compact('kategoriDokumenEks'));
+        return view('admin.kategori_dokumen_eks.index', compact('kategoriDokumenEks'));
     }
     // masuk halaman tambah kategori berkas internal
     public function kategoriDokumenEks_create() {
