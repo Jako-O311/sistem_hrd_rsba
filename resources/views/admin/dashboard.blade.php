@@ -107,7 +107,7 @@
                                     <div class="icon">
                                         <i class="ion ui-icon-home"></i>
                                     </div>
-                                    <a href="#" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
+                                    <a href="{{ route('admin.dok_eksternal.index') }}" class="small-box-footer">Index <i class="fas fa-arrow-circle-right"></i></a>
                                 </div>
                             </div>
                         </div>
