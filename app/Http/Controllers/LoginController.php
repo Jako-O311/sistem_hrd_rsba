@@ -83,4 +83,16 @@ class LoginController extends Controller
         }
         return redirect('login');
     }
+    // fungsi list data akun ke dashboard
+    public function dashboard_index() {
+        // $data_login = Auth::guard('pegawai')->user();
+        // dd($data_login);
+        $login = Auth::guard('pegawai')->id();
+        $data = DB::table('pegawai')->join('otoritas', 'otoritas.id', '=', 'pegawai.id_otoritas')
+        ->where('pegawai.id', $login)
+        ->select('pegawai.*', 'otoritas.nama_otoritas as otoritas')
+        ->get();
+        // dd($data);
+        return view('dashboard', compact('data'));
+    }
 }

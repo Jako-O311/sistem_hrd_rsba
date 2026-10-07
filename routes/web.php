@@ -22,10 +22,10 @@ Route::get('/login', 'LoginController@index')->name('login');
 Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
 Route::get('/logout', 'LoginController@logout')->name('logout');
 // dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-});
-// Route::get('/dashboard', 'DashboardController@index')->name('dashboard');
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// });
+Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
 // Route::get('/admin/dashboard', function () {
 //     return view('admin.dashboard');
 // });

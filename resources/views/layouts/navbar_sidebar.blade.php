@@ -74,6 +74,14 @@
                     </a>
                 </li>
                 {{-- Sidebar Dashboard Admin --}}
+                @else
+                {{-- Sidebar Dashboard Bukan Admin --}}
+                <li class="nav-item">
+                    <a href="{{ route('dashboard') }}" class="nav-link {{Request::is('dashboard') ? 'active' : ''}}">
+                    <p>Dashboard</p>
+                    </a>
+                </li>
+                {{-- Sidebar Dashboard Bukan Admin --}}
                 @endif
 
                 @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 2)
