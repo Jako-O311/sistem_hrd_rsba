@@ -58,6 +58,14 @@ Route::group(['middleware' => ['cek_otoritas:admin']], function() {
     Route::get('/admin/kategori_dokumen_eks/edit/{id}', 'AdminController@kategoriDokumenEks_edit')->name('admin.dok_eksternal.edit');
     Route::put('/admin/kategori_dokumen_eks/update/{id}', 'AdminController@kategoriDokumenEks_update')->name('admin.dok_eksternal.update');
     Route::delete('/admin/kategori_dokumen_eks/delete/{id}', 'AdminController@kategoriDokumenEks_destroy')->name('admin.dok_eksternal.destroy');
+
+    Route::get('/admin/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('admin.dashboard.cu');
+    Route::get('/admin/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('admin.dashboard.kontrak');
+    Route::get('/admin/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('admin.dashboard.sertifikat');
+    Route::get('/admin/dashboard/show/surat_keputusan/{nrp}', 'LoginController@dokumenKeputusan_show')->name('admin.dashboard.keputusan');
+    Route::get('/admin/dashboard/show/sip/{nrp}', 'LoginController@dokumenSIP_show')->name('admin.dashboard.sip');
+    Route::get('/admin/dashboard/show/str/{nrp}', 'LoginController@dokumenSTR_show')->name('admin.dashboard.str');
+    Route::get('/admin/dashboard/show/dokumen_lain/{nrp}', 'LoginController@dokumenLain_show')->name('admin.dashboard.dokumen_lain');
 });
 
 // Route::group(['middleware' => 'is_sdm'], function() {
