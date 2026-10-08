@@ -95,4 +95,95 @@ class LoginController extends Controller
         // dd($data);
         return view('dashboard', compact('data'));
     }
+    // menampilkan isi dokumen CU
+    public function dokumenCU_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        // dd($data_login);
+        if (!$data_login->cu) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->cu; // path berkas di tabel database
+        $publicPath = public_path('uploads/cu/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen Kontrak Kerja
+    public function dokumenKontrak_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->kontrak_kerja) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->kontrak_kerja; // path berkas di tabel database
+        $publicPath = public_path('uploads/kontrak_kerja/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen Sertifikat
+    public function dokumenSertifikat_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->sertifikat) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->sertifikat; // path berkas di tabel database
+        $publicPath = public_path('uploads/sertifikat/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen Surat Keputusan
+    public function dokumenKeputusan_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->surat_keputusan) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->surat_keputusan; // path berkas di tabel database
+        $publicPath = public_path('uploads/surat_keputusan/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen SIP
+    public function dokumenSIP_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->sip) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->sip; // path berkas di tabel database
+        $publicPath = public_path('uploads/sip/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
+    // menampilkan isi dokumen STR
+    public function dokumenSTR_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->str) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->str; // path berkas di tabel database
+        $publicPath = public_path('uploads/str/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }// menampilkan isi dokumen lain
+    public function dokumenLain_show() {
+        $data_login = Auth::guard('pegawai')->user();
+        if (!$data_login->dokumen_lain) { // peringatan jika file tidak ditemukan
+            abort(404, 'File tidak ditemukan di database.');
+        }
+        $filePath = $data_login->dokumen_lain; // path berkas di tabel database
+        $publicPath = public_path('uploads/dokumen_lain/' . $filePath); // path berkas yang tersimpan di sistem
+        if (!file_exists($publicPath)) {
+            abort(404, 'File tidak ditemukan di server.');
+        }
+        return response()->file($publicPath);
+    }
 }
