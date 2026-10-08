@@ -102,7 +102,7 @@
                                             </div>
                                         </div>
                                         <br>
-                                        {{-- <table class="table table-sm table-bordered table-hover" style="background-color: white">
+                                        <table class="table table-sm table-bordered table-hover" style="background-color: white">
                                             <tbody>
                                                 <tr>
                                                     <td style="text-align: center; width: 25%">CV</td>
@@ -111,10 +111,10 @@
                                                     <td style="text-align: center; width: 25%">Surat Keputusan</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.cu', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->cu }}</a></td>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.kontrak', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->kontrak_kerja }}</a></td>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.sertifikat', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sertifikat }}</a></td>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.keputusan', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->surat_keputusan }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.cu', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->cu }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.kontrak', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->kontrak_kerja }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.sertifikat', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->sertifikat }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.keputusan', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->surat_keputusan }}</a></td>
                                                 </tr>
                                                 <tr>
                                                     <td style="text-align: center;">SIP</td>
@@ -122,12 +122,12 @@
                                                     <td style="text-align: center;" colspan="2">Dokumen Lain</td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.sip', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->sip }}</a></td>
-                                                    <td style="text-align: center;"><a href="{{ route('profil.str', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->str }}</a></td>
-                                                    <td style="text-align: center;" colspan="2"><a href="{{ route('profil.dokumen_lain', ['nrp' => $profil->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $profil->dokumen_lain }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.sip', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->sip }}</a></td>
+                                                    <td style="text-align: center;"><a href="{{ route('dashboard.str', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->str }}</a></td>
+                                                    <td style="text-align: center;" colspan="2"><a href="{{ route('dashboard.dokumen_lain', ['nrp' => $data[0]->nrp]) }}" class="btn btn-app" target="_blank"><i class="fas fa-file mr-2"></i>{{ $data[0]->dokumen_lain }}</a></td>
                                                 </tr>
                                             </tbody>
-                                        </table> --}}
+                                        </table>
                                     </div>
                                     <div style="flex: 1; padding: 10px;">
                                         <div class="profile-user-img img-fluid img-bordered" style="width: 80%; height: 40%; text-align: center; align-content: center; background-color: white">
