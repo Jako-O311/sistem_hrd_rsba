@@ -25,29 +25,40 @@ Route::get('/logout', 'LoginController@logout')->name('logout');
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // });
-Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
+Route::group(['middleware' => ['cek_otoritas:sdm,iprs']], function() {
+    Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
+    Route::get('/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('dashboard.cu');
+    Route::get('/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('dashboard.kontrak');
+    Route::get('/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('dashboard.sertifikat');
+    Route::get('/dashboard/show/surat_keputusan/{nrp}', 'LoginController@dokumenKeputusan_show')->name('dashboard.keputusan');
+    Route::get('/dashboard/show/sip/{nrp}', 'LoginController@dokumenSIP_show')->name('dashboard.sip');
+    Route::get('/dashboard/show/str/{nrp}', 'LoginController@dokumenSTR_show')->name('dashboard.str');
+    Route::get('/dashboard/show/dokumen_lain/{nrp}', 'LoginController@dokumenLain_show')->name('dashboard.dokumen_lain');
+});
 // Route::get('/admin/dashboard', function () {
 //     return view('admin.dashboard');
 // });
-Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
-Route::get('/admin/kategori_ruang/', 'AdminController@kategoriRuang_index')->name('admin.ruang.index');
-Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create')->name('admin.ruang.create');
-Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
-Route::get('/admin/kategori_ruang/edit/{id}', 'AdminController@kategoriRuang_edit')->name('admin.ruang.edit');
-Route::put('/admin/kategori_ruang/update/{id}', 'AdminController@kategoriRuang_update')->name('admin.ruang.update');
-Route::delete('/admin/kategori_ruang/delete/{id}', 'AdminController@kategoriRuang_destroy')->name('admin.ruang.destroy');
-Route::get('/admin/kategori_dokumen_int/', 'AdminController@kategoriDokumenInt_index')->name('admin.dok_internal.index');
-Route::get('/admin/kategori_dokumen_int/create', 'AdminController@kategoriDokumenInt_create')->name('admin.dok_internal.create');
-Route::post('/admin/kategori_dokumen_int/store', 'AdminController@kategoriDokumenInt_store')->name('admin.dok_internal.store');
-Route::get('/admin/kategori_dokumen_int/edit/{id}', 'AdminController@kategoriDokumenInt_edit')->name('admin.dok_internal.edit');
-Route::put('/admin/kategori_dokumen_int/update/{id}', 'AdminController@kategoriDokumenInt_update')->name('admin.dok_internal.update');
-Route::delete('/admin/kategori_dokumen_int/delete/{id}', 'AdminController@kategoriDokumenInt_destroy')->name('admin.dok_internal.destroy');
-Route::get('/admin/kategori_dokumen_eks/', 'AdminController@kategoriDokumenEks_index')->name('admin.dok_eksternal.index');
-Route::get('/admin/kategori_dokumen_eks/create', 'AdminController@kategoriDokumenEks_create')->name('admin.dok_eksternal.create');
-Route::post('/admin/kategori_dokumen_eks/store', 'AdminController@kategoriDokumenEks_store')->name('admin.dok_eksternal.store');
-Route::get('/admin/kategori_dokumen_eks/edit/{id}', 'AdminController@kategoriDokumenEks_edit')->name('admin.dok_eksternal.edit');
-Route::put('/admin/kategori_dokumen_eks/update/{id}', 'AdminController@kategoriDokumenEks_update')->name('admin.dok_eksternal.update');
-Route::delete('/admin/kategori_dokumen_eks/delete/{id}', 'AdminController@kategoriDokumenEks_destroy')->name('admin.dok_eksternal.destroy');
+Route::group(['middleware' => ['cek_otoritas:admin']], function() {
+    Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
+    Route::get('/admin/kategori_ruang/', 'AdminController@kategoriRuang_index')->name('admin.ruang.index');
+    Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create')->name('admin.ruang.create');
+    Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
+    Route::get('/admin/kategori_ruang/edit/{id}', 'AdminController@kategoriRuang_edit')->name('admin.ruang.edit');
+    Route::put('/admin/kategori_ruang/update/{id}', 'AdminController@kategoriRuang_update')->name('admin.ruang.update');
+    Route::delete('/admin/kategori_ruang/delete/{id}', 'AdminController@kategoriRuang_destroy')->name('admin.ruang.destroy');
+    Route::get('/admin/kategori_dokumen_int/', 'AdminController@kategoriDokumenInt_index')->name('admin.dok_internal.index');
+    Route::get('/admin/kategori_dokumen_int/create', 'AdminController@kategoriDokumenInt_create')->name('admin.dok_internal.create');
+    Route::post('/admin/kategori_dokumen_int/store', 'AdminController@kategoriDokumenInt_store')->name('admin.dok_internal.store');
+    Route::get('/admin/kategori_dokumen_int/edit/{id}', 'AdminController@kategoriDokumenInt_edit')->name('admin.dok_internal.edit');
+    Route::put('/admin/kategori_dokumen_int/update/{id}', 'AdminController@kategoriDokumenInt_update')->name('admin.dok_internal.update');
+    Route::delete('/admin/kategori_dokumen_int/delete/{id}', 'AdminController@kategoriDokumenInt_destroy')->name('admin.dok_internal.destroy');
+    Route::get('/admin/kategori_dokumen_eks/', 'AdminController@kategoriDokumenEks_index')->name('admin.dok_eksternal.index');
+    Route::get('/admin/kategori_dokumen_eks/create', 'AdminController@kategoriDokumenEks_create')->name('admin.dok_eksternal.create');
+    Route::post('/admin/kategori_dokumen_eks/store', 'AdminController@kategoriDokumenEks_store')->name('admin.dok_eksternal.store');
+    Route::get('/admin/kategori_dokumen_eks/edit/{id}', 'AdminController@kategoriDokumenEks_edit')->name('admin.dok_eksternal.edit');
+    Route::put('/admin/kategori_dokumen_eks/update/{id}', 'AdminController@kategoriDokumenEks_update')->name('admin.dok_eksternal.update');
+    Route::delete('/admin/kategori_dokumen_eks/delete/{id}', 'AdminController@kategoriDokumenEks_destroy')->name('admin.dok_eksternal.destroy');
+});
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
