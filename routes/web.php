@@ -23,17 +23,10 @@ Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
 Route::get('/logout', 'LoginController@logout')->name('logout');
 // dashboard
 Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
-Route::get('/profil/show/cu/{nrp}', 'ProfilController@dokumenCU_show')->name('profil.cu');
-Route::get('/profil/show/kontrak_kerja/{nrp}', 'ProfilController@dokumenKontrak_show')->name('profil.kontrak');
-Route::get('/profil/show/sertifikat/{nrp}', 'ProfilController@dokumenSertifikat_show')->name('profil.sertifikat');
-Route::get('/profil/show/surat_keputusan/{nrp}', 'ProfilController@dokumenKeputusan_show')->name('profil.keputusan');
-Route::get('/profil/show/sip/{nrp}', 'ProfilController@dokumenSIP_show')->name('profil.sip');
-Route::get('/profil/show/str/{nrp}', 'ProfilController@dokumenSTR_show')->name('profil.str');
-Route::get('/profil/show/dokumen_lain/{nrp}', 'ProfilController@dokumenLain_show')->name('profil.dokumen_lain');
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // });
-Route::group(['middleware' => ['cek_otoritas:sdm,iprs']], function() {
+Route::group(['middleware' => ['cek_otoritas:sdm,iprs,pegawai']], function() {
     // Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
     Route::get('/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('dashboard.cu');
     Route::get('/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('dashboard.kontrak');
@@ -89,6 +82,13 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     Route::get('/profil/delete/{nrp}', 'ProfilController@profilPegawai_delete')->name('profil.delete'); //bugfix memakai route::get berfungsi, route:delete tidak bisa
     Route::get('/profil/edit/login/{nrp}', 'ProfilController@profilPegawai_edit_login')->name('profil.edit_login');
     Route::put('/profil/update/login/{nrp}', 'ProfilController@profilPegawai_update_login')->name('profil.update_login');
+    Route::get('/profil/show/cu/{nrp}', 'ProfilController@dokumenCU_show')->name('profil.cu');
+    Route::get('/profil/show/kontrak_kerja/{nrp}', 'ProfilController@dokumenKontrak_show')->name('profil.kontrak');
+    Route::get('/profil/show/sertifikat/{nrp}', 'ProfilController@dokumenSertifikat_show')->name('profil.sertifikat');
+    Route::get('/profil/show/surat_keputusan/{nrp}', 'ProfilController@dokumenKeputusan_show')->name('profil.keputusan');
+    Route::get('/profil/show/sip/{nrp}', 'ProfilController@dokumenSIP_show')->name('profil.sip');
+    Route::get('/profil/show/str/{nrp}', 'ProfilController@dokumenSTR_show')->name('profil.str');
+    Route::get('/profil/show/dokumen_lain/{nrp}', 'ProfilController@dokumenLain_show')->name('profil.dokumen_lain');
     // manajemen berkas RS
     Route::get('/dokumen/dokumen_rs', 'DokumenController@dokumenRS_index')->name('dokumen_rs.index');
     Route::get('/dokumen/dokumen_rs/create', 'DokumenController@dokumenRS_create')->name('dokumen_rs.create');
