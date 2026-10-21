@@ -20,6 +20,7 @@ class CekOtoritas
         'admin' => 1,
         'sdm'   => 2,
         'iprs'  => 3,
+        'pegawai' => 4,
     ];
 
     public function handle($request, Closure $next, ...$otoritas) // memakai ...$otoritas untuk dapat memakai lebih dari satu otoritas sekaligus
