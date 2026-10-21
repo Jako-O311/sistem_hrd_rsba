@@ -42,10 +42,10 @@ class LoginController extends Controller
 
             // cek otoritas untuk masuk ke halaman masing-masing
 
-            if (Auth::guard('pegawai')->user()->status_aktif == 0) {
-                Auth::guard('pegawai')->logout(); // bugfix agar token login tetap dihapus
-                return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
-            }
+            // if (Auth::guard('pegawai')->user()->status_aktif == 0) {
+            //     Auth::guard('pegawai')->logout(); // bugfix agar token login tetap dihapus
+            //     return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
+            // }
             if (Auth::guard('pegawai')->user()->id_otoritas == 1) {
                 return redirect('dashboard');
             } elseif(Auth::guard('pegawai')->user()->id_otoritas == 2) {

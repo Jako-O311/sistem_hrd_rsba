@@ -32,10 +32,10 @@ class CekOtoritas
         }
         // cek apakah status pegawai masih aktif bekerja
         // $status = DB::table('pegawai')->where('id', auth()->user()->status_aktif)->first();
-        if (Auth::guard('pegawai')->user()->status_aktif == 0) {
-            Auth::guard('pegawai')->logout(); // bugfix agar token login tetap dihapus
-            return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
-        }
+        // if (Auth::guard('pegawai')->user()->status_aktif == 0) {
+        //     Auth::guard('pegawai')->logout(); // bugfix agar token login tetap dihapus
+        //     return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
+        // }
         // cek otoritas pegawai
         $akunOtoritas = (int) Auth::guard('pegawai')->user()->id_otoritas;
         // mengubah string nama otoritas di route web menjadi integer
