@@ -47,7 +47,7 @@ class LoginController extends Controller
             //     return redirect('login')->withErrors(['msg' => ['Pegawai ini sudah tidak aktif.']]);
             // }
             if (Auth::guard('pegawai')->user()->id_otoritas == 1) {
-                return redirect('dashboard');
+                return redirect('admin/dashboard');
             } elseif(Auth::guard('pegawai')->user()->id_otoritas == 2) {
                 return redirect('dashboard');
             } elseif (Auth::guard('pegawai')->user()->id_otoritas == 3) {
