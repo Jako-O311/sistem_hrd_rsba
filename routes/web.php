@@ -22,11 +22,12 @@ Route::get('/login', 'LoginController@index')->name('login');
 Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
 Route::get('/logout', 'LoginController@logout')->name('logout');
 // dashboard
+Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // });
 Route::group(['middleware' => ['cek_otoritas:sdm,iprs']], function() {
-    Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
+    // Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
     Route::get('/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('dashboard.cu');
     Route::get('/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('dashboard.kontrak');
     Route::get('/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('dashboard.sertifikat');
