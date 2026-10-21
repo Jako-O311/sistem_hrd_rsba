@@ -84,7 +84,7 @@
                 {{-- Sidebar Dashboard Bukan Admin --}}
                 @endif
 
-                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 2)
+                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 2 && $data_login->status_aktif == 1)
                 {{-- Sidebar SDM --}}
                 <li class="nav-item">
                     <a href="{{ route('profil.index') }}" class="nav-link {{ Request::is('profil') ? 'active' : (Request::is('profil/*') ? 'active' : '') }}">
@@ -128,7 +128,7 @@
                 {{-- Sidebar Dokumen --}}
                 @endif
 
-                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 3)
+                @if ($data_login->id_otoritas == 1 || $data_login->id_otoritas == 3 && $data_login->status_aktif == 1)
                 {{-- Sidebar Alat Medis --}}
                 <li class="nav-item">
                     <a href="{{ route('alat_medis.index') }}" class="nav-link {{ Request::is('alat_medis') ? 'active' : (Request::is('alat_medis/*') ? 'active' : '') }}">

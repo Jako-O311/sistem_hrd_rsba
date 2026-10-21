@@ -225,6 +225,7 @@
                         </div>
                     </div>
                 </div>
+                @if ($data[0]->status_aktif == 1)
                 <div class="row" style="display: flex">
                     <div class="container-fluid" style="flex: 1">
                         <div class="card">
@@ -278,6 +279,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
             <!-- /.content -->
         </div>
