@@ -22,12 +22,22 @@ Route::get('/login', 'LoginController@index')->name('login');
 Route::post('/postlogin', 'LoginController@postlogin')->name('postlogin');
 Route::get('/logout', 'LoginController@logout')->name('logout');
 // dashboard
-Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
+// Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // });
+Route::group(['middleware' => ['cek_otoritas:admin']], function() {
+    Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
+    Route::get('/admin/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('admin.dashboard.cu');
+    Route::get('/admin/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('admin.dashboard.kontrak');
+    Route::get('/admin/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('admin.dashboard.sertifikat');
+    Route::get('/admin/dashboard/show/surat_keputusan/{nrp}', 'LoginController@dokumenKeputusan_show')->name('admin.dashboard.keputusan');
+    Route::get('/admin/dashboard/show/sip/{nrp}', 'LoginController@dokumenSIP_show')->name('admin.dashboard.sip');
+    Route::get('/admin/dashboard/show/str/{nrp}', 'LoginController@dokumenSTR_show')->name('admin.dashboard.str');
+    Route::get('/admin/dashboard/show/dokumen_lain/{nrp}', 'LoginController@dokumenLain_show')->name('admin.dashboard.dokumen_lain');
+});
 Route::group(['middleware' => ['cek_otoritas:sdm,iprs,pegawai']], function() {
-    // Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
+    Route::get('/dashboard', 'LoginController@dashboard_index')->name('dashboard');
     Route::get('/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('dashboard.cu');
     Route::get('/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('dashboard.kontrak');
     Route::get('/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('dashboard.sertifikat');
@@ -39,8 +49,7 @@ Route::group(['middleware' => ['cek_otoritas:sdm,iprs,pegawai']], function() {
 // Route::get('/admin/dashboard', function () {
 //     return view('admin.dashboard');
 // });
-Route::group(['middleware' => ['cek_otoritas:admin']], function() {
-    Route::get('/admin/dashboard', 'AdminController@dashboard_index')->name('admin.dashboard');
+Route::group(['middleware' => ['cek_otoritas:admin','cek_aktif']], function() {
     Route::get('/admin/kategori_ruang/', 'AdminController@kategoriRuang_index')->name('admin.ruang.index');
     Route::get('/admin/kategori_ruang/create', 'AdminController@kategoriRuang_create')->name('admin.ruang.create');
     Route::post('/admin/kategori_ruang/store', 'AdminController@kategoriRuang_store')->name('admin.ruang.store');
@@ -59,19 +68,11 @@ Route::group(['middleware' => ['cek_otoritas:admin']], function() {
     Route::get('/admin/kategori_dokumen_eks/edit/{id}', 'AdminController@kategoriDokumenEks_edit')->name('admin.dok_eksternal.edit');
     Route::put('/admin/kategori_dokumen_eks/update/{id}', 'AdminController@kategoriDokumenEks_update')->name('admin.dok_eksternal.update');
     Route::delete('/admin/kategori_dokumen_eks/delete/{id}', 'AdminController@kategoriDokumenEks_destroy')->name('admin.dok_eksternal.destroy');
-
-    Route::get('/admin/dashboard/show/cu/{nrp}', 'LoginController@dokumenCU_show')->name('admin.dashboard.cu');
-    Route::get('/admin/dashboard/show/kontrak_kerja/{nrp}', 'LoginController@dokumenKontrak_show')->name('admin.dashboard.kontrak');
-    Route::get('/admin/dashboard/show/sertifikat/{nrp}', 'LoginController@dokumenSertifikat_show')->name('admin.dashboard.sertifikat');
-    Route::get('/admin/dashboard/show/surat_keputusan/{nrp}', 'LoginController@dokumenKeputusan_show')->name('admin.dashboard.keputusan');
-    Route::get('/admin/dashboard/show/sip/{nrp}', 'LoginController@dokumenSIP_show')->name('admin.dashboard.sip');
-    Route::get('/admin/dashboard/show/str/{nrp}', 'LoginController@dokumenSTR_show')->name('admin.dashboard.str');
-    Route::get('/admin/dashboard/show/dokumen_lain/{nrp}', 'LoginController@dokumenLain_show')->name('admin.dashboard.dokumen_lain');
 });
 
 // Route::group(['middleware' => 'is_sdm'], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
-Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
+Route::group(['middleware' => ['cek_otoritas:admin,sdm','cek_aktif']], function() {
     // manajemen profil pegawai
     Route::get('/profil', 'ProfilController@profilPegawai_ambil')->name('profil.index');
     Route::get('/profil/create', 'ProfilController@profilPegawai_create')->name('profil.create');
@@ -126,7 +127,7 @@ Route::group(['middleware' => ['cek_otoritas:admin,sdm']], function() {
     // melihat isi berkas internal
     Route::get('/dokumen/internal/show/{id}', 'DokumenController@dokumenInternal_show')->name('internal.show');
 });
-Route::group(['middleware' => 'cek_otoritas:admin,iprs'], function() {
+Route::group(['middleware' => ['cek_otoritas:admin,iprs','cek_aktif']], function() {
     // manajemen alat medis
     Route::get('/alat_medis', 'AlatMedisController@alatMedis_index')->name('alat_medis.index');
     Route::get('/alat_medis/create', 'AlatMedisController@alatMedis_create')->name('alat_medis.create');
