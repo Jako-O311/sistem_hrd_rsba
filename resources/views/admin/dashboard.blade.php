@@ -120,6 +120,14 @@
                             <h4 class="m-0">Profil Akun</h4>
                         </div>
                         <div class="card-body">
+                            @if(session('msg'))
+                                <div class="alert alert-success alert-dismissible fade show">
+                                    {{ session('msg') }}
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            @endif
                             <form class="form" enctype="multipart/form-data">
                                 <div style="display: flex;">
                                     <div style="flex: 3; padding: 10px;">
