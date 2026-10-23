@@ -63,6 +63,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
 
         'cek_otoritas' => \App\Http\Middleware\CekOtoritas::class,
+        'cek_aktif' => \App\Http\Middleware\CekAktif::class,
         'is_sdm' => \App\Http\Middleware\IsSDM::class,
         'is_iprs' => \App\Http\Middleware\IsIPRS::class,
         'is_admin' => \App\Http\Middleware\IsAdmin::class,

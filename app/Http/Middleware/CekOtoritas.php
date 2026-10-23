@@ -43,8 +43,21 @@ class CekOtoritas
             return $this->mapOtoritas[$izin] ?? null; // diberi null untuk fallback jika ada otoritas tidak terdaftar untuk jaga-jaga
         }, $otoritas);
         if (in_array($akunOtoritas, $izinOtoritas, true)) {
+            // $status = Auth::guard('pegawai')->user()->status_aktif;
+            // if ($status !== 1) {
+            //     // dd('yodayo');
+            //     if (!$request->routeIs('dashboard')) {
+            //         // dd('yodayo');
+            //         return redirect()->route('dashboard')
+            //         ->withErrors('msg', 'Akun Anda tidak aktif. Anda hanya dapat mengakses halaman dashboard.');
+            //     }
+            //     return redirect('dashboard')->with(['error' => ['Tidak bisa akses menu kelola karena pegawai ini sudah tidak aktif.']]);
+            // }
             return $next($request);
         }
+        // if (in_array($akunOtoritas, $izinOtoritas, true)) {
+        //     return $next($request);
+        // }
         abort(403,'Hak akses dilarang.');
 
 
