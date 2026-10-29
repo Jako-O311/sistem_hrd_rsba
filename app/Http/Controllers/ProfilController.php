@@ -59,18 +59,18 @@ class ProfilController extends Controller
             'nomor_hp' => 'required',
             'email' => 'required',
             'alamat' => 'required',
-            'foto' => 'max:2048',
+            'foto' => 'max:10240',
 
             'username' => 'required|unique:pegawai,username',
             'password' => 'required',
 
-            'cu' => 'max:2048', // Maksimal ukuran file 2MB
-            'kontrak_kerja' => 'max:2048',
-            'sertifikat' => 'max:2048',
-            'surat_keputusan' => 'max:2048',
-            'sip' => 'max:2048',
-            'str' => 'max:2048',
-            'dokumen_lain' => 'max:2048',
+            'cu' => 'max:10240', // Maksimal ukuran file 2MB
+            'kontrak_kerja' => 'max:10240',
+            'sertifikat' => 'max:10240',
+            'surat_keputusan' => 'max:10240',
+            'sip' => 'max:10240',
+            'str' => 'max:10240',
+            'dokumen_lain' => 'max:10240',
         ]);
         // upload file
         if ($fileFoto = $request->file('foto')) {
@@ -220,18 +220,18 @@ class ProfilController extends Controller
             'nomor_hp' => 'required',
             'email' => 'required',
             'alamat' => 'required',
-            'foto' => 'nullable|max:2048',
+            'foto' => 'nullable|max:10240',
 
             // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
             // 'password' => 'required',
 
-            'cu' => 'nullable|max:2048', // Maksimal ukuran file 2MB
-            'kontrak_kerja' => 'nullable|max:2048',
-            'sertifikat' => 'nullable|max:2048',
-            'surat_keputusan' => 'nullable|max:2048',
-            'sip' => 'nullable|max:2048',
-            'str' => 'nullable|max:2048',
-            'dokumen_lain' => 'nullable|max:2048',
+            'cu' => 'nullable|max:10240', // Maksimal ukuran file 2MB
+            'kontrak_kerja' => 'nullable|max:10240',
+            'sertifikat' => 'nullable|max:10240',
+            'surat_keputusan' => 'nullable|max:10240',
+            'sip' => 'nullable|max:10240',
+            'str' => 'nullable|max:10240',
+            'dokumen_lain' => 'nullable|max:10240',
         ]);
         $dataLama = DB::table('pegawai')->where('nrp', $nrp)->first(); // masih perlu perbaikan
         // $dataLama = DB::table('pegawai')->select(
