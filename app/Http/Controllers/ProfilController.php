@@ -35,8 +35,10 @@ class ProfilController extends Controller
     public function profilPegawai_create() {
         // return view('profil_pegawai_create');
         $oto = Auth::guard('pegawai')->user()->id_otoritas;
-        if ($oto = 2) {
+        // dd($oto);
+        if ($oto == 2) {
             $list_otoritas = DB::table('otoritas')->whereNotIn('id', [1])->orderby('id', 'DESC')->get();
+            // dd($list_otoritas);
         } else {
             $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
         }
@@ -205,7 +207,7 @@ class ProfilController extends Controller
     public function profilPegawai_edit($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
         $oto = Auth::guard('pegawai')->user()->id_otoritas;
-        if ($oto = 2) {
+        if ($oto == 2) {
             $list_otoritas = DB::table('otoritas')->whereNotIn('id', [1])->orderby('id', 'DESC')->get();
         } else {
             $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
