@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpWord\IOFactory;
+
 // use App\Pegawai;
 
 class ProfilController extends Controller
@@ -19,6 +21,21 @@ class ProfilController extends Controller
         $kontrakAkanHabis = DB::table('pegawai')->whereBetween('tgl_kontrak_akhir', [Carbon::now(), Carbon::now()->addDays(30)])->get();
         // return view('profil_pegawai', compact('profil'));
         return view('profil.index', compact('profil', 'kontrakHabis', 'kontrakAkanHabis'));
+    }
+    // menampilkan data pegawai status aktif
+    public function profilPegawai_ambil_aktif() {
+        $profil = DB::table('pegawai')->where('status_aktif', '=', 1)->get();
+        // dd($profil);
+        $kontrakHabis = DB::table('pegawai')->where('tgl_kontrak_akhir', '<=', Carbon::now())->get();
+        $kontrakAkanHabis = DB::table('pegawai')->whereBetween('tgl_kontrak_akhir', [Carbon::now(), Carbon::now()->addDays(30)])->get();
+        return view('profil.index', compact('profil', 'kontrakHabis', 'kontrakAkanHabis'));
+    }
+    // menampilkan data pegawai status tidak aktif
+    public function profilPegawai_ambil_tidak_aktif() {
+        $profil = DB::table('pegawai')->where('status_aktif', '=', 0)->get();
+        $kontrakHabis = DB::table('pegawai')->where('tgl_kontrak_akhir', '<=', Carbon::now())->get();
+        $kontrakAkanHabis = DB::table('pegawai')->whereBetween('tgl_kontrak_akhir', [Carbon::now(), Carbon::now()->addDays(30)])->get();
+        return view('profil.index_0', compact('profil', 'kontrakHabis', 'kontrakAkanHabis'));
     }
     // cek data pegawai individu
     public function profilPegawai_cek($nrp) {
@@ -409,6 +426,24 @@ class ProfilController extends Controller
             abort(404, 'File tidak ditemukan di server.');
         }
         return response()->file($publicPath);
+        // return response()->file($publicPath, [
+        //     'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        // ]);
+        // try {
+        //     //load file docx
+        //     $phpWord = IOFactory::load($publicPath);
+        //     //konversi format html
+        //     $htmlWriter = IOFactory::createWriter($phpWord, 'HTML');
+        //     // ambil output hrml
+        //     ob_start();
+        //     $htmlWriter->save('php://output');
+        //     $htmlContent = ob_get_clean();
+        // } catch (\Exception $e) {
+        //     // pesan error
+        //     abort(500, 'gagal proses dokumen: '.$e->getMessage());
+        // }
+        // // return html ke view blade
+        // return view('profil.check', compact('htmlContent', 'profil'));
     }
     // menampilkan isi dokumen Kontrak Kerja
     public function dokumenKontrak_show($nrp) {

@@ -74,7 +74,9 @@ Route::group(['middleware' => ['cek_otoritas:admin','cek_aktif']], function() {
 // Route::group(['middleware' => ['auth', 'cek_otoritas:1,2']], function() {
 Route::group(['middleware' => ['cek_otoritas:admin,sdm','cek_aktif']], function() {
     // manajemen profil pegawai
-    Route::get('/profil', 'ProfilController@profilPegawai_ambil')->name('profil.index');
+    Route::get('/profil', 'ProfilController@profilPegawai_ambil_aktif')->name('profil.index');
+    // Route::get('/profil_1', 'ProfilController@profilPegawai_ambil_aktif')->name('profil.index_1');
+    Route::get('/profil_tidak_aktif', 'ProfilController@profilPegawai_ambil_tidak_aktif')->name('profil.index_tidak_aktif');
     Route::get('/profil/create', 'ProfilController@profilPegawai_create')->name('profil.create');
     Route::post('/profil/store', 'ProfilController@profilPegawai_store')->name('profil.store');
     Route::get('/profil/cek/{nrp}', 'ProfilController@profilPegawai_cek')->name('profil.check');

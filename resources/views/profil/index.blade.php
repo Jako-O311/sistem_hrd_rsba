@@ -90,6 +90,8 @@
                                 </button>
                             </div>
                         @endif
+                        {{-- <a href="{{ route('profil.index_1') }}" class="btn btn-success">Index: Status Aktif</a> --}}
+                        <a href="{{ route('profil.index_tidak_aktif') }}" class="btn btn-success">Index: Status Tidak Aktif</a>
                         {{-- <div class="card-body table-responsive" style="height:490px;"> --}}
                         {{-- <table class="table table-bordered table-head-fixed text-nowrap" id="example1"> --}}
                         <table class="table table-bordered" style="background-color: white" id="tabel1">
