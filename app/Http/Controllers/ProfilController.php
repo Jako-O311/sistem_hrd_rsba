@@ -33,7 +33,7 @@ class ProfilController extends Controller
     // masuk halaman tambah data pegawai
     public function profilPegawai_create() {
         // return view('profil_pegawai_create');
-        $list_otoritas = DB::table('otoritas')->get();
+        $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
         return view('profil.create', compact('list_otoritas'));
     }
     // simpan data pegawai baru
@@ -56,13 +56,8 @@ class ProfilController extends Controller
             'status_aktif' => 'required|in:1,0',
             'id_otoritas' => 'required',
             'jenis_kelamin' => 'required|in:L,P',
-            'nomor_hp' => 'required',
-            'email' => 'required',
             'alamat' => 'required',
             'foto' => 'max:10240',
-
-            'username' => 'required|unique:pegawai,username',
-            'password' => 'required',
 
             'cu' => 'max:10240', // Maksimal ukuran file 2MB
             'kontrak_kerja' => 'max:10240',
@@ -136,13 +131,13 @@ class ProfilController extends Controller
             'status_aktif' => $request->status_aktif,
             'id_otoritas' => $request->id_otoritas,
             'jenis_kelamin' => $request->jenis_kelamin,
-            'nomor_hp' => $request->nomor_hp,
-            'email' => $request->email,
-            'alamat' => $request->alamat,
+            'nomor_hp' => $request->nomor_hp ?? '',
+            'email' => $request->email ?? '',
+            'alamat' => $request->alamat ?? '',
             'foto' => $foto ?? null,
 
-            'username' => $request->username,
-            'password' => bcrypt($request->password),
+            'username' => $request->nrp,
+            'password' => bcrypt($request->nrp),
 
             'cu' => $cu ?? null,
             'kontrak_kerja' => $kontrakKerja ?? null,
@@ -217,9 +212,9 @@ class ProfilController extends Controller
             'status_aktif' => 'required|in:1,0',
             'id_otoritas' => 'required',
             'jenis_kelamin' => 'required|in:L,P',
-            'nomor_hp' => 'required',
-            'email' => 'required',
-            'alamat' => 'required',
+            //'nomor_hp' => 'required',
+            //'email' => 'required',
+            //'alamat' => 'required',
             'foto' => 'nullable|max:10240',
 
             // 'username' => 'required|unique:pegawai,username,' . $nrp . ',nrp',
@@ -258,9 +253,9 @@ class ProfilController extends Controller
             'status_aktif' => $request->status_aktif,
             'id_otoritas' => $request->id_otoritas,
             'jenis_kelamin' => $request->jenis_kelamin,
-            'nomor_hp' => $request->nomor_hp,
-            'email' => $request->email,
-            'alamat' => $request->alamat,
+            'nomor_hp' => $request->nomor_hp ?? '',
+            'email' => $request->email ?? '',
+            'alamat' => $request->alamat ?? '',
 
             // 'username' => $request->username,
             // 'password' => bcrypt($request->password),

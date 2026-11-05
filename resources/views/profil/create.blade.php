@@ -87,14 +87,11 @@
                                         <div class="container-sm">
                                             <label for="id_otoritas">Otoritas</label>
                                             <select class="form-control" id="id_otoritas" name="id_otoritas" required>
-                                                @if (Auth::guard('pegawai')->user()->id_otoritas == 1)
-                                                    <option value="1">Admin</option>
-                                                @endif
                                                 {{-- optimasi kode --}}
                                                 @foreach ($list_otoritas as $index => $o)
-                                                    @if ($o->id !== 1)
-                                                        <option value="{{ $index + 1 }}">{{ $o->nama_otoritas }}</option>
-                                                    @endif
+                                                    
+                                                        <option value="{{ $o->id }}">{{ $o->nama_otoritas }}</option>
+                                                    
                                                 @endforeach
                                                 {{-- @if (count($list_otoritas) > 1)
                                                     @for ($i = 1; $i < count($list_otoritas); $i++)
@@ -120,13 +117,13 @@
                                     <div class="form-group">
                                         <div class="container-sm">
                                             <label for="nomor_hp">No. HP</label>
-                                            <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" required>
+                                            <input type="text" class="form-control" id="nomor_hp" name="nomor_hp">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <div class="container-sm">
                                             <label for="email">E-Mail</label>
-                                            <input type="email" class="form-control" id="email" name="email" required>
+                                            <input type="email" class="form-control" id="email" name="email">
                                         </div>
                                     </div>
                                 </div>
@@ -147,20 +144,22 @@
                                     </div>
                                 </div>
                                 <br>
+								{{-- 
                                 <div class="row">
                                     <div class="form-group">
                                         <div class="container-sm">
                                             <label for="username">Username</label>
-                                            <input type="text" class="form-control" id="username" name="username" required>
+                                            <input type="text" class="form-control" id="username" name="username">
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <div class="container-sm">
                                             <label for="password">Password</label>
-                                            <input type="password" class="form-control" id="password" name="password" required>
+                                            <input type="password" class="form-control" id="password" name="password">
                                         </div>
                                     </div>
                                 </div>
+								--}}
                                 <br>
                                 <div class="row">
                                     <div class="form-group">

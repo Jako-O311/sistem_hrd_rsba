@@ -131,13 +131,13 @@
                                                     <div class="form-group">
                                                         <div class="container-sm">
                                                             <label for="nomor_hp">No. HP</label>
-                                                            <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" value="{{ old('nomor_hp', $profil->nomor_hp) }}" required>
+                                                            <input type="text" class="form-control" id="nomor_hp" name="nomor_hp" value="{{ old('nomor_hp', $profil->nomor_hp) }}">
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
                                                         <div class="container-sm">
                                                             <label for="email">E-Mail</label>
-                                                            <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $profil->email) }}" required>
+                                                            <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $profil->email) }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -145,7 +145,7 @@
                                                     <div class="form-group">
                                                         <div class="container-sm">
                                                             <label for="alamat">Alamat</label>
-                                                            <textarea class="form-control" id="alamat" name="alamat" rows="3" cols="50" required>{{ old('alamat', $profil->alamat) }}</textarea>
+                                                            <textarea class="form-control" id="alamat" name="alamat" rows="3" cols="50">{{ old('alamat', $profil->alamat) }}</textarea>
                                                         </div>
                                                     </div>
                                                 </div>
