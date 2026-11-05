@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 // use App\Pegawai;
 
 class ProfilController extends Controller
@@ -33,7 +34,12 @@ class ProfilController extends Controller
     // masuk halaman tambah data pegawai
     public function profilPegawai_create() {
         // return view('profil_pegawai_create');
-        $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
+        $oto = Auth::guard('pegawai')->user()->id_otoritas;
+        if ($oto = 2) {
+            $list_otoritas = DB::table('otoritas')->whereNotIn('id', [1])->orderby('id', 'DESC')->get();
+        } else {
+            $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
+        }
         return view('profil.create', compact('list_otoritas'));
     }
     // simpan data pegawai baru
@@ -198,7 +204,13 @@ class ProfilController extends Controller
     // masuk/menampilkan halaman edit data pegawai
     public function profilPegawai_edit($nrp) {
         $profil = DB::table('pegawai')->where('nrp', $nrp)->first();
-        $list_otoritas = DB::table('otoritas')->get();
+        $oto = Auth::guard('pegawai')->user()->id_otoritas;
+        if ($oto = 2) {
+            $list_otoritas = DB::table('otoritas')->whereNotIn('id', [1])->orderby('id', 'DESC')->get();
+        } else {
+            $list_otoritas = DB::table('otoritas')->orderby('id', 'DESC')->get();
+        }
+        // $list_otoritas = DB::table('otoritas')->get();
         // return view('profil_pegawai_edit', compact('profil'));
         return view('profil.edit', compact('profil', 'list_otoritas'));
     }

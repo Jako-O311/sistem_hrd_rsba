@@ -93,14 +93,18 @@
                                                         <div class="container-sm">
                                                             <label for="id_otoritas">Otoritas</label>
                                                             <select class="form-control" id="id_otoritas" name="id_otoritas" required>
-                                                                @if (Auth::guard('pegawai')->user()->id_otoritas == 1) // bugfix untuk edit akun admin
+                                                                {{-- optimasi kode --}}
+                                                                @foreach ($list_otoritas as $index => $o)
+                                                                    <option value="{{ $o->id }}" {{ old('id_otoritas', $profil->id_otoritas) == ($o->id) ? "selected='selected'":"" }}>{{ $o->nama_otoritas }}</option>
+                                                                @endforeach
+                                                                {{-- @if (Auth::guard('pegawai')->user()->id_otoritas == 1) // bugfix untuk edit akun admin
                                                                     <option value="1" {{ old('id_otoritas', $profil->id_otoritas) == 1 ? "selected='selected'":""}}>Admin</option>
                                                                 @endif
                                                                 @foreach ($list_otoritas as $index => $o)
                                                                     @if ($o->id !== 1)
                                                                         <option value="{{ $index + 1 }}" {{ old('id_otoritas', $profil->id_otoritas) == ($index + 1) ? "selected='selected'":"" }}>{{ $o->nama_otoritas }}</option>
                                                                     @endif
-                                                                @endforeach
+                                                                @endforeach --}}
                                                                 {{-- <option value="2" {{ old('id_otoritas', $profil->id_otoritas) == 2 ? "selected='selected'":""}}>SDM</option> //bugfix menampilkan data lama untuk komponen data pilihan
                                                                 <option value="3" {{ old('id_otoritas', $profil->id_otoritas) == 3 ? "selected='selected'":""}}>IPRS</option> --}}
                                                             </select>

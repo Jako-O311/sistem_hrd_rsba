@@ -89,9 +89,7 @@
                                             <select class="form-control" id="id_otoritas" name="id_otoritas" required>
                                                 {{-- optimasi kode --}}
                                                 @foreach ($list_otoritas as $index => $o)
-                                                    
-                                                        <option value="{{ $o->id }}">{{ $o->nama_otoritas }}</option>
-                                                    
+                                                    <option value="{{ $o->id }}">{{ $o->nama_otoritas }}</option>
                                                 @endforeach
                                                 {{-- @if (count($list_otoritas) > 1)
                                                     @for ($i = 1; $i < count($list_otoritas); $i++)
@@ -144,7 +142,7 @@
                                     </div>
                                 </div>
                                 <br>
-								{{-- 
+								{{--
                                 <div class="row">
                                     <div class="form-group">
                                         <div class="container-sm">
