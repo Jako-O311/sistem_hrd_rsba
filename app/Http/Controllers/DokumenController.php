@@ -26,7 +26,7 @@ class DokumenController extends Controller
             'nama' => 'required',
             'deskripsi' => 'required',
             'tgl_mou' => 'required',
-            'url_berkas' => 'max:10240',
+            'url_berkas' => 'max:20480',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
         // syntax upload berkas
@@ -57,7 +57,7 @@ class DokumenController extends Controller
             'nama' => 'required',
             'deskripsi' => 'required',
             'tgl_mou' => 'required',
-            'url_berkas' => 'nullable|max:10240',
+            'url_berkas' => 'nullable|max:20480',
         ]);
         $dataLama = DB::table('dokumen_rs')->where('id', $id)->first();
         $dataBaru = [
@@ -118,7 +118,7 @@ class DokumenController extends Controller
             'judul' => 'required',
             'isi' => 'required',
             'tgl_dikeluarkan' => 'required',
-            'url_berkas' => 'max:10240',
+            'url_berkas' => 'max:20480',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
         // syntax upload berkas
@@ -149,7 +149,7 @@ class DokumenController extends Controller
             'judul' => 'required',
             'isi' => 'required',
             'tgl_dikeluarkan' => 'required',
-            'url_berkas' => 'nullable|max:10240',
+            'url_berkas' => 'nullable|max:20480',
         ]);
         $dataLama = DB::table('dokumen_sop')->where('id', $id)->first();
         $dataBaru = [
@@ -214,7 +214,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tgl_mou' => 'required',
-            'url_berkas' => 'max:10240',
+            'url_berkas' => 'max:20480',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
         // syntax upload berkas
@@ -248,7 +248,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tgl_mou' => 'required',
-            'url_berkas' => 'nullable|max:10240',
+            'url_berkas' => 'nullable|max:20480',
         ]);
         $dataLama = DB::table('dokumen_eks')->where('id', $id)->first();
         $dataBaru = [
@@ -314,7 +314,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tanggal' => 'required',
-            'url_berkas' => 'max:10240',
+            'url_berkas' => 'max:20480',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
         // syntax upload berkas
@@ -348,7 +348,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tanggal' => 'required',
-            'url_berkas' => 'nullable|max:10240',
+            'url_berkas' => 'nullable|max:20480',
         ]);
         $dataLama = DB::table('dokumen_int')->where('id', $id)->first();
         $dataBaru = [
