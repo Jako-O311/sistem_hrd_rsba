@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -199,7 +200,10 @@ class DokumenController extends Controller
         $dokumen_eks = DB::table('dokumen_eks')->join('kategori_berkas_eks', 'dokumen_eks.id_kategori', '=', 'kategori_berkas_eks.id')
         ->select('dokumen_eks.*', 'kategori_berkas_eks.kategori as kategori')
         ->get(); // inner join tabel dokumen eksternal dan tabel kategori berkas ekternal untuk menampilkan kategori dokumen
-        return view('dokumen.kerjasama_eksternal.index', compact('dokumen_eks'));
+        // alert untuk pesan peringatan masa waktu dokumen
+        $masaWaktuHabis = DB::table('dokumen_eks')->where('tgl_mou_akhir', '<=', Carbon::now())->get();
+        $masaWaktuAkanHabis = DB::table('dokumen_eks')->whereBetween('tgl_mou_akhir', [Carbon::now(), Carbon::now()->addDays(30)])->get();
+        return view('dokumen.kerjasama_eksternal.index', compact('dokumen_eks', 'masaWaktuHabis', 'masaWaktuAkanHabis'));
     }
     // menambah data dokumen eksternal
     public function dokumenEksternal_create() {

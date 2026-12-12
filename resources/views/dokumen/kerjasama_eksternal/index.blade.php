@@ -43,6 +43,43 @@
                                     </ul>
                                 </div>
                             @endif
+                            @if (count($masaWaktuHabis) > 0)
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong><i class="fas fa-exclamation-triangle"></i> Perhatian!</strong>
+                                    Ada {{ count($masaWaktuHabis) }} berkas yang masa waktunya telah berakhir:
+                                    <ul class="mb-0 mt-2">
+                                        @foreach($masaWaktuHabis as $b)
+                                            <li>
+                                                <strong>{{ $b->nama_berkas }}</strong>
+                                                (Habis pada: {{ \Carbon\Carbon::parse($b->tgl_mou_akhir)->format('d M Y') }})
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            @endif
+                            @if (count($masaWaktuAkanHabis) > 0)
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert" style="color: black">
+                                    Ada {{ count($masaWaktuAkanHabis) }} berkas yang masa waktunya akan berakhir:
+                                    <ul class="mb-0 mt-2">
+                                        @foreach($masaWaktuAkanHabis as $b)
+                                            @php
+                                                // Menghitung sisa hari secara real-time
+                                                $sisaHari = \Carbon\Carbon::now()->diffInDays(\Carbon\Carbon::parse($b->tgl_mou_akhir), false);
+                                            @endphp
+                                            <li>
+                                                <strong>{{ $b->nama_berkas }}</strong>
+                                                (H-{{ $sisaHari }}, Habis pada: {{ \Carbon\Carbon::parse($b->tgl_mou_akhir)->format('d M Y') }})
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            @endif
                             <table class="table table-bordered" id="tabel1" style="width: 100%">
                                 <thead class="thead-dark">
                                     <tr>
