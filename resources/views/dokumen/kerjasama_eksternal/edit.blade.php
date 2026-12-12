@@ -66,6 +66,10 @@
                                     <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" style="width: 200px" value="{{ old('tgl_mou', $dokumen_eks->tgl_mou) }}" required>
                                 </div>
                                 <div class="form-group">
+                                    <label for="tgl_mou_akhir">Tgl. MOU Akhir</label>
+                                    <input type="date" name="tgl_mou_akhir" id="tgl_mou_akhir" class="form-control" style="width: 200px" value="{{ old('tgl_mou_akhir', $dokumen_eks->tgl_mou_akhir) }}" required>
+                                </div>
+                                <div class="form-group">
                                     <label for="dokumen">Upload Dokumen</label>
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px">
                                     <small>File tersimpan: <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen_eks->id]) }}" target="_blank">{{ $dokumen_eks->url_berkas }}</a></small>

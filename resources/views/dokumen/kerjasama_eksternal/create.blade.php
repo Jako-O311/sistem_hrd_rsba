@@ -65,6 +65,10 @@
                                     <input type="date" name="tgl_mou" id="tgl_mou" class="form-control" style="width: 200px" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
                                 </div>
                                 <div class="form-group">
+                                    <label for="tgl_mou_akhir">Tgl. MOU Akhir</label>
+                                    <input type="date" name="tgl_mou_akhir" id="tgl_mou_akhir" class="form-control" style="width: 200px" value="{{ Carbon\Carbon::now()->format('Y-m-d') }}" required>
+                                </div>
+                                <div class="form-group">
                                     <label for="url_berkas">Upload Dokumen</label>
                                     <input type="file" name="url_berkas" id="url_berkas" class="form-control" style="width: 400px" required>
                                 </div>

@@ -214,6 +214,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tgl_mou' => 'required',
+            'tgl_mou_akhir' => 'required',
             'url_berkas' => 'max:20480',
         ]);
         $id_generate = Str::random(10); // syntax ganti untuk menggunakan random generator untuk keamanan id berkas
@@ -231,6 +232,7 @@ class DokumenController extends Controller
             'deskripsi' => $request->deskripsi,
             'id_kategori' => $request->id_kategori,
             'tgl_mou' => $request->tgl_mou,
+            'tgl_mou_akhir' => $request->tgl_mou_akhir,
             'url_berkas' => $url_berkas,
         ]);
         return redirect()->route('kerjasama_eksternal.index')->with('success', 'Berkas berhasil dimasukan');
@@ -248,6 +250,7 @@ class DokumenController extends Controller
             'deskripsi' => 'required',
             'id_kategori' => 'required',
             'tgl_mou' => 'required',
+            'tgl_mou_akhir' => 'required',
             'url_berkas' => 'nullable|max:20480',
         ]);
         $dataLama = DB::table('dokumen_eks')->where('id', $id)->first();
@@ -256,6 +259,7 @@ class DokumenController extends Controller
             'deskripsi' => $request->deskripsi,
             'id_kategori' => $request->id_kategori,
             'tgl_mou' => $request->tgl_mou,
+            'tgl_mou_akhir' => $request->tgl_mou_akhir,
         ];
         // logika mengecek berkas baru
         if ($request->hasFile('url_berkas')) {

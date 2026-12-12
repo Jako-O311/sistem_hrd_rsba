@@ -51,6 +51,7 @@
                                         <th>Deskripsi</th>
                                         <th>Kategori</th>
                                         <th style="width: 12%">Tgl. MOU</th>
+                                        <th style="width: 15%">Tgl. MOU Akhir</th>
                                         <th style="width: 13%">Aksi</th>
                                     </tr>
                                 </thead>
@@ -62,6 +63,7 @@
                                             <td style="max-width: 5cm">{{ $dokumen->deskripsi }}</td>
                                             <td style="max-width: 1cm">{{ $dokumen->kategori }}</td>
                                             <td style="max-width: 1cm">{{ $dokumen->tgl_mou }}</td>
+                                            <td style="max-width: 1cm">{{ $dokumen->tgl_mou_akhir }}</td>
                                             <td style="max-width: 2cm">
                                                 <a href="{{ route('kerjasama_eksternal.show', ['id' => $dokumen->id]) }}" target="_blank" class="btn btn-primary">Cek</a>
                                                 <a href="{{ route('kerjasama_eksternal.edit', $dokumen->id) }}" class="btn btn-warning">Edit</a>
